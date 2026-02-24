@@ -17,13 +17,42 @@ warn()  { echo -e "${YELLOW}[wraith]${NC} $*"; }
 error() { echo -e "${RED}[wraith]${NC} $*"; exit 1; }
 
 # --- Prerequisites ---
-info "Checking prerequisites..."
+command -v pacman >/dev/null 2>&1 || error "pacman not found — wraith requires an Arch-based distro."
 
-command -v stow >/dev/null 2>&1 || error "stow is not installed (pacman -S stow)"
-command -v wal >/dev/null 2>&1 || error "pywal is not installed (pacman -S python-pywal)"
-command -v cargo >/dev/null 2>&1 || error "cargo is not installed (pacman -S rustup && rustup default stable)"
+PACMAN_DEPS=(
+    # Build
+    stow
+    python-pywal
+    rustup
+    # Runtime — compositor & wallpaper
+    swww
+    # Runtime — themed apps
+    waybar
+    kitty
+    rofi-wayland
+    swaync
+    wlogout
+    # Runtime — script dependencies
+    brightnessctl
+    grim
+    slurp
+    wl-clipboard
+    jq
+    playerctl
+    libnotify        # notify-send
+    hyprpicker
+)
 
-info "All prerequisites found."
+info "Installing dependencies..."
+sudo pacman -S --needed --noconfirm "${PACMAN_DEPS[@]}"
+
+# rustup ships without a default toolchain — ensure stable is installed
+if ! rustup toolchain list | grep -q '^stable'; then
+    info "Installing stable Rust toolchain..."
+    rustup default stable
+fi
+
+info "All dependencies installed."
 
 # --- Backup ---
 info "Backing up existing configs to $BACKUP_DIR..."

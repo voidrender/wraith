@@ -32,19 +32,12 @@ _Coming soon._
 
 ## Requirements
 
-| Dependency | Purpose |
-|---|---|
-| [Hyprland](https://hyprland.org) | Wayland compositor |
-| [swww](https://github.com/LGFae/swww) | Wallpaper daemon (must be running) |
-| [pywal](https://github.com/dylanaraps/pywal) (`wal`) | Color scheme generation |
-| [GNU Stow](https://www.gnu.org/software/stow/) | Symlink-based config deployment |
-| [Rust toolchain](https://rustup.rs) (`cargo`) | Building the TUI binary |
-| [Waybar](https://github.com/Alexays/Waybar) | Status bar |
-| [Kitty](https://sw.kovidgoyal.net/kitty/) | Terminal emulator |
-| [Rofi](https://github.com/lbonn/rofi) | Application launcher (Wayland fork) |
-| [SwayNC](https://github.com/ErikReider/SwayNotificationCenter) | Notification daemon |
+- An **Arch-based** distro (install script uses `pacman`)
+- [Hyprland](https://hyprland.org) as your Wayland compositor
 
-Additional runtime dependencies used by helper scripts: `brightnessctl`, `wpctl`, `grim`, `slurp`, `wl-copy`, `notify-send`, `jq`, `playerctl`, `wlogout`.
+All other dependencies are installed automatically by `install.sh`:
+
+`stow`, `python-pywal`, `rustup`, `swww`, `waybar`, `kitty`, `rofi-wayland`, `swaync`, `wlogout`, `brightnessctl`, `grim`, `slurp`, `wl-clipboard`, `jq`, `playerctl`, `libnotify`, `hyprpicker`
 
 ## Installation
 
@@ -56,12 +49,13 @@ cd wraith
 
 The install script will:
 
-1. Check that `stow`, `wal`, and `cargo` are installed
-2. Back up existing configs to `~/.config/wraith-backup-<timestamp>/`
-3. Stow all config packages (`hypr`, `waybar`, `kitty`, `rofi`, `swaync`, `wlogout`, `scripts`, `wal`, `wallpapers`)
-4. Build the Rust binary with `cargo build --release`
-5. Copy the binary to `~/.local/bin/wraith`
-6. Create a default `~/.config/wraith/config.toml` if one doesn't exist
+1. Install all dependencies via `pacman` (prompts for sudo)
+2. Set up the stable Rust toolchain via `rustup` if needed
+3. Back up existing configs to `~/.config/wraith-backup-<timestamp>/`
+4. Stow all config packages (`hypr`, `waybar`, `kitty`, `rofi`, `swaync`, `wlogout`, `scripts`, `wal`, `wallpapers`)
+5. Build the Rust binary with `cargo build --release`
+6. Copy the binary to `~/.local/bin/wraith`
+7. Create a default `~/.config/wraith/config.toml` if one doesn't exist
 
 ## Usage
 
