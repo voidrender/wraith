@@ -65,6 +65,14 @@ for pkg in "${STOW_PACKAGES[@]}"; do
     info "  Stowed $pkg"
 done
 
+# --- Seed generated files ---
+# colors.conf is generated when a wallpaper is applied; create a stub so
+# hyprland.conf's source directive doesn't error on first boot.
+if [[ ! -f "$HOME/.config/hypr/colors.conf" ]]; then
+    touch "$HOME/.config/hypr/colors.conf"
+    info "Created empty colors.conf stub"
+fi
+
 # --- Build TUI ---
 info "Building wraith TUI..."
 cd "$WRAITH_DIR/tui"
