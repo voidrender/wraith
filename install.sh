@@ -117,28 +117,8 @@ done
 # colors.conf is generated when a wallpaper is applied; create a stub so
 # hyprland.conf's source directive doesn't error on first boot.
 if [[ ! -f "$HOME/.config/hypr/colors.conf" ]]; then
-    cat > "$HOME/.config/hypr/colors.conf" << 'CONF'
-$background = rgb(1e1e2e)
-$foreground = rgb(cdd6f4)
-$cursor = rgb(f5e0dc)
-$color0 = rgb(45475a)
-$color1 = rgb(f38ba8)
-$color2 = rgb(a6e3a1)
-$color3 = rgb(f9e2af)
-$color4 = rgb(89b4fa)
-$color5 = rgb(f5c2e7)
-$color6 = rgb(94e2d5)
-$color7 = rgb(bac2de)
-$color8 = rgb(585b70)
-$color9 = rgb(f38ba8)
-$color10 = rgb(a6e3a1)
-$color11 = rgb(f9e2af)
-$color12 = rgb(89b4fa)
-$color13 = rgb(f5c2e7)
-$color14 = rgb(94e2d5)
-$color15 = rgb(a6adc8)
-CONF
-    info "Created fallback colors.conf"
+    touch "$HOME/.config/hypr/colors.conf"
+    info "Created empty colors.conf (fallback colors are in hyprland.conf)"
 fi
 
 # --- Build TUI ---
