@@ -4,6 +4,7 @@ use serde::Deserialize;
 use std::path::PathBuf;
 
 #[derive(Debug, Clone, Deserialize)]
+#[allow(dead_code)]
 pub struct PywalColors {
     pub wallpaper: Option<String>,
     pub colors: PywalColorMap,
@@ -11,6 +12,7 @@ pub struct PywalColors {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[allow(dead_code)]
 pub struct PywalSpecial {
     pub background: String,
     pub foreground: String,
@@ -87,6 +89,7 @@ pub fn hex_to_color(hex: &str) -> Color {
 }
 
 /// Theme colors resolved for TUI rendering
+#[allow(dead_code)]
 pub struct TuiTheme {
     pub bg: Color,
     pub fg: Color,

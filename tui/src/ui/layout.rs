@@ -1,6 +1,5 @@
 use ratatui::{
     layout::{Constraint, Layout, Rect},
-    prelude::*,
     style::{Modifier, Style},
     text::{Line, Span},
     widgets::{Block, Borders, Paragraph, Tabs},
