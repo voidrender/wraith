@@ -24,14 +24,9 @@ PACMAN_DEPS=(
     stow
     python-pywal
     rustup
-    # Runtime — compositor & wallpaper
-    swww
     # Runtime — themed apps
     waybar
     kitty
-    rofi-wayland
-    swaync
-    wlogout
     # Runtime — script dependencies
     brightnessctl
     grim
@@ -40,11 +35,35 @@ PACMAN_DEPS=(
     jq
     playerctl
     libnotify        # notify-send
+)
+
+AUR_DEPS=(
+    swww
+    rofi-wayland
+    swaync
+    wlogout
     hyprpicker
 )
 
-info "Installing dependencies..."
+info "Installing official repo dependencies..."
 sudo pacman -S --needed --noconfirm "${PACMAN_DEPS[@]}"
+
+# Detect an AUR helper
+AUR_HELPER=""
+for helper in paru yay; do
+    if command -v "$helper" >/dev/null 2>&1; then
+        AUR_HELPER="$helper"
+        break
+    fi
+done
+
+if [[ -n "$AUR_HELPER" ]]; then
+    info "Installing AUR dependencies via $AUR_HELPER..."
+    "$AUR_HELPER" -S --needed --noconfirm "${AUR_DEPS[@]}"
+else
+    warn "No AUR helper (paru/yay) found. Install these manually:"
+    warn "  ${AUR_DEPS[*]}"
+fi
 
 # rustup ships without a default toolchain — ensure stable is installed
 if ! rustup toolchain list | grep -q '^stable'; then

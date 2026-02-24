@@ -37,7 +37,8 @@ _Coming soon._
 
 All other dependencies are installed automatically by `install.sh`:
 
-`stow`, `python-pywal`, `rustup`, `swww`, `waybar`, `kitty`, `rofi-wayland`, `swaync`, `wlogout`, `brightnessctl`, `grim`, `slurp`, `wl-clipboard`, `jq`, `playerctl`, `libnotify`, `hyprpicker`
+- **Official repos:** `stow`, `python-pywal`, `rustup`, `waybar`, `kitty`, `brightnessctl`, `grim`, `slurp`, `wl-clipboard`, `jq`, `playerctl`, `libnotify`
+- **AUR** (requires `paru` or `yay`): `swww`, `rofi-wayland`, `swaync`, `wlogout`, `hyprpicker`
 
 ## Installation
 
@@ -49,8 +50,9 @@ cd wraith
 
 The install script will:
 
-1. Install all dependencies via `pacman` (prompts for sudo)
-2. Set up the stable Rust toolchain via `rustup` if needed
+1. Install official repo dependencies via `pacman` (prompts for sudo)
+2. Install AUR dependencies via `paru`/`yay` if available
+3. Set up the stable Rust toolchain via `rustup` if needed
 3. Back up existing configs to `~/.config/wraith-backup-<timestamp>/`
 4. Stow all config packages (`hypr`, `waybar`, `kitty`, `rofi`, `swaync`, `wlogout`, `scripts`, `wal`, `wallpapers`)
 5. Build the Rust binary with `cargo build --release`
