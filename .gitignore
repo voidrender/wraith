@@ -1,0 +1,8 @@
+tui/target/
+
+# Generated theme files
+hypr/.config/hypr/colors.conf
+waybar/.config/waybar/theme.css
+kitty/.config/kitty/theme.conf
+rofi/.config/rofi/theme.rasi
+swaync/.config/swaync/theme.css
