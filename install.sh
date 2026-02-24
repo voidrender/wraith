@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WRAITH_DIR="$(cd "$(dirname "$0")" && pwd)"
+BACKUP_DIR="$HOME/.config/wraith-backup-$(date +%Y%m%d-%H%M%S)"
+
+STOW_PACKAGES=(hypr waybar kitty rofi swaync wlogout scripts wal wallpapers)
+BACKUP_DIRS=(.config/hypr .config/waybar .config/kitty .config/rofi .config/swaync .config/wlogout .local/bin/wr-screenshot.sh .local/bin/wr-volume.sh .local/bin/wr-brightness.sh .local/bin/wr-dontkillsteam.sh .config/wal/templates)
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
+NC='\033[0m'
+
+info()  { echo -e "${GREEN}[wraith]${NC} $*"; }
+warn()  { echo -e "${YELLOW}[wraith]${NC} $*"; }
+error() { echo -e "${RED}[wraith]${NC} $*"; exit 1; }
+
+# --- Prerequisites ---
+info "Checking prerequisites..."
+
+command -v stow >/dev/null 2>&1 || error "stow is not installed (pacman -S stow)"
+command -v wal >/dev/null 2>&1 || error "pywal is not installed (pacman -S python-pywal)"
+command -v cargo >/dev/null 2>&1 || error "cargo is not installed (pacman -S rustup && rustup default stable)"
+
+info "All prerequisites found."
+
+# --- Backup ---
+info "Backing up existing configs to $BACKUP_DIR..."
+mkdir -p "$BACKUP_DIR"
+
+for rel in "${BACKUP_DIRS[@]}"; do
+    src="$HOME/$rel"
+    if [[ -e "$src" ]]; then
+        dst="$BACKUP_DIR/$rel"
+        mkdir -p "$(dirname "$dst")"
+        cp -a "$src" "$dst"
+        info "  Backed up $rel"
+    fi
+done
+
+# --- Remove existing (stow needs clean targets) ---
+info "Removing existing config directories for stow..."
+for rel in .config/hypr .config/waybar .config/kitty .config/rofi .config/swaync .config/wlogout .config/wal/templates; do
+    target="$HOME/$rel"
+    if [[ -d "$target" ]]; then
+        rm -rf "$target"
+        info "  Removed $target"
+    fi
+done
+
+# Remove individual script files that stow will manage
+for script in wr-screenshot.sh wr-volume.sh wr-brightness.sh wr-dontkillsteam.sh; do
+    target="$HOME/.local/bin/$script"
+    if [[ -f "$target" ]]; then
+        rm -f "$target"
+    fi
+done
+
+# --- Stow ---
+info "Stowing packages..."
+cd "$WRAITH_DIR"
+for pkg in "${STOW_PACKAGES[@]}"; do
+    stow -v "$pkg" -t "$HOME"
+    info "  Stowed $pkg"
+done
+
+# --- Build TUI ---
+info "Building wraith TUI..."
+cd "$WRAITH_DIR/tui"
+cargo build --release
+
+# --- Install binary ---
+info "Installing wraith binary..."
+mkdir -p "$HOME/.local/bin"
+cp -f "$WRAITH_DIR/tui/target/release/wraith" "$HOME/.local/bin/wraith"
+chmod +x "$HOME/.local/bin/wraith"
+
+# --- Default config ---
+if [[ ! -f "$HOME/.config/wraith/config.toml" ]]; then
+    info "Creating default config..."
+    mkdir -p "$HOME/.config/wraith"
+    cat > "$HOME/.config/wraith/config.toml" << 'TOML'
+wallpaper_dir = "~/Pictures/wallpapers"
+light_mode = false
+
+[swww]
+transition_type = "grow"
+transition_duration = 3
+transition_fps = 60
+transition_pos = "center"
+TOML
+fi
+
+# --- Done ---
+echo ""
+info "Installation complete!"
+info ""
+info "Next steps:"
+info "  1. Add wallpapers to ~/Pictures/wallpapers/"
+info "  2. Run: wraith --apply ~/Pictures/wallpapers/your-wallpaper.jpg"
+info "  3. Or launch the TUI: wraith"
+info ""
+info "Backup of previous configs: $BACKUP_DIR"
