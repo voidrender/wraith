@@ -44,7 +44,7 @@ case "${1:-}" in
         ;;
     mic-mute)
         wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
-        local mic_muted=$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo "Muted" || echo "Active")
+        mic_muted=$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo "Muted" || echo "Active")
         notify-send -h string:x-canonical-private-synchronous:mic \
             -i "microphone-sensitivity-muted" "Microphone: $mic_muted"
         ;;
