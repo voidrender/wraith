@@ -1,0 +1,125 @@
+@import "theme.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-weight: bold;
+}
+
+.control-center {
+    background: @cc-bg;
+    border: 2px solid @cc-border;
+    border-radius: 16px;
+    margin: 8px;
+    padding: 8px;
+}
+
+.notification-row {
+    outline: none;
+}
+
+.notification {
+    background: @noti-bg;
+    border-radius: 12px;
+    margin: 4px 8px;
+    padding: 0;
+}
+
+.notification-content {
+    padding: 8px;
+}
+
+.notification:hover {
+    background: @noti-bg-hover;
+}
+
+.notification-default-action {
+    border-radius: 12px;
+}
+
+.close-button {
+    background: @noti-close-bg;
+    color: @noti-fg;
+    border-radius: 50%;
+    margin: 4px;
+    padding: 2px;
+}
+
+.close-button:hover {
+    background: @noti-close-bg-hover;
+}
+
+.notification.critical {
+    background: @noti-urgent;
+}
+
+.summary {
+    color: @noti-fg;
+    font-size: 14px;
+}
+
+.body {
+    color: @noti-fg;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.time {
+    color: @noti-fg;
+    opacity: 0.6;
+    font-size: 10px;
+}
+
+.control-center .notification-row .notification-background .notification {
+    background: @noti-bg;
+}
+
+.widget-title {
+    color: @noti-fg;
+    font-size: 16px;
+    margin: 4px 8px;
+}
+
+.widget-title > button {
+    background: @noti-close-bg;
+    color: @noti-fg;
+    border-radius: 8px;
+    padding: 4px 8px;
+}
+
+.widget-title > button:hover {
+    background: @noti-close-bg-hover;
+}
+
+.widget-dnd {
+    color: @noti-fg;
+    margin: 4px 8px;
+}
+
+.widget-dnd > switch {
+    border-radius: 8px;
+    background: @noti-bg;
+}
+
+.widget-dnd > switch:checked {
+    background: @cc-border;
+}
+
+.widget-dnd > switch slider {
+    border-radius: 8px;
+}
+
+.widget-inhibitors {
+    color: @noti-fg;
+    margin: 4px 8px;
+}
+
+.widget-inhibitors > button {
+    background: @noti-close-bg;
+    color: @noti-fg;
+    border-radius: 8px;
+    padding: 4px 8px;
+}
+
+.widget-inhibitors > button:hover {
+    background: @noti-close-bg-hover;
+}
