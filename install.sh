@@ -96,6 +96,15 @@ fi
 echo ""
 info "Installation complete!"
 info ""
+
+if ! echo "$PATH" | tr ':' '\n' | grep -qx "$HOME/.local/bin"; then
+    warn "\$HOME/.local/bin is not in your PATH."
+    warn "Add it to your shell profile:"
+    warn '  echo '\''export PATH="$HOME/.local/bin:$PATH"'\'' >> ~/.bashrc'
+    warn "Then restart your shell or run: source ~/.bashrc"
+    warn ""
+fi
+
 info "Next steps:"
 info "  1. Add wallpapers to ~/Pictures/wallpapers/"
 info "  2. Run: wraith --apply ~/Pictures/wallpapers/your-wallpaper.jpg"
