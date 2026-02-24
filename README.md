@@ -85,7 +85,7 @@ When a wallpaper is applied, wraith runs the full pipeline: set wallpaper via sw
 | Key | Action |
 |---|---|
 | `q` / `Esc` | Quit |
-| `Tab` | Next tab |
+| `Tab` / `Shift+Tab` | Next / previous tab |
 | `1`–`4` | Jump to tab |
 
 ### Wallpaper Tab

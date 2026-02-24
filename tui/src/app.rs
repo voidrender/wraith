@@ -171,6 +171,12 @@ impl AppState {
         self.tab = Tab::ALL[idx];
     }
 
+    pub fn prev_tab(&mut self) {
+        let len = Tab::ALL.len();
+        let idx = (self.tab.index() + len - 1) % len;
+        self.tab = Tab::ALL[idx];
+    }
+
     fn apply_wallpaper(&mut self) {
         if self.wallpapers.is_empty() {
             self.status = "No wallpapers found".into();
@@ -385,6 +391,10 @@ impl AppState {
                     self.next_tab();
                     return;
                 }
+                KeyCode::BackTab => {
+                    self.prev_tab();
+                    return;
+                }
                 KeyCode::Char('1') => {
                     self.tab = Tab::Wallpaper;
                     return;
@@ -519,6 +529,23 @@ mod tests {
         let mut state = AppState::test_state();
         state.handle_key(KeyCode::Tab);
         assert_eq!(state.tab, Tab::Theme);
+    }
+
+    #[test]
+    fn key_backtab_goes_back() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Tab);
+        assert_eq!(state.tab, Tab::Theme);
+        state.handle_key(KeyCode::BackTab);
+        assert_eq!(state.tab, Tab::Wallpaper);
+    }
+
+    #[test]
+    fn key_backtab_wraps_to_last() {
+        let mut state = AppState::test_state();
+        assert_eq!(state.tab, Tab::Wallpaper);
+        state.handle_key(KeyCode::BackTab);
+        assert_eq!(state.tab, Tab::Settings);
     }
 
     #[test]
