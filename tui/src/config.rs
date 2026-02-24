@@ -83,3 +83,57 @@ pub fn expand_tilde(path: &str) -> PathBuf {
         Path::new(path).to_path_buf()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn expand_tilde_home_prefix() {
+        let expanded = expand_tilde("~/Pictures/wallpapers");
+        let home = dirs::home_dir().unwrap();
+        assert_eq!(expanded, home.join("Pictures/wallpapers"));
+    }
+
+    #[test]
+    fn expand_tilde_absolute_unchanged() {
+        let expanded = expand_tilde("/absolute/path");
+        assert_eq!(expanded, PathBuf::from("/absolute/path"));
+    }
+
+    #[test]
+    fn expand_tilde_relative_unchanged() {
+        let expanded = expand_tilde("relative/path");
+        assert_eq!(expanded, PathBuf::from("relative/path"));
+    }
+
+    #[test]
+    fn config_default_values() {
+        let cfg = Config::default();
+        assert_eq!(cfg.wallpaper_dir, "~/Pictures/wallpapers");
+        assert!(!cfg.light_mode);
+        assert_eq!(cfg.swww.transition_type, "grow");
+        assert_eq!(cfg.swww.transition_duration, 3);
+        assert_eq!(cfg.swww.transition_fps, 60);
+        assert_eq!(cfg.swww.transition_pos, "center");
+    }
+
+    #[test]
+    fn config_toml_roundtrip() {
+        let original = Config::default();
+        let serialized = toml::to_string_pretty(&original).unwrap();
+        let deserialized: Config = toml::from_str(&serialized).unwrap();
+        assert_eq!(deserialized.wallpaper_dir, original.wallpaper_dir);
+        assert_eq!(deserialized.light_mode, original.light_mode);
+        assert_eq!(
+            deserialized.swww.transition_type,
+            original.swww.transition_type
+        );
+        assert_eq!(
+            deserialized.swww.transition_duration,
+            original.swww.transition_duration
+        );
+        assert_eq!(deserialized.swww.transition_fps, original.swww.transition_fps);
+        assert_eq!(deserialized.swww.transition_pos, original.swww.transition_pos);
+    }
+}

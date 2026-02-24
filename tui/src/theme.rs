@@ -125,3 +125,98 @@ impl TuiTheme {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hex_to_color_standard() {
+        assert_eq!(hex_to_color("#FF0000"), Color::Rgb(255, 0, 0));
+    }
+
+    #[test]
+    fn hex_to_color_lowercase() {
+        assert_eq!(hex_to_color("#00ff00"), Color::Rgb(0, 255, 0));
+    }
+
+    #[test]
+    fn hex_to_color_no_hash() {
+        assert_eq!(hex_to_color("0000FF"), Color::Rgb(0, 0, 255));
+    }
+
+    #[test]
+    fn hex_to_color_short_string_fallback() {
+        assert_eq!(hex_to_color("#FFF"), Color::White);
+    }
+
+    #[test]
+    fn hex_to_color_invalid_hex() {
+        assert_eq!(hex_to_color("ZZZZZZ"), Color::Rgb(0, 0, 0));
+    }
+
+    fn sample_pywal_json() -> &'static str {
+        r##"{
+            "wallpaper": "/tmp/wall.png",
+            "colors": {
+                "color0": "#1a1b26",
+                "color1": "#f7768e",
+                "color2": "#9ece6a",
+                "color3": "#e0af68",
+                "color4": "#7aa2f7",
+                "color5": "#bb9af7",
+                "color6": "#7dcfff",
+                "color7": "#a9b1d6",
+                "color8": "#414868",
+                "color9": "#f7768e",
+                "color10": "#9ece6a",
+                "color11": "#e0af68",
+                "color12": "#7aa2f7",
+                "color13": "#bb9af7",
+                "color14": "#7dcfff",
+                "color15": "#c0caf5"
+            },
+            "special": {
+                "background": "#1a1b26",
+                "foreground": "#c0caf5",
+                "cursor": "#c0caf5"
+            }
+        }"##
+    }
+
+    #[test]
+    fn pywal_colors_deserialize() {
+        let colors: PywalColors = serde_json::from_str(sample_pywal_json()).unwrap();
+        assert_eq!(colors.colors.color0, "#1a1b26");
+        assert_eq!(colors.special.foreground, "#c0caf5");
+        assert_eq!(colors.wallpaper, Some("/tmp/wall.png".into()));
+    }
+
+    #[test]
+    fn all_colors_returns_16_in_order() {
+        let colors: PywalColors = serde_json::from_str(sample_pywal_json()).unwrap();
+        let all = colors.all_colors();
+        assert_eq!(all.len(), 16);
+        assert_eq!(all[0], "#1a1b26");
+        assert_eq!(all[4], "#7aa2f7");
+        assert_eq!(all[15], "#c0caf5");
+    }
+
+    #[test]
+    fn tui_theme_from_pywal_maps_fields() {
+        let colors: PywalColors = serde_json::from_str(sample_pywal_json()).unwrap();
+        let theme = TuiTheme::from_pywal(&colors);
+        assert_eq!(theme.bg, hex_to_color("#1a1b26"));
+        assert_eq!(theme.fg, hex_to_color("#c0caf5"));
+        assert_eq!(theme.accent, hex_to_color("#7aa2f7"));
+        assert_eq!(theme.error, hex_to_color("#f7768e"));
+    }
+
+    #[test]
+    fn tui_theme_default_fallback_catppuccin() {
+        let theme = TuiTheme::default_fallback();
+        assert_eq!(theme.bg, Color::Rgb(30, 30, 46));
+        assert_eq!(theme.fg, Color::Rgb(205, 214, 244));
+        assert_eq!(theme.accent, Color::Rgb(137, 180, 250));
+    }
+}

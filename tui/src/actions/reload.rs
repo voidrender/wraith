@@ -48,3 +48,25 @@ pub fn reload_all() -> Vec<(App, bool)> {
         .map(|&app| (app, reload_app(app).unwrap_or(false)))
         .collect()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn app_name_returns_correct_strings() {
+        assert_eq!(App::Hyprland.name(), "Hyprland");
+        assert_eq!(App::Waybar.name(), "Waybar");
+        assert_eq!(App::Kitty.name(), "Kitty");
+        assert_eq!(App::SwayNC.name(), "SwayNC");
+    }
+
+    #[test]
+    fn app_all_has_4_entries_in_order() {
+        assert_eq!(App::ALL.len(), 4);
+        assert_eq!(App::ALL[0], App::Hyprland);
+        assert_eq!(App::ALL[1], App::Waybar);
+        assert_eq!(App::ALL[2], App::Kitty);
+        assert_eq!(App::ALL[3], App::SwayNC);
+    }
+}

@@ -136,6 +136,36 @@ impl AppState {
         }
     }
 
+    #[cfg(test)]
+    pub fn test_state() -> Self {
+        use std::path::PathBuf;
+        let config = Config::default();
+        let reload_results = reload::App::ALL
+            .iter()
+            .map(|&app| (app, None))
+            .collect();
+        Self {
+            config,
+            tab: Tab::Wallpaper,
+            running: true,
+            status: "Ready".into(),
+            tui_theme: TuiTheme::default_fallback(),
+            pywal_colors: None,
+            wallpapers: vec![
+                PathBuf::from("/tmp/a.png"),
+                PathBuf::from("/tmp/b.png"),
+                PathBuf::from("/tmp/c.png"),
+            ],
+            wallpaper_index: 0,
+            light_mode: false,
+            reload_index: 0,
+            reload_results,
+            settings_index: 0,
+            editing_setting: false,
+            edit_buffer: String::new(),
+        }
+    }
+
     pub fn next_tab(&mut self) {
         let idx = (self.tab.index() + 1) % Tab::ALL.len();
         self.tab = Tab::ALL[idx];
@@ -407,4 +437,204 @@ pub fn run(config: Config) -> Result<()> {
     disable_raw_mode()?;
     stdout().execute(LeaveAlternateScreen)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // --- Tab enum ---
+
+    #[test]
+    fn tab_titles() {
+        assert_eq!(Tab::Wallpaper.title(), "Wallpaper");
+        assert_eq!(Tab::Theme.title(), "Theme");
+        assert_eq!(Tab::Reload.title(), "Reload");
+        assert_eq!(Tab::Settings.title(), "Settings");
+    }
+
+    #[test]
+    fn tab_indices() {
+        assert_eq!(Tab::Wallpaper.index(), 0);
+        assert_eq!(Tab::Theme.index(), 1);
+        assert_eq!(Tab::Reload.index(), 2);
+        assert_eq!(Tab::Settings.index(), 3);
+    }
+
+    #[test]
+    fn tab_all_length() {
+        assert_eq!(Tab::ALL.len(), 4);
+    }
+
+    // --- SettingsField enum ---
+
+    #[test]
+    fn settings_field_labels() {
+        assert_eq!(SettingsField::WallpaperDir.label(), "Wallpaper Dir");
+        assert_eq!(SettingsField::TransitionType.label(), "Transition Type");
+        assert_eq!(SettingsField::TransitionDuration.label(), "Transition Duration");
+        assert_eq!(SettingsField::TransitionFps.label(), "Transition FPS");
+        assert_eq!(SettingsField::TransitionPos.label(), "Transition Position");
+    }
+
+    #[test]
+    fn settings_field_all_length() {
+        assert_eq!(SettingsField::ALL.len(), 5);
+    }
+
+    // --- next_tab ---
+
+    #[test]
+    fn next_tab_cycles_through_all_and_wraps() {
+        let mut state = AppState::test_state();
+        assert_eq!(state.tab, Tab::Wallpaper);
+        state.next_tab();
+        assert_eq!(state.tab, Tab::Theme);
+        state.next_tab();
+        assert_eq!(state.tab, Tab::Reload);
+        state.next_tab();
+        assert_eq!(state.tab, Tab::Settings);
+        state.next_tab();
+        assert_eq!(state.tab, Tab::Wallpaper);
+    }
+
+    // --- Global key handling ---
+
+    #[test]
+    fn key_q_quits() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Char('q'));
+        assert!(!state.running);
+    }
+
+    #[test]
+    fn key_esc_quits_when_not_editing() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Esc);
+        assert!(!state.running);
+    }
+
+    #[test]
+    fn key_tab_advances() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Tab);
+        assert_eq!(state.tab, Tab::Theme);
+    }
+
+    #[test]
+    fn key_number_selects_tab() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Char('3'));
+        assert_eq!(state.tab, Tab::Reload);
+        state.handle_key(KeyCode::Char('1'));
+        assert_eq!(state.tab, Tab::Wallpaper);
+        state.handle_key(KeyCode::Char('4'));
+        assert_eq!(state.tab, Tab::Settings);
+        state.handle_key(KeyCode::Char('2'));
+        assert_eq!(state.tab, Tab::Theme);
+    }
+
+    // --- Wallpaper navigation ---
+
+    #[test]
+    fn wallpaper_j_moves_down() {
+        let mut state = AppState::test_state();
+        assert_eq!(state.wallpaper_index, 0);
+        state.handle_key(KeyCode::Char('j'));
+        assert_eq!(state.wallpaper_index, 1);
+    }
+
+    #[test]
+    fn wallpaper_k_wraps_up() {
+        let mut state = AppState::test_state();
+        assert_eq!(state.wallpaper_index, 0);
+        state.handle_key(KeyCode::Char('k'));
+        assert_eq!(state.wallpaper_index, 2); // wraps to last
+    }
+
+    #[test]
+    fn wallpaper_j_wraps_down() {
+        let mut state = AppState::test_state();
+        state.wallpaper_index = 2;
+        state.handle_key(KeyCode::Char('j'));
+        assert_eq!(state.wallpaper_index, 0);
+    }
+
+    #[test]
+    fn wallpaper_empty_list_no_panic() {
+        let mut state = AppState::test_state();
+        state.wallpapers.clear();
+        state.handle_key(KeyCode::Char('j'));
+        state.handle_key(KeyCode::Char('k'));
+        // No panic is the assertion
+    }
+
+    // --- Settings navigation and editing ---
+
+    #[test]
+    fn settings_j_k_navigate() {
+        let mut state = AppState::test_state();
+        state.tab = Tab::Settings;
+        state.handle_key(KeyCode::Char('j'));
+        assert_eq!(state.settings_index, 1);
+        state.handle_key(KeyCode::Char('k'));
+        assert_eq!(state.settings_index, 0);
+    }
+
+    #[test]
+    fn settings_enter_starts_editing() {
+        let mut state = AppState::test_state();
+        state.tab = Tab::Settings;
+        state.handle_key(KeyCode::Enter);
+        assert!(state.editing_setting);
+        assert_eq!(state.edit_buffer, state.config.wallpaper_dir);
+    }
+
+    #[test]
+    fn settings_typing_and_backspace() {
+        let mut state = AppState::test_state();
+        state.tab = Tab::Settings;
+        state.handle_key(KeyCode::Enter); // start editing
+        state.handle_key(KeyCode::Char('X'));
+        assert!(state.edit_buffer.ends_with('X'));
+        state.handle_key(KeyCode::Backspace);
+        assert!(!state.edit_buffer.ends_with('X'));
+    }
+
+    #[test]
+    fn settings_esc_cancels_edit_doesnt_quit() {
+        let mut state = AppState::test_state();
+        state.tab = Tab::Settings;
+        state.handle_key(KeyCode::Enter); // start editing
+        assert!(state.editing_setting);
+        state.handle_key(KeyCode::Esc);
+        assert!(!state.editing_setting);
+        assert!(state.running); // didn't quit
+    }
+
+    // --- Theme ---
+
+    #[test]
+    fn theme_l_toggles_light_mode() {
+        let mut state = AppState::test_state();
+        state.tab = Tab::Theme;
+        assert!(!state.light_mode);
+        state.handle_key(KeyCode::Char('l'));
+        assert!(state.light_mode);
+        assert!(state.config.light_mode);
+        state.handle_key(KeyCode::Char('l'));
+        assert!(!state.light_mode);
+    }
+
+    // --- Reload navigation ---
+
+    #[test]
+    fn reload_j_k_navigate() {
+        let mut state = AppState::test_state();
+        state.tab = Tab::Reload;
+        state.handle_key(KeyCode::Char('j'));
+        assert_eq!(state.reload_index, 1);
+        state.handle_key(KeyCode::Char('k'));
+        assert_eq!(state.reload_index, 0);
+    }
 }
