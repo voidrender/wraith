@@ -1,0 +1,68 @@
+use ratatui::{
+    prelude::*,
+    style::{Modifier, Style},
+    text::{Line, Span},
+    widgets::{Block, Borders, List, ListItem},
+    Frame,
+};
+
+use crate::app::{AppState, SettingsField};
+
+pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
+    let items: Vec<ListItem> = SettingsField::ALL
+        .iter()
+        .enumerate()
+        .map(|(i, field)| {
+            let marker = if i == state.settings_index {
+                "▸ "
+            } else {
+                "  "
+            };
+
+            let value = if state.editing_setting && i == state.settings_index {
+                format!("{}▏", state.edit_buffer)
+            } else {
+                current_value(state, field)
+            };
+
+            let label_style = if i == state.settings_index {
+                Style::default()
+                    .fg(state.tui_theme.accent)
+                    .add_modifier(Modifier::BOLD)
+            } else {
+                Style::default().fg(state.tui_theme.fg)
+            };
+
+            let value_style = if state.editing_setting && i == state.settings_index {
+                Style::default().fg(state.tui_theme.highlight)
+            } else {
+                Style::default().fg(state.tui_theme.subtle)
+            };
+
+            ListItem::new(Line::from(vec![
+                Span::styled(format!("{}{:<22}", marker, field.label()), label_style),
+                Span::styled(value, value_style),
+            ]))
+        })
+        .collect();
+
+    let list = List::new(items).block(
+        Block::default()
+            .borders(Borders::ALL)
+            .border_style(Style::default().fg(state.tui_theme.subtle))
+            .title(" Settings ")
+            .title_style(Style::default().fg(state.tui_theme.accent)),
+    );
+
+    frame.render_widget(list, area);
+}
+
+fn current_value(state: &AppState, field: &SettingsField) -> String {
+    match field {
+        SettingsField::WallpaperDir => state.config.wallpaper_dir.clone(),
+        SettingsField::TransitionType => state.config.swww.transition_type.clone(),
+        SettingsField::TransitionDuration => state.config.swww.transition_duration.to_string(),
+        SettingsField::TransitionFps => state.config.swww.transition_fps.to_string(),
+        SettingsField::TransitionPos => state.config.swww.transition_pos.clone(),
+    }
+}

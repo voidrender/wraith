@@ -1,0 +1,85 @@
+use anyhow::{Context, Result};
+use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Config {
+    pub wallpaper_dir: String,
+    pub light_mode: bool,
+    pub swww: SwwwConfig,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SwwwConfig {
+    pub transition_type: String,
+    pub transition_duration: u32,
+    pub transition_fps: u32,
+    pub transition_pos: String,
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        Self {
+            wallpaper_dir: "~/Pictures/wallpapers".into(),
+            light_mode: false,
+            swww: SwwwConfig::default(),
+        }
+    }
+}
+
+impl Default for SwwwConfig {
+    fn default() -> Self {
+        Self {
+            transition_type: "grow".into(),
+            transition_duration: 3,
+            transition_fps: 60,
+            transition_pos: "center".into(),
+        }
+    }
+}
+
+impl Config {
+    pub fn config_path() -> PathBuf {
+        dirs::config_dir()
+            .unwrap_or_else(|| PathBuf::from("~/.config"))
+            .join("wraith")
+            .join("config.toml")
+    }
+
+    pub fn load() -> Result<Self> {
+        let path = Self::config_path();
+        if path.exists() {
+            let contents = std::fs::read_to_string(&path)
+                .with_context(|| format!("Failed to read config: {}", path.display()))?;
+            toml::from_str(&contents).with_context(|| "Failed to parse config.toml")
+        } else {
+            let config = Self::default();
+            config.save()?;
+            Ok(config)
+        }
+    }
+
+    pub fn save(&self) -> Result<()> {
+        let path = Self::config_path();
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        let contents = toml::to_string_pretty(self)?;
+        std::fs::write(&path, contents)?;
+        Ok(())
+    }
+
+    pub fn wallpaper_dir_expanded(&self) -> PathBuf {
+        expand_tilde(&self.wallpaper_dir)
+    }
+}
+
+pub fn expand_tilde(path: &str) -> PathBuf {
+    if let Some(stripped) = path.strip_prefix("~/") {
+        dirs::home_dir()
+            .unwrap_or_else(|| PathBuf::from("/tmp"))
+            .join(stripped)
+    } else {
+        Path::new(path).to_path_buf()
+    }
+}

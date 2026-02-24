@@ -1,0 +1,87 @@
+mod actions;
+mod app;
+mod config;
+mod theme;
+mod ui;
+
+use anyhow::Result;
+use clap::Parser;
+use std::path::PathBuf;
+
+use actions::{pywal, reload, template, wallpaper};
+use config::Config;
+
+#[derive(Parser)]
+#[command(name = "wraith", about = "Lightweight Hyprland theme manager")]
+struct Cli {
+    /// Apply a wallpaper and run the full theme pipeline
+    #[arg(long)]
+    apply: Option<PathBuf>,
+
+    /// Cycle to the next wallpaper
+    #[arg(long)]
+    next_wallpaper: bool,
+
+    /// Cycle to the previous wallpaper
+    #[arg(long)]
+    prev_wallpaper: bool,
+
+    /// Reload all themed applications
+    #[arg(long)]
+    reload: bool,
+}
+
+fn main() -> Result<()> {
+    let cli = Cli::parse();
+    let config = Config::load()?;
+
+    if let Some(path) = cli.apply {
+        return run_apply_pipeline(&path, &config);
+    }
+
+    if cli.next_wallpaper {
+        let path = wallpaper::cycle_wallpaper(&config, wallpaper::CycleDirection::Next)?;
+        return run_apply_pipeline(&path, &config);
+    }
+
+    if cli.prev_wallpaper {
+        let path = wallpaper::cycle_wallpaper(&config, wallpaper::CycleDirection::Prev)?;
+        return run_apply_pipeline(&path, &config);
+    }
+
+    if cli.reload {
+        let results = reload::reload_all();
+        for (app, ok) in &results {
+            let status = if *ok { "ok" } else { "FAIL" };
+            println!("  {} ... {}", app.name(), status);
+        }
+        return Ok(());
+    }
+
+    // No flags — launch TUI
+    app::run(config)
+}
+
+fn run_apply_pipeline(path: &PathBuf, config: &Config) -> Result<()> {
+    println!("Setting wallpaper: {}", path.display());
+    wallpaper::set_wallpaper(path, config)?;
+
+    println!("Generating colors with pywal...");
+    pywal::generate_colors(path, config.light_mode)?;
+
+    println!("Deploying templates...");
+    let deployed = template::deploy_templates()?;
+    for target in &deployed {
+        println!("  -> {}", target);
+    }
+
+    println!("Reloading apps...");
+    let results = reload::reload_all();
+    for (app, ok) in &results {
+        let status = if *ok { "ok" } else { "FAIL" };
+        println!("  {} ... {}", app.name(), status);
+    }
+
+    println!("Done.");
+    Ok(())
+}
