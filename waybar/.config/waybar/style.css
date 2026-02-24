@@ -1,0 +1,95 @@
+@import "theme.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free";
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @bar-bg;
+    color: @bar-fg;
+}
+
+tooltip {
+    background: @bar-bg;
+    border: 1px solid @wb-act-bg;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: @bar-fg;
+}
+
+/* Pill groups */
+#pill-left,
+#pill-center,
+#pill-right1,
+#pill-right2,
+#pill-right3 {
+    background: @bar-bg;
+    border-radius: 20px;
+    margin: 4px 2px;
+    padding: 0 4px;
+}
+
+/* Module defaults */
+#taskbar,
+#mpris,
+#clock,
+#privacy,
+#tray,
+#battery,
+#backlight,
+#network,
+#pulseaudio,
+#idle_inhibitor,
+#custom-swaync,
+#custom-power {
+    padding: 2px 8px;
+    margin: 2px 1px;
+    border-radius: 16px;
+    color: @bar-fg;
+}
+
+/* Hover */
+#taskbar button:hover,
+#mpris:hover,
+#clock:hover,
+#tray:hover,
+#battery:hover,
+#backlight:hover,
+#network:hover,
+#pulseaudio:hover,
+#idle_inhibitor:hover,
+#custom-swaync:hover,
+#custom-power:hover {
+    background: @wb-hvr-bg;
+    color: @wb-hvr-fg;
+}
+
+/* Active/focused */
+#taskbar button.active {
+    background: @wb-act-bg;
+    color: @wb-act-fg;
+    border-radius: 16px;
+}
+
+/* Battery states */
+#battery.charging {
+    color: @color2;
+}
+
+#battery.warning:not(.charging) {
+    color: @color3;
+}
+
+#battery.critical:not(.charging) {
+    color: @color1;
+}
+
+/* Idle inhibitor active */
+#idle_inhibitor.activated {
+    background: @wb-act-bg;
+    color: @wb-act-fg;
+}

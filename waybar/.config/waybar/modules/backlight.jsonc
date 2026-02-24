@@ -1,0 +1,10 @@
+{
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{icon} {percent}%",
+    "format-icons": ["", "", "", "", "", "", "", "", ""],
+    "tooltip": false,
+    "on-scroll-up": "wr-brightness.sh up",
+    "on-scroll-down": "wr-brightness.sh down"
+  }
+}
