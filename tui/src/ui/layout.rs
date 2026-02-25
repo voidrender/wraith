@@ -8,8 +8,21 @@ use ratatui::{
 
 use crate::app::{AppState, Tab};
 
+const LOGO: &str = r#" █     █░ ██▀███   ▄▄▄       ██▓▄▄▄█████▓ ██░ ██
+▓█░ █ ░█░▓██ ▒ ██▒▒████▄    ▓██▒▓  ██▒ ▓▒▓██░ ██▒
+▒█░ █ ░█ ▓██ ░▄█ ▒▒██  ▀█▄  ▒██▒▒ ▓██░ ▒░▒██▀▀██░
+░█░ █ ░█ ▒██▀▀█▄  ░██▄▄▄▄██ ░██░░ ▓██▓ ░ ░▓█ ░██
+░░██▒██▓ ░██▓ ▒██▒ ▓█   ▓██▒░██░  ▒██▒ ░ ░▓█▒░██▓
+░ ▓░▒ ▒  ░ ▒▓ ░▒▓░ ▒▒   ▓▒█░░▓    ▒ ░░    ▒ ░░▒░▒
+  ▒ ░ ░    ░▒ ░ ▒░  ▒   ▒▒ ░ ▒ ░    ░     ▒ ░▒░ ░
+  ░   ░    ░░   ░   ░   ▒    ▒ ░  ░       ░  ░░ ░
+    ░       ░           ░  ░ ░             ░  ░  ░"#;
+
+pub const LOGO_HEIGHT: u16 = 9;
+
 pub fn main_layout(area: Rect) -> Vec<Rect> {
     Layout::vertical([
+        Constraint::Length(LOGO_HEIGHT), // logo
         Constraint::Length(3),  // tabs
         Constraint::Min(1),    // content
         Constraint::Length(3),  // status
@@ -17,6 +30,18 @@ pub fn main_layout(area: Rect) -> Vec<Rect> {
     ])
     .split(area)
     .to_vec()
+}
+
+pub fn render_logo(frame: &mut Frame, area: Rect, state: &AppState) {
+    let lines: Vec<Line> = LOGO
+        .lines()
+        .map(|l| Line::from(Span::styled(l, Style::default().fg(state.tui_theme.accent))))
+        .collect();
+
+    let logo = Paragraph::new(lines)
+        .alignment(ratatui::layout::Alignment::Center);
+
+    frame.render_widget(logo, area);
 }
 
 pub fn render_tabs(frame: &mut Frame, area: Rect, state: &AppState) {

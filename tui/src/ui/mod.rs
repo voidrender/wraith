@@ -11,17 +11,18 @@ use crate::app::{AppState, Tab};
 pub fn render(frame: &mut Frame, state: &AppState) {
     let chunks = layout::main_layout(frame.area());
 
-    layout::render_tabs(frame, chunks[0], state);
+    layout::render_logo(frame, chunks[0], state);
+    layout::render_tabs(frame, chunks[1], state);
 
     match state.tab {
-        Tab::Wallpaper => wallpaper_tab::render(frame, chunks[1], state),
-        Tab::Theme => theme_tab::render(frame, chunks[1], state),
-        Tab::Reload => reload_tab::render(frame, chunks[1], state),
-        Tab::Settings => settings_tab::render(frame, chunks[1], state),
+        Tab::Wallpaper => wallpaper_tab::render(frame, chunks[2], state),
+        Tab::Theme => theme_tab::render(frame, chunks[2], state),
+        Tab::Reload => reload_tab::render(frame, chunks[2], state),
+        Tab::Settings => settings_tab::render(frame, chunks[2], state),
     }
 
-    layout::render_status(frame, chunks[2], state);
-    layout::render_footer(frame, chunks[3], state);
+    layout::render_status(frame, chunks[3], state);
+    layout::render_footer(frame, chunks[4], state);
 }
 
 #[cfg(test)]
@@ -32,7 +33,7 @@ mod tests {
     use ratatui::{backend::TestBackend, Terminal};
 
     fn render_state(state: &AppState) {
-        let backend = TestBackend::new(80, 24);
+        let backend = TestBackend::new(80, 34);
         let mut terminal = Terminal::new(backend).unwrap();
         terminal.draw(|frame| render(frame, state)).unwrap();
     }
