@@ -87,27 +87,25 @@ for rel in "${BACKUP_DIRS[@]}"; do
     fi
 done
 
-# --- Remove existing (stow needs clean targets) ---
-info "Removing existing config directories for stow..."
+# --- Unstow previous install (safe symlink removal) ---
+info "Removing previous stow links..."
+cd "$WRAITH_DIR"
+for pkg in "${STOW_PACKAGES[@]}"; do
+    stow -D "$pkg" -t "$HOME" 2>/dev/null || true
+done
+
+# Remove non-stow managed conflicts
 for rel in .config/hypr .config/waybar .config/kitty .config/rofi .config/swaync .config/wlogout .config/wal/templates; do
     target="$HOME/$rel"
-    if [[ -d "$target" ]]; then
+    # Only remove real directories, never follow symlinks into the repo
+    if [[ -d "$target" && ! -L "$target" ]]; then
         rm -rf "$target"
         info "  Removed $target"
     fi
 done
 
-# Remove individual script files that stow will manage
-for script in wr-screenshot.sh wr-volume.sh wr-brightness.sh wr-dontkillsteam.sh; do
-    target="$HOME/.local/bin/$script"
-    if [[ -f "$target" ]]; then
-        rm -f "$target"
-    fi
-done
-
 # --- Stow ---
 info "Stowing packages..."
-cd "$WRAITH_DIR"
 for pkg in "${STOW_PACKAGES[@]}"; do
     stow -v "$pkg" -t "$HOME"
     info "  Stowed $pkg"
