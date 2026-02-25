@@ -32,10 +32,10 @@
   "hide-on-action": true,
   "text-empty": "No Notifications",
   "widgets": [
+    "buttons-grid",
     "inhibitors",
     "title",
     "dnd",
-    "buttons-grid",
     "notifications"
   ],
   "widget-config": {
@@ -58,7 +58,7 @@
     "buttons-grid": {
       "actions": [
         {
-          "label": "󰖖",
+          "label": "󰅶",
           "type": "toggle",
           "active": true,
           "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && killall hypridle || hypridle &'",
