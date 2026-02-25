@@ -169,7 +169,6 @@ Installed to `~/.local/bin/`:
 | `wr-volume.sh` | Volume control via PipeWire (`up`, `down`, `mute`, `mic-mute`) |
 | `wr-brightness.sh` | Brightness control via brightnessctl (`up`, `down`) |
 | `wr-screenshot.sh` | Screenshot capture via grim+slurp (`area`, `monitor`, `all`) |
-| `wr-dontkillsteam.sh` | Minimizes Steam instead of killing it; kills other windows normally |
 
 ## Project Structure
 
