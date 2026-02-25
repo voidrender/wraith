@@ -1,9 +1,1 @@
-configuration {
-    modi: "drun,window,run";
-    show-icons: true;
-    icon-theme: "Papirus";
-    drun-display-format: "{name}";
-    font: "JetBrainsMono Nerd Font 11";
-}
-
 @theme "theme"
