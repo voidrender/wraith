@@ -76,15 +76,15 @@
           "update-command": "sh -c 'pgrep -x hypridle > /dev/null && echo false || echo true'"
         },
         {
-          "label": " ",
+          "label": "󰕾",
           "command": "amixer set Master toggle"
         },
         {
-          "label": "",
+          "label": "󰎈",
           "command": "amixer set Capture toggle"
         },
         {
-          "label": " ",
+          "label": "󰖩",
           "command": "nm-connection-editor"
         },
         {
