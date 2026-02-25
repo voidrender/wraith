@@ -1,6 +1,6 @@
 use anyhow::{bail, Context, Result};
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Stdio};
 
 use crate::config::Config;
 
@@ -42,6 +42,8 @@ pub fn set_wallpaper(path: &Path, config: &Config) -> Result<()> {
         .arg(config.swww.transition_fps.to_string())
         .arg("--transition-pos")
         .arg(&config.swww.transition_pos)
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
         .status()
         .context("Failed to run swww")?;
 

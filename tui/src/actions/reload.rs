@@ -1,5 +1,5 @@
 use anyhow::Result;
-use std::process::Command;
+use std::process::{Command, Stdio};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum App {
@@ -24,16 +24,28 @@ impl App {
 
 pub fn reload_app(app: App) -> Result<bool> {
     let status = match app {
-        App::Hyprland => Command::new("hyprctl").arg("reload").status(),
+        App::Hyprland => Command::new("hyprctl")
+            .arg("reload")
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status(),
         App::Waybar => Command::new("killall")
             .arg("-SIGUSR2")
             .arg("waybar")
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
             .status(),
         App::Kitty => Command::new("killall")
             .arg("-SIGUSR1")
             .arg("kitty")
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
             .status(),
-        App::SwayNC => Command::new("swaync-client").arg("-rs").status(),
+        App::SwayNC => Command::new("swaync-client")
+            .arg("-rs")
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status(),
     };
 
     match status {
