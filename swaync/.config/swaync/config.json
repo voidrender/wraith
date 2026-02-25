@@ -31,7 +31,7 @@
   "hide-on-clear": false,
   "hide-on-action": true,
   "text-empty": "No Notifications",
-  "widgets": ["inhibitors", "title", "dnd", "notifications"],
+  "widgets": ["inhibitors", "title", "dnd", "menubar", "notifications"],
   "widget-config": {
     "notifications": {
       "vexpand": true
@@ -48,6 +48,21 @@
     },
     "dnd": {
       "text": "Do Not Disturb"
+    },
+    "menubar": {
+      "menu#toggles": {
+        "label": "Toggles",
+        "position": "left",
+        "actions": [
+          {
+            "label": "Idle Inhibitor",
+            "type": "toggle",
+            "active": true,
+            "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && killall hypridle || hypridle &'",
+            "update-command": "sh -c 'pgrep -x hypridle > /dev/null && echo false || echo true'"
+          }
+        ]
+      }
     }
   }
 }

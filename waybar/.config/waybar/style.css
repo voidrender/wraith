@@ -43,7 +43,6 @@ tooltip label {
 #backlight,
 #network,
 #pulseaudio,
-#idle_inhibitor,
 #custom-swaync,
 #custom-power {
     padding: 2px 8px;
@@ -61,7 +60,6 @@ tooltip label {
 #backlight:hover,
 #network:hover,
 #pulseaudio:hover,
-#idle_inhibitor:hover,
 #custom-swaync:hover,
 #custom-power:hover {
     background: @wb-hvr-bg;
@@ -86,10 +84,4 @@ tooltip label {
 
 #battery.critical:not(.charging) {
     color: @color1;
-}
-
-/* Idle inhibitor active */
-#idle_inhibitor.activated {
-    background: @wb-act-bg;
-    color: @wb-act-fg;
 }

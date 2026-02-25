@@ -34,6 +34,6 @@
   },
   "group/pill#right3": {
     "orientation": "inherit",
-    "modules": ["idle_inhibitor", "custom/swaync", "custom/power"]
+    "modules": ["custom/swaync", "custom/power"]
   }
 }
