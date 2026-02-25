@@ -1,0 +1,108 @@
+/* Floating notification popup styling
+ * Adapted from HyprNova nova-dark, using wraith pywal colors */
+
+* {
+    all: unset;
+    font-size: 14px;
+    font-family: "JetBrainsMono Nerd Font";
+    font-weight: bold;
+    transition: 200ms;
+}
+
+.notification-row {
+    outline: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Floating notifications (popups) */
+.floating-notifications.background .notification-row .notification-background {
+    background: alpha(@background, .55);
+    box-shadow: 0 0 8px 0 rgba(0, 0, 0, .6);
+    border: 1px solid @noti-bg-focus;
+    border-radius: 24px;
+    margin: 16px;
+    padding: 0;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification {
+    padding: 6px;
+    border-radius: 12px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification.critical {
+    border: 2px solid @noti-urgent;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification .notification-content {
+    margin: 14px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * {
+    min-height: 3.4em;
+}
+
+/* Action buttons */
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action {
+    border-radius: 8px;
+    background-color: @background-alt;
+    margin: 6px;
+    border: 1px solid transparent;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action:hover {
+    background-color: @noti-bg-hover;
+    border: 1px solid @noti-bg-focus;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action:active {
+    background-color: @noti-bg-focus;
+    color: @background;
+}
+
+/* Image */
+.image {
+    margin: 10px 20px 10px 0;
+}
+
+/* Text */
+.summary {
+    color: @noti-fg;
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.body {
+    color: @noti-fg;
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+
+/* Close button */
+.floating-notifications.background .notification-row .notification-background .close-button {
+    margin: 6px;
+    padding: 2px;
+    border-radius: 6px;
+    background-color: transparent;
+    color: @noti-fg;
+    border: 1px solid transparent;
+}
+
+.floating-notifications.background .notification-row .notification-background .close-button:hover {
+    background-color: @noti-close-bg;
+}
+
+.floating-notifications.background .notification-row .notification-background .close-button:active {
+    background-color: @noti-close-bg-hover;
+    color: @background;
+}
+
+/* Progress bars */
+.notification.critical progress {
+    background-color: @noti-urgent;
+}
+
+.notification.low progress,
+.notification.normal progress {
+    background-color: @noti-bg-focus;
+}

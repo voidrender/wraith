@@ -4,6 +4,7 @@
 @define-color wb-act-fg {background};
 @define-color wb-hvr-bg {color4};
 @define-color wb-hvr-fg {background};
+@define-color wb-muted-fg {color8};
 
 @define-color color0 {color0};
 @define-color color1 {color1};

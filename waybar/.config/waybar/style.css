@@ -31,6 +31,7 @@ tooltip label {
     border-radius: 20px;
     margin: 4px 2px;
     padding: 0 4px;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .3);
 }
 
 /* Module defaults */
@@ -49,6 +50,36 @@ tooltip label {
     margin: 2px 1px;
     border-radius: 16px;
     color: @bar-fg;
+    transition: 200ms;
+}
+
+/* Per-module accent colors */
+#clock {
+    color: @color3;
+}
+
+#battery {
+    color: @color2;
+}
+
+#network {
+    color: @color6;
+}
+
+#pulseaudio {
+    color: @color5;
+}
+
+#backlight {
+    color: @color4;
+}
+
+#custom-swaync {
+    color: @color4;
+}
+
+#custom-power {
+    color: @color1;
 }
 
 /* Hover */
@@ -71,6 +102,7 @@ tooltip label {
     background: @wb-act-bg;
     color: @wb-act-fg;
     border-radius: 16px;
+    transition: 300ms cubic-bezier(.55, -0.68, .48, 1.682);
 }
 
 /* Battery states */
@@ -83,5 +115,15 @@ tooltip label {
 }
 
 #battery.critical:not(.charging) {
+    color: @color1;
+}
+
+/* Pulseaudio muted */
+#pulseaudio.muted {
+    color: @wb-muted-fg;
+}
+
+/* Network disconnected */
+#network.disconnected {
     color: @color1;
 }

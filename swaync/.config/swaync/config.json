@@ -14,6 +14,7 @@
   "control-center-margin-left": 0,
   "notification-2fa-action": true,
   "notification-inline-replies": false,
+  "notification-icon-size": 48,
   "notification-body-image-height": 100,
   "notification-body-image-width": 200,
   "timeout": 10,
@@ -29,16 +30,22 @@
   "image-visibility": "when-available",
   "transition-time": 200,
   "hide-on-clear": false,
-  "hide-on-action": true,
+  "hide-on-action": false,
   "text-empty": "No Notifications",
   "widgets": [
+    "label",
     "buttons-grid",
+    "mpris",
     "inhibitors",
     "title",
     "dnd",
     "notifications"
   ],
   "widget-config": {
+    "label": {
+      "max-lines": 1,
+      "text": " "
+    },
     "notifications": {
       "vexpand": true
     },
@@ -50,10 +57,14 @@
     "title": {
       "text": "Notifications",
       "clear-all-button": true,
-      "button-text": "Clear All"
+      "button-text": " 󰎟 "
     },
     "dnd": {
       "text": "Do Not Disturb"
+    },
+    "mpris": {
+      "image-size": 96,
+      "image-radius": 12
     },
     "buttons-grid": {
       "actions": [
@@ -63,6 +74,22 @@
           "active": true,
           "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && killall hypridle || hypridle &'",
           "update-command": "sh -c 'pgrep -x hypridle > /dev/null && echo false || echo true'"
+        },
+        {
+          "label": " ",
+          "command": "amixer set Master toggle"
+        },
+        {
+          "label": "",
+          "command": "amixer set Capture toggle"
+        },
+        {
+          "label": " ",
+          "command": "nm-connection-editor"
+        },
+        {
+          "label": "󰂯",
+          "command": "blueman-manager"
         }
       ]
     }

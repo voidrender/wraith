@@ -9,6 +9,8 @@
 @define-color cc-bg rgba({background.rgb}, 0.85);
 @define-color cc-border {color4};
 
+@define-color background-alt alpha(@color0, .4);
+
 @define-color color0 {color0};
 @define-color color1 {color1};
 @define-color color2 {color2};
