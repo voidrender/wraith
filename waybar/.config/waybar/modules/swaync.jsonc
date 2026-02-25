@@ -1,8 +1,8 @@
 {
   "custom/swaync": {
     "tooltip": true,
-    "tooltip-format": "Notifications: {}",
-    "format": "{icon} {}",
+    "tooltip-format": "Notifications: {0}",
+    "format": "{icon} {0}",
     "format-icons": {
       "notification": "󰦕",
       "none": "󰂚",
