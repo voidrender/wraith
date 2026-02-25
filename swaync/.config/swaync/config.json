@@ -35,7 +35,7 @@
     "inhibitors",
     "title",
     "dnd",
-    "menubar",
+    "buttons-grid",
     "notifications"
   ],
   "widget-config": {
@@ -55,20 +55,16 @@
     "dnd": {
       "text": "Do Not Disturb"
     },
-    "menubar": {
-      "menu#idle": {
-        "label": "󰖖",
-        "position": "left",
-        "actions": [
-          {
-            "label": "󰖖 Idle Inhibitor",
-            "type": "toggle",
-            "active": true,
-            "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && killall hypridle || hypridle &'",
-            "update-command": "sh -c 'pgrep -x hypridle > /dev/null && echo false || echo true'"
-          }
-        ]
-      }
+    "buttons-grid": {
+      "actions": [
+        {
+          "label": "󰖖",
+          "type": "toggle",
+          "active": true,
+          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && killall hypridle || hypridle &'",
+          "update-command": "sh -c 'pgrep -x hypridle > /dev/null && echo false || echo true'"
+        }
+      ]
     }
   }
 }
