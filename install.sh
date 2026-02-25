@@ -35,6 +35,9 @@ PACMAN_DEPS=(
     jq
     playerctl
     libnotify        # notify-send
+    # Fonts
+    ttf-firacode-nerd
+    otf-font-awesome
 )
 
 AUR_DEPS=(
