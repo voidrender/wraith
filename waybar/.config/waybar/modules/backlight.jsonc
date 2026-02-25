@@ -2,9 +2,16 @@
   "backlight": {
     "device": "intel_backlight",
     "format": "{icon} {percent}%",
-    "format-icons": ["", "", "", "", "", "", "", "", ""],
+    "format-icons": [
+      "󰃛",
+      "󰃜",
+      "󰃝",
+      "󰃞",
+      "󰃟",
+      "󰃠"
+    ],
     "tooltip": false,
-    "on-scroll-up": "wr-brightness.sh up",
-    "on-scroll-down": "wr-brightness.sh down"
+    "on-scroll-up": "~/.local/bin/wr-brightness.sh up",
+    "on-scroll-down": "~/.local/bin/wr-brightness.sh down"
   }
 }

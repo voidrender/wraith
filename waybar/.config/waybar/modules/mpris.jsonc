@@ -3,12 +3,12 @@
     "format": "{player_icon} {title} - {artist}",
     "format-paused": "{player_icon} {status_icon} {title} - {artist}",
     "player-icons": {
-      "default": "",
-      "spotify": "",
-      "firefox": ""
+      "default": "󰐊",
+      "spotify": "󰓫",
+      "firefox": "󰈹"
     },
     "status-icons": {
-      "paused": ""
+      "paused": "󰏤"
     },
     "max-length": 40
   }

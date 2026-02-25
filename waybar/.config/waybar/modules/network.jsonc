@@ -1,7 +1,7 @@
 {
   "network": {
-    "format-wifi": " {signalStrength}%",
-    "format-ethernet": " {ipaddr}",
+    "format-wifi": "󰖩 {signalStrength}%",
+    "format-ethernet": "󰈀 {ipaddr}",
     "format-disconnected": "󰖪",
     "tooltip-format": "{ifname}: {ipaddr}/{cidr}\n{essid} ({signalStrength}%)",
     "on-click": "nm-connection-editor"
