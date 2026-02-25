@@ -27,6 +27,10 @@ PACMAN_DEPS=(
     # Runtime — themed apps
     waybar
     kitty
+    # Runtime — audio
+    pipewire
+    wireplumber
+    pipewire-pulse
     # Runtime — script dependencies
     brightnessctl
     grim
