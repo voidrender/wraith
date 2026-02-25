@@ -156,6 +156,7 @@ transition_pos = "center"
 | Waybar | `killall -SIGUSR2 waybar` | `colors-waybar.css` | `~/.config/waybar/theme.css` |
 | Kitty | `killall -SIGUSR1 kitty` | `colors-kitty.conf` | `~/.config/kitty/theme.conf` |
 | SwayNC | `swaync-client -rs` | `colors-swaync.css` | `~/.config/swaync/theme.css` |
+| GTK4/libadwaita | _(reads on launch)_ | `colors-gtk4.css` | `~/.config/gtk-4.0/gtk.css` |
 | Rofi | _(reads on launch)_ | `colors-rofi.rasi` | `~/.config/rofi/theme.rasi` |
 
 Templates live in `wal/.config/wal/templates/` and use pywal's Jinja2 syntax (`{color0}`–`{color15}`, `{background}`, `{foreground}`, `{cursor}`).

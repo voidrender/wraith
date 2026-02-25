@@ -27,6 +27,10 @@ const MAPPINGS: &[TemplateMapping] = &[
         source: "colors-swaync.css",
         target: ".config/swaync/theme.css",
     },
+    TemplateMapping {
+        source: "colors-gtk4.css",
+        target: ".config/gtk-4.0/gtk.css",
+    },
 ];
 
 pub fn deploy_templates() -> Result<Vec<String>> {
