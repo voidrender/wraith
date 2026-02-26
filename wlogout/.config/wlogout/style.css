@@ -1,4 +1,4 @@
-@import url("../../waybar/theme.css");
+@import url("../waybar/theme.css");
 
 * {
     background-image: none;
@@ -22,7 +22,6 @@ button {
     box-shadow: none;
     text-shadow: none;
     margin: 10px;
-    animation: gradient_f 20s ease-in infinite;
     transition: all 0.3s ease-in;
 }
 
@@ -33,34 +32,33 @@ button:focus {
 
 button:hover {
     background-color: @wb-hvr-bg;
-    background-size: 50%;
+    background-size: 25%;
     border-radius: 36px;
-    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 8px 2px rgba(0, 0, 0, 0.3);
     color: transparent;
-    transition: all 0.3s cubic-bezier(0.55, 0.0, 0.28, 1.682),
-                box-shadow 0.5s ease-in;
+    transition: all 0.3s ease-in-out;
 }
 
 #lock {
-    background-image: image(url("/usr/share/wlogout/icons/lock.png"));
+    background-image: url("/usr/share/wlogout/icons/lock.png");
 }
 
 #logout {
-    background-image: image(url("/usr/share/wlogout/icons/logout.png"));
+    background-image: url("/usr/share/wlogout/icons/logout.png");
 }
 
 #suspend {
-    background-image: image(url("/usr/share/wlogout/icons/suspend.png"));
+    background-image: url("/usr/share/wlogout/icons/suspend.png");
 }
 
 #shutdown {
-    background-image: image(url("/usr/share/wlogout/icons/shutdown.png"));
+    background-image: url("/usr/share/wlogout/icons/shutdown.png");
 }
 
 #hibernate {
-    background-image: image(url("/usr/share/wlogout/icons/hibernate.png"));
+    background-image: url("/usr/share/wlogout/icons/hibernate.png");
 }
 
 #reboot {
-    background-image: image(url("/usr/share/wlogout/icons/reboot.png"));
+    background-image: url("/usr/share/wlogout/icons/reboot.png");
 }
