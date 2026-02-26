@@ -179,6 +179,10 @@ progressbar {
     background: @background-alt;
 }
 
+.widget-buttons-grid > flowbox {
+    justification: center;
+}
+
 .widget-buttons-grid > flowbox > flowboxchild > button {
     margin: 4px 10px;
     padding: 6px 12px;
@@ -188,6 +192,11 @@ progressbar {
 
 .widget-buttons-grid > flowbox > flowboxchild > button:hover {
     background: alpha(@cc-border, .4);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+    background: @cc-border;
+    color: @background;
 }
 
 /* Music player (mpris) */
