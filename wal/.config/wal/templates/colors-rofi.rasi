@@ -2,9 +2,9 @@ configuration {{
     modi:                        "drun,window,run";
     show-icons:                  true;
     icon-theme:                  "Papirus";
-    display-drun:                " ";
-    display-window:              " ";
-    display-run:                 " ";
+    display-drun:                "Apps";
+    display-window:              "Windows";
+    display-run:                 "Run";
     drun-display-format:         "{{name}}";
     window-format:               "{{w}} · {{c}} · {{t}}";
     font:                        "JetBrainsMono Nerd Font 12";
@@ -26,15 +26,17 @@ configuration {{
 }}
 
 window {{
-    fullscreen:                  true;
+    fullscreen:                  false;
     transparency:                "real";
+    location:                    center;
+    anchor:                      center;
     cursor:                      "default";
-    background-color:            black / 12%;
-    border:                      0px;
-    width:                       100%;
-    height:                      100%;
-    margin:                      0px;
-    padding:                     0px;
+    background-color:            black / 60%;
+    border:                      1px solid;
+    border-color:                @shade-border;
+    border-radius:               20px;
+    width:                       70%;
+    height:                      70%;
 }}
 
 mainbox {{
@@ -42,7 +44,7 @@ mainbox {{
     background-color:            transparent;
     spacing:                     24px;
     margin:                      0px;
-    padding:                     100px 226px;
+    padding:                     40px 60px;
 }}
 
 inputbar {{
@@ -51,7 +53,7 @@ inputbar {{
     background-color:            @shade-bg;
     text-color:                  @text;
     spacing:                     12px;
-    margin:                      0% 28%;
+    margin:                      0% 20%;
     padding:                     14px;
 }}
 
