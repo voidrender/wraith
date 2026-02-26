@@ -27,6 +27,7 @@ PACMAN_DEPS=(
     # Runtime — themed apps
     waybar
     kitty
+    hyprlock
     # Runtime — audio
     pipewire
     wireplumber
