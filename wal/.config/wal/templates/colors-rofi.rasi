@@ -31,9 +31,8 @@ window {{
     location:                    center;
     anchor:                      center;
     cursor:                      "default";
-    background-color:            black / 60%;
-    border:                      1px solid;
-    border-color:                @shade-border;
+    background-color:            transparent;
+    border:                      0px;
     border-radius:               20px;
     width:                       70%;
     height:                      70%;
@@ -41,7 +40,10 @@ window {{
 
 mainbox {{
     children:                    [ "inputbar", "message", "listview", "mode-switcher" ];
-    background-color:            transparent;
+    background-color:            black / 60%;
+    border:                      1px solid;
+    border-color:                @shade-border;
+    border-radius:               20px;
     spacing:                     24px;
     margin:                      0px;
     padding:                     40px 60px;
