@@ -12,58 +12,55 @@ window {
 
 button {
     color: @bar-fg;
-    background-color: @bar-bg;
+    background-color: transparent;
     outline-style: none;
     border: none;
-    border-width: 0px;
     background-repeat: no-repeat;
     background-position: center;
     background-size: 20%;
-    border-radius: 0px;
+    border-radius: 36px;
     box-shadow: none;
     text-shadow: none;
+    margin: 10px;
+    animation: gradient_f 20s ease-in infinite;
+    transition: all 0.3s ease-in;
 }
 
 button:focus {
-    background-color: @wb-act-bg;
-    background-size: 30%;
+    background-size: 20%;
+    box-shadow: none;
 }
 
 button:hover {
     background-color: @wb-hvr-bg;
-    background-size: 40%;
-    border-radius: 16px;
-    transition: all 0.3s cubic-bezier(0.55, 0.0, 0.28, 1.682);
+    background-size: 50%;
+    border-radius: 36px;
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.4);
+    color: transparent;
+    transition: all 0.3s cubic-bezier(0.55, 0.0, 0.28, 1.682),
+                box-shadow 0.5s ease-in;
 }
 
 #lock {
     background-image: image(url("/usr/share/wlogout/icons/lock.png"));
-    border-radius: 16px 0px 0px 16px;
-    margin: 10px 0px 10px 10px;
 }
 
 #logout {
     background-image: image(url("/usr/share/wlogout/icons/logout.png"));
-    margin: 10px 0px;
 }
 
 #suspend {
     background-image: image(url("/usr/share/wlogout/icons/suspend.png"));
-    margin: 10px 0px;
 }
 
 #shutdown {
     background-image: image(url("/usr/share/wlogout/icons/shutdown.png"));
-    margin: 10px 0px;
 }
 
 #hibernate {
     background-image: image(url("/usr/share/wlogout/icons/hibernate.png"));
-    margin: 10px 0px;
 }
 
 #reboot {
     background-image: image(url("/usr/share/wlogout/icons/reboot.png"));
-    border-radius: 0px 16px 16px 0px;
-    margin: 10px 10px 10px 0px;
 }
