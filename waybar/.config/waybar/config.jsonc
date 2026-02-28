@@ -26,11 +26,11 @@
   ],
   "group/pill#right1": {
     "orientation": "inherit",
-    "modules": ["privacy", "tray", "battery"]
+    "modules": ["tray"]
   },
   "group/pill#right2": {
     "orientation": "inherit",
-    "modules": ["backlight", "network", "pulseaudio", "pulseaudio#microphone"]
+    "modules": ["privacy", "battery", "backlight", "network", "pulseaudio", "pulseaudio#microphone"]
   },
   "group/pill#right3": {
     "orientation": "inherit",

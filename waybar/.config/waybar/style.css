@@ -7,7 +7,7 @@
 }
 
 window#waybar {
-    background: @bar-bg;
+    background: transparent;
     color: @bar-fg;
 }
 
@@ -22,11 +22,7 @@ tooltip label {
 }
 
 /* Pill groups */
-#pill-left,
-#pill-center,
-#pill-right1,
-#pill-right2,
-#pill-right3 {
+#pill {
     background: @bar-bg;
     border-radius: 20px;
     margin: 4px 2px;
