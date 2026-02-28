@@ -56,6 +56,7 @@ AUR_DEPS=(
     swaync
     wlogout
     hyprpicker
+    cliphist
 )
 
 info "Installing official repo dependencies..."
