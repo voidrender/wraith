@@ -1,0 +1,11 @@
+{
+  "custom/updates": {
+    "format": "󰮯 {}",
+    "tooltip": true,
+    "return-type": "json",
+    "exec": "~/.local/bin/wr-updates.sh",
+    "interval": 600,
+    "on-click": "kitty --title 'System Update' sh -c 'yay -Syu && echo Done. && read'",
+    "escape": true
+  }
+}
