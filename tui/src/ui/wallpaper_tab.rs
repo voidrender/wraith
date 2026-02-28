@@ -1,8 +1,7 @@
 use ratatui::{
     prelude::*,
     style::{Modifier, Style},
-    text::{Line, Span},
-    widgets::{Block, Borders, List, ListItem, Paragraph},
+    widgets::{Block, Borders, List, ListItem, ListState, Paragraph},
     Frame,
 };
 
@@ -25,38 +24,31 @@ pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
     let items: Vec<ListItem> = state
         .wallpapers
         .iter()
-        .enumerate()
-        .map(|(i, path)| {
+        .map(|path| {
             let name = path
                 .file_name()
                 .map(|n| n.to_string_lossy().to_string())
                 .unwrap_or_else(|| "???".into());
 
-            let marker = if i == state.wallpaper_index {
-                "▸ "
-            } else {
-                "  "
-            };
-
-            let style = if i == state.wallpaper_index {
-                Style::default()
-                    .fg(state.tui_theme.accent)
-                    .add_modifier(Modifier::BOLD)
-            } else {
-                Style::default().fg(state.tui_theme.fg)
-            };
-
-            ListItem::new(Line::from(Span::styled(format!("{}{}", marker, name), style)))
+            ListItem::new(name).style(Style::default().fg(state.tui_theme.fg))
         })
         .collect();
 
-    let list = List::new(items).block(
-        Block::default()
-            .borders(Borders::ALL)
-            .border_style(Style::default().fg(state.tui_theme.subtle))
-            .title(" Wallpapers ")
-            .title_style(Style::default().fg(state.tui_theme.accent)),
-    );
+    let list = List::new(items)
+        .block(
+            Block::default()
+                .borders(Borders::ALL)
+                .border_style(Style::default().fg(state.tui_theme.subtle))
+                .title(" Wallpapers ")
+                .title_style(Style::default().fg(state.tui_theme.accent)),
+        )
+        .highlight_symbol("▸ ")
+        .highlight_style(
+            Style::default()
+                .fg(state.tui_theme.accent)
+                .add_modifier(Modifier::BOLD),
+        );
 
-    frame.render_widget(list, area);
+    let mut list_state = ListState::default().with_selected(Some(state.wallpaper_index));
+    frame.render_stateful_widget(list, area, &mut list_state);
 }
