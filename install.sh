@@ -21,6 +21,7 @@ command -v pacman >/dev/null 2>&1 || error "pacman not found — wraith requires
 
 PACMAN_DEPS=(
     # Build
+    base-devel
     stow
     python-pywal
     rustup
@@ -32,6 +33,10 @@ PACMAN_DEPS=(
     pipewire
     wireplumber
     pipewire-pulse
+    # Runtime — core tools
+    less
+    fastfetch
+    pacman-contrib       # checkupdates
     # Runtime — script dependencies
     brightnessctl
     grim
