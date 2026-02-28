@@ -2,6 +2,7 @@
   "layer": "top",
   "output": ["*"],
   "height": 36,
+  "margin-top": 4,
   "exclusive": true,
   "passthrough": false,
   "reload_style_on_change": true,

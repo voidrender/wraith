@@ -11,6 +11,14 @@ window#waybar {
     color: @bar-fg;
 }
 
+.modules-left {
+    margin-left: 6px;
+}
+
+.modules-right {
+    margin-right: 6px;
+}
+
 tooltip {
     background: @bar-bg;
     border: 1px solid @wb-act-bg;
@@ -25,7 +33,7 @@ tooltip label {
 #pill {
     background: @bar-bg;
     border-radius: 20px;
-    margin: 4px 2px;
+    margin: 2px;
     padding: 0 4px;
     box-shadow: 0 0 4px 0 rgba(0, 0, 0, .3);
 }
