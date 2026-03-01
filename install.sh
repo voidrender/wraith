@@ -47,6 +47,7 @@ PACMAN_DEPS=(
     libnotify        # notify-send
     # Fonts
     ttf-firacode-nerd
+    ttf-jetbrains-mono-nerd
     otf-font-awesome
 )
 
