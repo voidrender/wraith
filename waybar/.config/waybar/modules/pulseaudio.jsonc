@@ -17,7 +17,7 @@
       ]
     },
     "tooltip-format": "{desc}: {volume}%",
-    "on-click": "pavucontrol",
+    "on-click": "pavucontrol -t 3",
     "on-scroll-up": "~/.local/bin/wr-volume.sh up",
     "on-scroll-down": "~/.local/bin/wr-volume.sh down"
   },

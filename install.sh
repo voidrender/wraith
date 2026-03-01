@@ -33,6 +33,9 @@ PACMAN_DEPS=(
     pipewire
     wireplumber
     pipewire-pulse
+    pavucontrol
+    # Runtime — portals (bridges gsettings to GTK apps on Wayland)
+    xdg-desktop-portal-gtk
     # Runtime — core tools
     less
     fastfetch

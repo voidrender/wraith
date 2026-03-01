@@ -259,7 +259,7 @@ impl AppState {
             }
         }
 
-        let results = reload::reload_all();
+        let results = reload::reload_all(self.light_mode);
         self.reload_results = results.iter().map(|(a, ok)| (*a, Some(*ok))).collect();
 
         // Refresh TUI theme from new pywal colors
@@ -386,7 +386,7 @@ impl AppState {
                         return;
                     }
                     let _ = template::deploy_templates();
-                    reload::reload_all();
+                    reload::reload_all(self.light_mode);
                     if let Ok(colors) = PywalColors::load() {
                         self.tui_theme = TuiTheme::from_pywal(&colors);
                         self.pywal_colors = Some(colors);
@@ -422,7 +422,7 @@ impl AppState {
                 );
             }
             KeyCode::Char('a') => {
-                let results = reload::reload_all();
+                let results = reload::reload_all(self.light_mode);
                 self.reload_results = results.iter().map(|(a, ok)| (*a, Some(*ok))).collect();
                 self.status = "All apps reloaded".into();
             }

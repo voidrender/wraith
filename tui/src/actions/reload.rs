@@ -1,4 +1,5 @@
 use anyhow::Result;
+use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -54,7 +55,34 @@ pub fn reload_app(app: App) -> Result<bool> {
     }
 }
 
-pub fn reload_all() -> Vec<(App, bool)> {
+pub fn set_gtk_color_scheme(light_mode: bool) {
+    let scheme = if light_mode {
+        "prefer-light"
+    } else {
+        "prefer-dark"
+    };
+    let _ = Command::new("gsettings")
+        .args(["set", "org.gnome.desktop.interface", "color-scheme", scheme])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status();
+
+    let dark_value = if light_mode { "0" } else { "1" };
+    let gtk3_dir = dirs::config_dir()
+        .unwrap_or_else(|| PathBuf::from("~/.config"))
+        .join("gtk-3.0");
+    let _ = std::fs::create_dir_all(&gtk3_dir);
+    let _ = std::fs::write(
+        gtk3_dir.join("settings.ini"),
+        format!(
+            "[Settings]\ngtk-application-prefer-dark-theme={}\n",
+            dark_value
+        ),
+    );
+}
+
+pub fn reload_all(light_mode: bool) -> Vec<(App, bool)> {
+    set_gtk_color_scheme(light_mode);
     App::ALL
         .iter()
         .map(|&app| (app, reload_app(app).unwrap_or(false)))

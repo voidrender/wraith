@@ -50,7 +50,7 @@ fn main() -> Result<()> {
     }
 
     if cli.reload {
-        let results = reload::reload_all();
+        let results = reload::reload_all(config.light_mode);
         for (app, ok) in &results {
             let status = if *ok { "ok" } else { "FAIL" };
             println!("  {} ... {}", app.name(), status);
@@ -76,7 +76,7 @@ fn run_apply_pipeline(path: &PathBuf, config: &Config) -> Result<()> {
     }
 
     println!("Reloading apps...");
-    let results = reload::reload_all();
+    let results = reload::reload_all(config.light_mode);
     for (app, ok) in &results {
         let status = if *ok { "ok" } else { "FAIL" };
         println!("  {} ... {}", app.name(), status);
