@@ -8,6 +8,8 @@ use ratatui::prelude::*;
 use std::io::stdout;
 use std::path::PathBuf;
 
+use rand::Rng;
+
 use crate::actions::{pywal, reload, template, wallpaper};
 use crate::config::Config;
 use crate::theme::{PywalColors, TuiTheme};
@@ -313,6 +315,22 @@ impl AppState {
                 KeyCode::Char('/') => {
                     self.filtering = true;
                 }
+                KeyCode::Char('r') => {
+                    let indices = self.filtered_indices();
+                    if !indices.is_empty() {
+                        let pick = if indices.len() == 1 {
+                            indices[0]
+                        } else {
+                            let mut idx = indices[rand::rng().random_range(0..indices.len())];
+                            while idx == self.wallpaper_index {
+                                idx = indices[rand::rng().random_range(0..indices.len())];
+                            }
+                            idx
+                        };
+                        self.wallpaper_index = pick;
+                        self.apply_wallpaper();
+                    }
+                }
                 KeyCode::Enter => self.apply_wallpaper(),
                 _ => {}
             }
@@ -334,6 +352,16 @@ impl AppState {
                 self.filtering = true;
                 self.filter_text.clear();
                 self.pre_filter_index = self.wallpaper_index;
+            }
+            KeyCode::Char('r') => {
+                if len > 1 {
+                    let mut idx = rand::rng().random_range(0..len);
+                    while idx == self.wallpaper_index {
+                        idx = rand::rng().random_range(0..len);
+                    }
+                    self.wallpaper_index = idx;
+                }
+                self.apply_wallpaper();
             }
             KeyCode::Enter => self.apply_wallpaper(),
             _ => {}

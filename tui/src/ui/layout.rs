@@ -95,9 +95,9 @@ pub fn render_footer(frame: &mut Frame, area: Rect, state: &AppState) {
             if state.filtering {
                 "Esc:cancel  Enter:search  \u{2191}/\u{2193}:navigate"
             } else if !state.filter_text.is_empty() {
-                "q:quit  Esc:clear  /:edit  j/k:navigate  Enter:apply"
+                "q:quit  Esc:clear  /:edit  j/k:navigate  r:random  Enter:apply"
             } else {
-                "q:quit  Tab:switch  j/k:navigate  /:filter  Enter:apply"
+                "q:quit  Tab:switch  j/k:navigate  /:filter  r:random  Enter:apply"
             }
         }
         Tab::Theme => "q:quit  Tab:switch  l:light/dark  r:regenerate",
