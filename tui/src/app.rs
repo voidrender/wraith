@@ -83,6 +83,9 @@ pub struct AppState {
     // Wallpaper tab
     pub wallpapers: Vec<PathBuf>,
     pub wallpaper_index: usize,
+    pub filtering: bool,
+    pub filter_text: String,
+    pub pre_filter_index: usize,
 
     // Theme tab
     pub light_mode: bool,
@@ -127,6 +130,9 @@ impl AppState {
             pywal_colors,
             wallpapers,
             wallpaper_index,
+            filtering: false,
+            filter_text: String::new(),
+            pre_filter_index: 0,
             light_mode,
             reload_index: 0,
             reload_results,
@@ -157,6 +163,9 @@ impl AppState {
                 PathBuf::from("/tmp/c.png"),
             ],
             wallpaper_index: 0,
+            filtering: false,
+            filter_text: String::new(),
+            pre_filter_index: 0,
             light_mode: false,
             reload_index: 0,
             reload_results,
@@ -164,6 +173,47 @@ impl AppState {
             editing_setting: false,
             edit_buffer: String::new(),
         }
+    }
+
+    pub fn filtered_indices(&self) -> Vec<usize> {
+        if self.filter_text.is_empty() {
+            return (0..self.wallpapers.len()).collect();
+        }
+        let query = self.filter_text.to_lowercase();
+        self.wallpapers
+            .iter()
+            .enumerate()
+            .filter(|(_, path)| {
+                path.file_name()
+                    .map(|n| n.to_string_lossy().to_lowercase().contains(&query))
+                    .unwrap_or(false)
+            })
+            .map(|(i, _)| i)
+            .collect()
+    }
+
+    fn snap_to_filtered(&mut self) {
+        let indices = self.filtered_indices();
+        if indices.is_empty() {
+            return;
+        }
+        if !indices.contains(&self.wallpaper_index) {
+            self.wallpaper_index = indices[0];
+        }
+    }
+
+    fn move_in_filtered(&mut self, delta: isize) {
+        let indices = self.filtered_indices();
+        if indices.is_empty() {
+            return;
+        }
+        let pos = indices
+            .iter()
+            .position(|&i| i == self.wallpaper_index)
+            .unwrap_or(0);
+        let len = indices.len() as isize;
+        let new_pos = ((pos as isize + delta) % len + len) % len;
+        self.wallpaper_index = indices[new_pos as usize];
     }
 
     pub fn next_tab(&mut self) {
@@ -224,6 +274,51 @@ impl AppState {
         if len == 0 {
             return;
         }
+
+        if self.filtering {
+            match key {
+                KeyCode::Char(c) => {
+                    self.filter_text.push(c);
+                    self.snap_to_filtered();
+                }
+                KeyCode::Backspace => {
+                    self.filter_text.pop();
+                    self.snap_to_filtered();
+                }
+                KeyCode::Esc => {
+                    self.filtering = false;
+                    self.wallpaper_index = self.pre_filter_index;
+                    self.filter_text.clear();
+                }
+                KeyCode::Enter => {
+                    // Commit the filter: keep filter_text, exit typing mode
+                    self.filtering = false;
+                }
+                KeyCode::Down => self.move_in_filtered(1),
+                KeyCode::Up => self.move_in_filtered(-1),
+                _ => {}
+            }
+            return;
+        }
+
+        // Committed filter: navigate filtered results with j/k
+        if !self.filter_text.is_empty() {
+            match key {
+                KeyCode::Char('j') | KeyCode::Down => self.move_in_filtered(1),
+                KeyCode::Char('k') | KeyCode::Up => self.move_in_filtered(-1),
+                KeyCode::Esc => {
+                    self.wallpaper_index = self.pre_filter_index;
+                    self.filter_text.clear();
+                }
+                KeyCode::Char('/') => {
+                    self.filtering = true;
+                }
+                KeyCode::Enter => self.apply_wallpaper(),
+                _ => {}
+            }
+            return;
+        }
+
         match key {
             KeyCode::Char('j') | KeyCode::Down => {
                 self.wallpaper_index = (self.wallpaper_index + 1) % len;
@@ -234,6 +329,11 @@ impl AppState {
                 } else {
                     self.wallpaper_index - 1
                 };
+            }
+            KeyCode::Char('/') => {
+                self.filtering = true;
+                self.filter_text.clear();
+                self.pre_filter_index = self.wallpaper_index;
             }
             KeyCode::Enter => self.apply_wallpaper(),
             _ => {}
@@ -380,10 +480,14 @@ impl AppState {
     }
 
     pub fn handle_key(&mut self, key: KeyCode) {
-        // Global keys (unless editing)
-        if !self.editing_setting {
+        // Global keys (unless editing or typing a filter)
+        if !self.editing_setting && !self.filtering {
             match key {
-                KeyCode::Char('q') | KeyCode::Esc => {
+                KeyCode::Char('q') => {
+                    self.running = false;
+                    return;
+                }
+                KeyCode::Esc if self.filter_text.is_empty() => {
                     self.running = false;
                     return;
                 }
@@ -663,5 +767,169 @@ mod tests {
         assert_eq!(state.reload_index, 1);
         state.handle_key(KeyCode::Char('k'));
         assert_eq!(state.reload_index, 0);
+    }
+
+    // --- Wallpaper filter ---
+
+    #[test]
+    fn filter_slash_activates() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Char('/'));
+        assert!(state.filtering);
+        assert!(state.filter_text.is_empty());
+        assert_eq!(state.pre_filter_index, 0);
+    }
+
+    #[test]
+    fn filter_typing_appends() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Char('/'));
+        state.handle_key(KeyCode::Char('a'));
+        assert_eq!(state.filter_text, "a");
+        state.handle_key(KeyCode::Char('b'));
+        assert_eq!(state.filter_text, "ab");
+    }
+
+    #[test]
+    fn filter_backspace_removes() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Char('/'));
+        state.handle_key(KeyCode::Char('x'));
+        state.handle_key(KeyCode::Char('y'));
+        assert_eq!(state.filter_text, "xy");
+        state.handle_key(KeyCode::Backspace);
+        assert_eq!(state.filter_text, "x");
+    }
+
+    #[test]
+    fn filter_esc_restores_index() {
+        let mut state = AppState::test_state();
+        state.wallpaper_index = 2;
+        state.handle_key(KeyCode::Char('/'));
+        assert_eq!(state.pre_filter_index, 2);
+        state.handle_key(KeyCode::Char('a'));
+        // index snaps to first match (a.png = index 0)
+        assert_eq!(state.wallpaper_index, 0);
+        state.handle_key(KeyCode::Esc);
+        assert!(!state.filtering);
+        assert_eq!(state.wallpaper_index, 2);
+    }
+
+    #[test]
+    fn filter_enter_commits_filter() {
+        let mut state = AppState::test_state();
+        state.wallpaper_index = 1;
+        state.handle_key(KeyCode::Char('/'));
+        state.handle_key(KeyCode::Char('a'));
+        // snaps to 0 (a.png)
+        assert_eq!(state.wallpaper_index, 0);
+        state.handle_key(KeyCode::Enter);
+        assert!(!state.filtering);
+        assert_eq!(state.wallpaper_index, 0);
+        // filter_text is preserved after commit
+        assert_eq!(state.filter_text, "a");
+    }
+
+    #[test]
+    fn filter_q_does_not_quit() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Char('/'));
+        state.handle_key(KeyCode::Char('q'));
+        assert!(state.running);
+        assert_eq!(state.filter_text, "q");
+    }
+
+    #[test]
+    fn filtered_indices_all_when_empty_filter() {
+        let state = AppState::test_state();
+        assert_eq!(state.filtered_indices(), vec![0, 1, 2]);
+    }
+
+    #[test]
+    fn filtered_indices_case_insensitive() {
+        let mut state = AppState::test_state();
+        state.filter_text = "A".into();
+        assert_eq!(state.filtered_indices(), vec![0]); // a.png
+    }
+
+    #[test]
+    fn filtered_indices_no_match() {
+        let mut state = AppState::test_state();
+        state.filter_text = "zzz".into();
+        assert!(state.filtered_indices().is_empty());
+    }
+
+    #[test]
+    fn filter_navigation_wraps() {
+        let mut state = AppState::test_state();
+        // wallpapers: a.png, b.png, c.png
+        state.handle_key(KeyCode::Char('/'));
+        // all visible, at index 0
+        state.handle_key(KeyCode::Down);
+        assert_eq!(state.wallpaper_index, 1);
+        state.handle_key(KeyCode::Down);
+        assert_eq!(state.wallpaper_index, 2);
+        state.handle_key(KeyCode::Down);
+        assert_eq!(state.wallpaper_index, 0); // wrapped
+        state.handle_key(KeyCode::Up);
+        assert_eq!(state.wallpaper_index, 2); // wrapped back
+    }
+
+    // --- Committed filter ---
+
+    #[test]
+    fn committed_filter_jk_navigates_filtered() {
+        let mut state = AppState::test_state();
+        // wallpapers: a.png, b.png, c.png
+        state.handle_key(KeyCode::Char('/'));
+        // empty filter = all visible; commit it to enter committed state
+        state.handle_key(KeyCode::Enter);
+        assert!(!state.filtering);
+        // filter_text is empty so this falls through to normal mode
+        // Now test with actual filter text
+        state.handle_key(KeyCode::Char('/'));
+        state.handle_key(KeyCode::Char('a'));
+        state.handle_key(KeyCode::Enter);
+        // committed: only a.png visible, j/k should stay on it
+        assert_eq!(state.wallpaper_index, 0);
+        state.handle_key(KeyCode::Char('j'));
+        assert_eq!(state.wallpaper_index, 0); // only one match, wraps
+    }
+
+    #[test]
+    fn committed_filter_esc_clears_filter() {
+        let mut state = AppState::test_state();
+        state.wallpaper_index = 2;
+        state.handle_key(KeyCode::Char('/'));
+        state.handle_key(KeyCode::Char('a'));
+        assert_eq!(state.wallpaper_index, 0);
+        state.handle_key(KeyCode::Enter); // commit
+        assert_eq!(state.filter_text, "a");
+        state.handle_key(KeyCode::Esc); // clear filter
+        assert!(state.filter_text.is_empty());
+        assert_eq!(state.wallpaper_index, 2); // restored
+    }
+
+    #[test]
+    fn committed_filter_slash_re_enters_typing() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Char('/'));
+        state.handle_key(KeyCode::Char('b'));
+        state.handle_key(KeyCode::Enter); // commit
+        assert!(!state.filtering);
+        assert_eq!(state.filter_text, "b");
+        state.handle_key(KeyCode::Char('/')); // re-enter typing
+        assert!(state.filtering);
+        assert_eq!(state.filter_text, "b"); // text preserved
+    }
+
+    #[test]
+    fn committed_filter_q_quits() {
+        let mut state = AppState::test_state();
+        state.handle_key(KeyCode::Char('/'));
+        state.handle_key(KeyCode::Char('a'));
+        state.handle_key(KeyCode::Enter); // commit
+        state.handle_key(KeyCode::Char('q'));
+        assert!(!state.running);
     }
 }

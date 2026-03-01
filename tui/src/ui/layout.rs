@@ -91,7 +91,15 @@ pub fn render_status(frame: &mut Frame, area: Rect, state: &AppState) {
 
 pub fn render_footer(frame: &mut Frame, area: Rect, state: &AppState) {
     let hints = match state.tab {
-        Tab::Wallpaper => "q:quit  Tab:switch  j/k:navigate  Enter:apply",
+        Tab::Wallpaper => {
+            if state.filtering {
+                "Esc:cancel  Enter:search  \u{2191}/\u{2193}:navigate"
+            } else if !state.filter_text.is_empty() {
+                "q:quit  Esc:clear  /:edit  j/k:navigate  Enter:apply"
+            } else {
+                "q:quit  Tab:switch  j/k:navigate  /:filter  Enter:apply"
+            }
+        }
         Tab::Theme => "q:quit  Tab:switch  l:light/dark  r:regenerate",
         Tab::Reload => "q:quit  Tab:switch  j/k:navigate  Enter:reload  a:all",
         Tab::Settings => {
