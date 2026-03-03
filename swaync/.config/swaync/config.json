@@ -79,11 +79,17 @@
         },
         {
           "label": "󰕾",
-          "command": "amixer set Master toggle"
+          "type": "toggle",
+          "active": true,
+          "command": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+          "update-command": "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo true || echo false'"
         },
         {
-          "label": "󰎈",
-          "command": "amixer set Capture toggle"
+          "label": "󰍬",
+          "type": "toggle",
+          "active": true,
+          "command": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+          "update-command": "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo true || echo false'"
         },
         {
           "label": "󰖩",
