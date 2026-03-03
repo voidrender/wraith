@@ -49,6 +49,7 @@ PACMAN_DEPS=(
     playerctl
     libnotify        # notify-send
     # Fonts
+    noto-fonts
     ttf-firacode-nerd
     ttf-jetbrains-mono-nerd
     otf-font-awesome
