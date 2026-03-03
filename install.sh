@@ -34,6 +34,8 @@ PACMAN_DEPS=(
     wireplumber
     pipewire-pulse
     pavucontrol
+    # Runtime — bluetooth
+    blueman
     # Runtime — portals (bridges gsettings to GTK apps on Wayland)
     xdg-desktop-portal-gtk
     # Runtime — core tools
