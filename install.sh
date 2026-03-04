@@ -36,6 +36,8 @@ PACMAN_DEPS=(
     pavucontrol
     # Runtime — bluetooth
     blueman
+    # Runtime — network
+    network-manager-applet
     # Runtime — portals (bridges gsettings to GTK apps on Wayland)
     xdg-desktop-portal-gtk
     # Runtime — core tools
