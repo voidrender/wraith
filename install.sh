@@ -118,13 +118,25 @@ for pkg in "${STOW_PACKAGES[@]}"; do
     stow -D "$pkg" -t "$HOME" 2>/dev/null || true
 done
 
-# Remove non-stow managed conflicts
+# Remove non-stow managed conflicts (preserve user config directories)
 for rel in .config/hypr .config/waybar .config/kitty .config/rofi .config/swaync .config/wlogout .config/wal/templates; do
     target="$HOME/$rel"
     # Only remove real directories, never follow symlinks into the repo
     if [[ -d "$target" && ! -L "$target" ]]; then
+        # Preserve user config files before removing
+        tmp_dir="$(mktemp -d)"
+        for uf in user.conf user-vars.conf; do
+            [[ -f "$target/$uf" ]] && cp -a "$target/$uf" "$tmp_dir/$uf"
+        done
         rm -rf "$target"
-        info "  Removed $target"
+        if ls "$tmp_dir"/*.conf &>/dev/null; then
+            mkdir -p "$target"
+            mv "$tmp_dir"/*.conf "$target/"
+            info "  Removed $target (preserved user configs)"
+        else
+            info "  Removed $target"
+        fi
+        rm -rf "$tmp_dir"
     fi
 done
 
@@ -142,6 +154,17 @@ if [[ ! -f "$HOME/.config/hypr/colors.conf" ]]; then
     touch "$HOME/.config/hypr/colors.conf"
     info "Created empty colors.conf (fallback colors are in hyprland.conf)"
 fi
+
+# --- Bootstrap user configs ---
+# These files are NOT managed by stow — they hold user overrides
+# that persist across wraith updates.
+for f in user-vars.conf user.conf; do
+    if [[ ! -f "$HOME/.config/hypr/$f" ]]; then
+        cp "$HOME/.config/hypr/examples/$f" "$HOME/.config/hypr/$f"
+        info "Created ~/.config/hypr/$f"
+    fi
+done
+info "Edit ~/.config/hypr/user-vars.conf for apps, ~/.config/hypr/user.conf for everything else"
 
 # --- Build TUI ---
 info "Building wraith TUI..."
@@ -184,8 +207,9 @@ if ! echo "$PATH" | tr ':' '\n' | grep -qx "$HOME/.local/bin"; then
 fi
 
 info "Next steps:"
-info "  1. Add wallpapers to ~/Pictures/wallpapers/"
-info "  2. Run: wraith --apply ~/Pictures/wallpapers/your-wallpaper.jpg"
-info "  3. Or launch the TUI: wraith"
+info "  1. Edit files in ~/.config/hypr/user/ to set your apps, monitors, etc."
+info "  2. Add wallpapers to ~/Pictures/wallpapers/"
+info "  3. Run: wraith --apply ~/Pictures/wallpapers/your-wallpaper.jpg"
+info "  4. Or launch the TUI: wraith"
 info ""
 info "Backup of previous configs: $BACKUP_DIR"

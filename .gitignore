@@ -2,6 +2,10 @@ tui/target/
 
 # Generated theme files
 hypr/.config/hypr/colors.conf
+
+# User override configs (created by install.sh, not wraith-managed)
+hypr/.config/hypr/user.conf
+hypr/.config/hypr/user-vars.conf
 waybar/.config/waybar/theme.css
 kitty/.config/kitty/theme.conf
 rofi/.config/rofi/theme.rasi

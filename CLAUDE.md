@@ -37,6 +37,12 @@ wraith/waybar/.config/waybar/style.css  →  ~/.config/waybar/style.css
 
 Stow packages: `hypr`, `waybar`, `kitty`, `rofi`, `swaync`, `wlogout`, `wal`, `scripts`, `wallpapers`
 
+User overrides live in two files (not stow-managed, persist across updates):
+- `~/.config/hypr/user-vars.conf` — variable overrides (`$TERMINAL`, `$BROWSER`, etc.), sourced before modules
+- `~/.config/hypr/user.conf` — keybindings, window rules, settings, exec-once, sourced after modules
+
+The install script seeds both from `hypr/.config/hypr/examples/`.
+
 ### Color Pipeline
 
 ```
@@ -103,4 +109,5 @@ These are outputs of the color pipeline — never edit directly:
 - Helper scripts use `wr-` prefix and live in `scripts/.local/bin/`
 - Pywal template filenames use `colors-<app>.<ext>` pattern
 - CSS stylesheets import a `theme.css` (or `colors-swaync.css`) for color variables, then define layout/styling separately
-- Hyprland config uses `source =` imports for modularity (colors, monitors, animations, keybindings, windowrules, userprefs)
+- Hyprland config uses `source =` imports for modularity (colors, monitors, animations, keybindings, windowrules)
+- User customizations (apps, startup, monitors, extra keybindings) go in `~/.config/hypr/user.conf`, not in wraith-managed files
