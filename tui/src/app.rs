@@ -10,7 +10,7 @@ use std::path::PathBuf;
 
 use rand::Rng;
 
-use crate::actions::{pywal, reload, template, wallpaper};
+use crate::actions::{pywal, reload, systemd, template, wallpaper};
 use crate::config::Config;
 use crate::theme::{PywalColors, TuiTheme};
 use crate::ui;
@@ -48,6 +48,7 @@ impl Tab {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum SettingsField {
     WallpaperDir,
+    RandomInterval,
     TransitionType,
     TransitionDuration,
     TransitionFps,
@@ -57,6 +58,7 @@ pub enum SettingsField {
 impl SettingsField {
     pub const ALL: &[SettingsField] = &[
         SettingsField::WallpaperDir,
+        SettingsField::RandomInterval,
         SettingsField::TransitionType,
         SettingsField::TransitionDuration,
         SettingsField::TransitionFps,
@@ -66,6 +68,7 @@ impl SettingsField {
     pub fn label(&self) -> &'static str {
         match self {
             SettingsField::WallpaperDir => "Wallpaper Dir",
+            SettingsField::RandomInterval => "Random Interval (min)",
             SettingsField::TransitionType => "Transition Type",
             SettingsField::TransitionDuration => "Transition Duration",
             SettingsField::TransitionFps => "Transition FPS",
@@ -100,6 +103,7 @@ pub struct AppState {
     pub settings_index: usize,
     pub editing_setting: bool,
     pub edit_buffer: String,
+
 }
 
 impl AppState {
@@ -475,6 +479,13 @@ impl AppState {
     fn current_setting_value(&self) -> String {
         match SettingsField::ALL[self.settings_index] {
             SettingsField::WallpaperDir => self.config.wallpaper_dir.clone(),
+            SettingsField::RandomInterval => {
+                if self.config.random_interval == 0 {
+                    "0".into()
+                } else {
+                    self.config.random_interval.to_string()
+                }
+            }
             SettingsField::TransitionType => self.config.swww.transition_type.clone(),
             SettingsField::TransitionDuration => self.config.swww.transition_duration.to_string(),
             SettingsField::TransitionFps => self.config.swww.transition_fps.to_string(),
@@ -489,6 +500,20 @@ impl AppState {
                 self.config.wallpaper_dir = val;
                 self.wallpapers = wallpaper::scan_wallpapers(&self.config).unwrap_or_default();
                 self.wallpaper_index = 0;
+            }
+            SettingsField::RandomInterval => {
+                if let Ok(v) = val.parse::<u64>() {
+                    self.config.random_interval = v;
+                    if let Err(e) = systemd::sync_timer(v) {
+                        self.status = format!("Timer update failed: {}", e);
+                        return;
+                    }
+                    self.status = if v == 0 {
+                        "Wallpaper rotation disabled".into()
+                    } else {
+                        format!("Wallpaper rotation: every {}m", v)
+                    };
+                }
             }
             SettingsField::TransitionType => self.config.swww.transition_type = val,
             SettingsField::TransitionDuration => {
@@ -574,6 +599,7 @@ pub fn run(config: Config) -> Result<()> {
                 }
             }
         }
+
     }
 
     disable_raw_mode()?;
@@ -621,7 +647,7 @@ mod tests {
 
     #[test]
     fn settings_field_all_length() {
-        assert_eq!(SettingsField::ALL.len(), 5);
+        assert_eq!(SettingsField::ALL.len(), 6);
     }
 
     // --- next_tab ---

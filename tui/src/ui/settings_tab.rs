@@ -60,6 +60,13 @@ pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
 fn current_value(state: &AppState, field: &SettingsField) -> String {
     match field {
         SettingsField::WallpaperDir => state.config.wallpaper_dir.clone(),
+        SettingsField::RandomInterval => {
+            if state.config.random_interval == 0 {
+                "off".into()
+            } else {
+                format!("{}m", state.config.random_interval)
+            }
+        }
         SettingsField::TransitionType => state.config.swww.transition_type.clone(),
         SettingsField::TransitionDuration => state.config.swww.transition_duration.to_string(),
         SettingsField::TransitionFps => state.config.swww.transition_fps.to_string(),

@@ -8,6 +8,8 @@ use anyhow::Result;
 use clap::Parser;
 use std::path::PathBuf;
 
+use rand::Rng;
+
 use actions::{pywal, reload, template, wallpaper};
 use config::Config;
 
@@ -25,6 +27,10 @@ struct Cli {
     /// Cycle to the previous wallpaper
     #[arg(long)]
     prev_wallpaper: bool,
+
+    /// Apply a random wallpaper and run the full theme pipeline
+    #[arg(long)]
+    random: bool,
 
     /// Reload all themed applications
     #[arg(long)]
@@ -47,6 +53,21 @@ fn main() -> Result<()> {
     if cli.prev_wallpaper {
         let path = wallpaper::cycle_wallpaper(&config, wallpaper::CycleDirection::Prev)?;
         return run_apply_pipeline(&path, &config);
+    }
+
+    if cli.random {
+        let wallpapers = wallpaper::scan_wallpapers(&config)?;
+        if wallpapers.is_empty() {
+            anyhow::bail!("No wallpapers found in {}", config.wallpaper_dir);
+        }
+        let current = wallpaper::current_wallpaper();
+        let mut idx = rand::rng().random_range(0..wallpapers.len());
+        if wallpapers.len() > 1 {
+            while current.as_ref() == Some(&wallpapers[idx]) {
+                idx = rand::rng().random_range(0..wallpapers.len());
+            }
+        }
+        return run_apply_pipeline(&wallpapers[idx], &config);
     }
 
     if cli.reload {

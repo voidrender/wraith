@@ -113,6 +113,7 @@ mod tests {
         Config {
             wallpaper_dir: dir.to_string_lossy().into_owned(),
             light_mode: false,
+            random_interval: 0,
             swww: SwwwConfig::default(),
         }
     }

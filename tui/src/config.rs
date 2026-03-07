@@ -6,6 +6,8 @@ use std::path::{Path, PathBuf};
 pub struct Config {
     pub wallpaper_dir: String,
     pub light_mode: bool,
+    #[serde(default)]
+    pub random_interval: u64,
     pub swww: SwwwConfig,
 }
 
@@ -22,6 +24,7 @@ impl Default for Config {
         Self {
             wallpaper_dir: "~/Pictures/wallpapers".into(),
             light_mode: false,
+            random_interval: 0,
             swww: SwwwConfig::default(),
         }
     }
@@ -112,6 +115,7 @@ mod tests {
         let cfg = Config::default();
         assert_eq!(cfg.wallpaper_dir, "~/Pictures/wallpapers");
         assert!(!cfg.light_mode);
+        assert_eq!(cfg.random_interval, 0);
         assert_eq!(cfg.swww.transition_type, "grow");
         assert_eq!(cfg.swww.transition_duration, 3);
         assert_eq!(cfg.swww.transition_fps, 60);
@@ -125,6 +129,7 @@ mod tests {
         let deserialized: Config = toml::from_str(&serialized).unwrap();
         assert_eq!(deserialized.wallpaper_dir, original.wallpaper_dir);
         assert_eq!(deserialized.light_mode, original.light_mode);
+        assert_eq!(deserialized.random_interval, original.random_interval);
         assert_eq!(
             deserialized.swww.transition_type,
             original.swww.transition_type
