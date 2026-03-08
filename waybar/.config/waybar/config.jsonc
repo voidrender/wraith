@@ -8,22 +8,22 @@
   "reload_style_on_change": true,
   "include": ["~/.config/waybar/modules/*json*"],
 
-  "modules-left": ["group/pill#left"],
+  "modules-left": ["group/pill#utils", "group/pill#left"],
+  "group/pill#utils": {
+    "orientation": "inherit",
+    "modules": ["custom/power", "custom/updates"]
+  },
   "group/pill#left": {
     "orientation": "inherit",
     "modules": ["wlr/taskbar", "mpris"]
   },
 
-  "modules-center": ["group/pill#center"],
-  "group/pill#center": {
-    "orientation": "inherit",
-    "modules": ["clock"]
-  },
+  "modules-center": [],
 
   "modules-right": [
     "group/pill#right1",
     "group/pill#right2",
-    "group/pill#right3"
+    "group/pill#clock"
   ],
   "group/pill#right1": {
     "orientation": "inherit",
@@ -33,8 +33,8 @@
     "orientation": "inherit",
     "modules": ["privacy", "battery", "backlight", "network", "pulseaudio", "pulseaudio#microphone"]
   },
-  "group/pill#right3": {
+  "group/pill#clock": {
     "orientation": "inherit",
-    "modules": ["custom/updates", "custom/swaync", "custom/power"]
+    "modules": ["clock"]
   }
 }
