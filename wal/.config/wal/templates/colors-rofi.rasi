@@ -26,11 +26,11 @@ configuration {{
 }}
 
 window {{
-    fullscreen:                  true;
     transparency:                "real";
     location:                    center;
     anchor:                      center;
     cursor:                      "default";
+    width:                       800px;
     background-color:            black / 35%;
     border:                      0px;
     border-radius:               0px;
@@ -42,8 +42,8 @@ mainbox {{
     border:                      0px;
     border-radius:               0px;
     spacing:                     16px;
-    margin:                      15% 20%;
-    padding:                     24px 36px;
+    margin:                      0px;
+    padding:                     24px;
 }}
 
 inputbar {{
@@ -71,7 +71,7 @@ entry {{
 
 listview {{
     cursor:                      "default";
-    columns:                     6;
+    columns:                     4;
     lines:                       4;
     cycle:                       true;
     dynamic:                     true;

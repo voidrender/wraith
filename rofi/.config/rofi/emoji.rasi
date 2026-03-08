@@ -13,12 +13,12 @@ configuration {
 }
 
 window {
+    transparency:                "real";
     location:                    center;
     anchor:                      center;
     width:                       800px;
-    background-color:            @background;
-    border:                      1px solid;
-    border-color:                @shade-border;
+    background-color:            black / 35%;
+    border:                      0px;
     border-radius:               0px;
 }
 
