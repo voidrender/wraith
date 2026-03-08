@@ -13,12 +13,12 @@ configuration {
 }
 
 window {
-    fullscreen:                  true;
-    transparency:                "real";
     location:                    center;
     anchor:                      center;
-    background-color:            black / 35%;
-    border:                      0px;
+    width:                       800px;
+    background-color:            @background;
+    border:                      1px solid;
+    border-color:                @shade-border;
     border-radius:               0px;
 }
 
@@ -26,8 +26,8 @@ mainbox {
     children:                    [ "inputbar", "listview" ];
     background-color:            transparent;
     spacing:                     16px;
-    margin:                      10% 15%;
-    padding:                     24px 36px;
+    margin:                      0px;
+    padding:                     24px;
 }
 
 inputbar {
