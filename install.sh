@@ -67,6 +67,7 @@ AUR_DEPS=(
     wlogout
     hyprpicker
     cliphist
+    rofimoji
 )
 
 info "Installing official repo dependencies..."
