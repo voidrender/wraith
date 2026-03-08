@@ -81,19 +81,6 @@ scale highlight {{
   background-color: {color4};
 }}
 
-button {{
-  background-color: rgba({color8.rgb}, 0.4);
-  color: {foreground};
-}}
-
-button:hover {{
-  background-color: rgba({color4.rgb}, 0.3);
-}}
-
-button:checked {{
-  background-color: {color4};
-  color: {foreground};
-}}
 
 check,
 radio {{

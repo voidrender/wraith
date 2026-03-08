@@ -52,6 +52,8 @@ PACMAN_DEPS=(
     jq
     playerctl
     libnotify        # notify-send
+    # Icons
+    papirus-icon-theme
     # Fonts
     noto-fonts
     noto-fonts-emoji
@@ -166,6 +168,10 @@ for f in user-vars.conf user.conf; do
     fi
 done
 info "Edit ~/.config/hypr/user-vars.conf for apps, ~/.config/hypr/user.conf for everything else"
+
+# --- Icon theme ---
+info "Setting Papirus icon theme..."
+gsettings set org.gnome.desktop.interface icon-theme 'Papirus'
 
 # --- Build TUI ---
 info "Building wraith TUI..."
