@@ -40,6 +40,8 @@ PACMAN_DEPS=(
     network-manager-applet
     # Runtime — portals (bridges gsettings to GTK apps on Wayland)
     xdg-desktop-portal-gtk
+    # Runtime — file manager
+    nautilus
     # Runtime — core tools
     less
     fastfetch
