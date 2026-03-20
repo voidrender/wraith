@@ -7,8 +7,9 @@ hypr/.config/hypr/colors.conf
 hypr/.config/hypr/user.conf
 hypr/.config/hypr/user-vars.conf
 
-# Wraith binary (copied by install.sh, stow folds the directory)
+# Binaries (stow folds the directory, so installed binaries land here)
 scripts/.local/bin/wraith
+scripts/.local/bin/claude
 
 # Wallpaper images (stow folds the directory into the repo)
 wallpapers/Pictures/wallpapers/*.jpg
