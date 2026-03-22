@@ -33,18 +33,12 @@
   "hide-on-action": false,
   "text-empty": "No Notifications",
   "widgets": [
-    "label",
-    "buttons-grid",
     "mpris",
     "inhibitors",
     "title",
     "notifications"
   ],
   "widget-config": {
-    "label": {
-      "max-lines": 1,
-      "text": " "
-    },
     "notifications": {
       "vexpand": true
     },
@@ -61,45 +55,6 @@
     "mpris": {
       "image-size": 96,
       "image-radius": 12
-    },
-    "buttons-grid": {
-      "actions": [
-        {
-          "label": "󰍷",
-          "type": "toggle",
-          "command": "swaync-client -d",
-          "update-command": "swaync-client -D"
-        },
-        {
-          "label": "󰅶",
-          "type": "toggle",
-          "active": true,
-          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && killall hypridle || hypridle &'",
-          "update-command": "sh -c 'pgrep -x hypridle > /dev/null && echo false || echo true'"
-        },
-        {
-          "label": "󰕾",
-          "type": "toggle",
-          "active": true,
-          "command": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-          "update-command": "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo true || echo false'"
-        },
-        {
-          "label": "󰍬",
-          "type": "toggle",
-          "active": true,
-          "command": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-          "update-command": "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo true || echo false'"
-        },
-        {
-          "label": "󰖩",
-          "command": "nm-connection-editor"
-        },
-        {
-          "label": "󰂯",
-          "command": "blueman-manager"
-        }
-      ]
     }
   }
 }
