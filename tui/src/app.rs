@@ -246,7 +246,7 @@ impl AppState {
             .unwrap_or_default();
 
         if let Err(e) = wallpaper::set_wallpaper(&path, &self.config) {
-            self.status = format!("swww failed: {}", e);
+            self.status = format!("awww failed: {}", e);
             return;
         }
 
@@ -486,10 +486,10 @@ impl AppState {
                     self.config.random_interval.to_string()
                 }
             }
-            SettingsField::TransitionType => self.config.swww.transition_type.clone(),
-            SettingsField::TransitionDuration => self.config.swww.transition_duration.to_string(),
-            SettingsField::TransitionFps => self.config.swww.transition_fps.to_string(),
-            SettingsField::TransitionPos => self.config.swww.transition_pos.clone(),
+            SettingsField::TransitionType => self.config.awww.transition_type.clone(),
+            SettingsField::TransitionDuration => self.config.awww.transition_duration.to_string(),
+            SettingsField::TransitionFps => self.config.awww.transition_fps.to_string(),
+            SettingsField::TransitionPos => self.config.awww.transition_pos.clone(),
         }
     }
 
@@ -515,18 +515,18 @@ impl AppState {
                     };
                 }
             }
-            SettingsField::TransitionType => self.config.swww.transition_type = val,
+            SettingsField::TransitionType => self.config.awww.transition_type = val,
             SettingsField::TransitionDuration => {
                 if let Ok(v) = val.parse() {
-                    self.config.swww.transition_duration = v;
+                    self.config.awww.transition_duration = v;
                 }
             }
             SettingsField::TransitionFps => {
                 if let Ok(v) = val.parse() {
-                    self.config.swww.transition_fps = v;
+                    self.config.awww.transition_fps = v;
                 }
             }
-            SettingsField::TransitionPos => self.config.swww.transition_pos = val,
+            SettingsField::TransitionPos => self.config.awww.transition_pos = val,
         }
         let _ = self.config.save();
         self.status = "Settings saved".into();

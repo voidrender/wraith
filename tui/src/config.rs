@@ -8,11 +8,11 @@ pub struct Config {
     pub light_mode: bool,
     #[serde(default)]
     pub random_interval: u64,
-    pub swww: SwwwConfig,
+    pub awww: AwwwConfig,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct SwwwConfig {
+pub struct AwwwConfig {
     pub transition_type: String,
     pub transition_duration: u32,
     pub transition_fps: u32,
@@ -25,12 +25,12 @@ impl Default for Config {
             wallpaper_dir: "~/Pictures/wallpapers".into(),
             light_mode: false,
             random_interval: 0,
-            swww: SwwwConfig::default(),
+            awww: AwwwConfig::default(),
         }
     }
 }
 
-impl Default for SwwwConfig {
+impl Default for AwwwConfig {
     fn default() -> Self {
         Self {
             transition_type: "grow".into(),
@@ -116,10 +116,10 @@ mod tests {
         assert_eq!(cfg.wallpaper_dir, "~/Pictures/wallpapers");
         assert!(!cfg.light_mode);
         assert_eq!(cfg.random_interval, 0);
-        assert_eq!(cfg.swww.transition_type, "grow");
-        assert_eq!(cfg.swww.transition_duration, 3);
-        assert_eq!(cfg.swww.transition_fps, 60);
-        assert_eq!(cfg.swww.transition_pos, "center");
+        assert_eq!(cfg.awww.transition_type, "grow");
+        assert_eq!(cfg.awww.transition_duration, 3);
+        assert_eq!(cfg.awww.transition_fps, 60);
+        assert_eq!(cfg.awww.transition_pos, "center");
     }
 
     #[test]
@@ -131,14 +131,14 @@ mod tests {
         assert_eq!(deserialized.light_mode, original.light_mode);
         assert_eq!(deserialized.random_interval, original.random_interval);
         assert_eq!(
-            deserialized.swww.transition_type,
-            original.swww.transition_type
+            deserialized.awww.transition_type,
+            original.awww.transition_type
         );
         assert_eq!(
-            deserialized.swww.transition_duration,
-            original.swww.transition_duration
+            deserialized.awww.transition_duration,
+            original.awww.transition_duration
         );
-        assert_eq!(deserialized.swww.transition_fps, original.swww.transition_fps);
-        assert_eq!(deserialized.swww.transition_pos, original.swww.transition_pos);
+        assert_eq!(deserialized.awww.transition_fps, original.awww.transition_fps);
+        assert_eq!(deserialized.awww.transition_pos, original.awww.transition_pos);
     }
 }

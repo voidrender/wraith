@@ -31,24 +31,24 @@ pub fn scan_wallpapers(config: &Config) -> Result<Vec<PathBuf>> {
 }
 
 pub fn set_wallpaper(path: &Path, config: &Config) -> Result<()> {
-    let status = Command::new("swww")
+    let status = Command::new("awww")
         .arg("img")
         .arg(path)
         .arg("--transition-type")
-        .arg(&config.swww.transition_type)
+        .arg(&config.awww.transition_type)
         .arg("--transition-duration")
-        .arg(config.swww.transition_duration.to_string())
+        .arg(config.awww.transition_duration.to_string())
         .arg("--transition-fps")
-        .arg(config.swww.transition_fps.to_string())
+        .arg(config.awww.transition_fps.to_string())
         .arg("--transition-pos")
-        .arg(&config.swww.transition_pos)
+        .arg(&config.awww.transition_pos)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .status()
-        .context("Failed to run swww")?;
+        .context("Failed to run awww")?;
 
     if !status.success() {
-        bail!("swww exited with status: {}", status);
+        bail!("awww exited with status: {}", status);
     }
     Ok(())
 }
@@ -105,7 +105,7 @@ pub fn compute_cycle_index(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::config::{Config, SwwwConfig};
+    use crate::config::{AwwwConfig, Config};
     use std::fs;
     use tempfile::TempDir;
 
@@ -114,7 +114,7 @@ mod tests {
             wallpaper_dir: dir.to_string_lossy().into_owned(),
             light_mode: false,
             random_interval: 0,
-            swww: SwwwConfig::default(),
+            awww: AwwwConfig::default(),
         }
     }
 

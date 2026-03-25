@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What is Wraith
 
-Wraith is a Hyprland theme manager that coordinates wallpaper selection, pywal color generation, and application theming. Setting a wallpaper triggers: swww transition → pywal palette extraction → Jinja2 template deployment → app reload signals.
+Wraith is a Hyprland theme manager that coordinates wallpaper selection, pywal color generation, and application theming. Setting a wallpaper triggers: awww transition → pywal palette extraction → Jinja2 template deployment → app reload signals.
 
 ## Build and Test
 
@@ -88,7 +88,7 @@ The `colors-swaync.css` template defines semantic aliases (`@noti-bg`, `@cc-bord
 - `app.rs` — `AppState` state machine with `Tab` enum (Wallpaper, Theme, Reload, Settings)
 - `config.rs` — `Config` struct, TOML serialization, loaded from `~/.config/wraith/config.toml`
 - `theme.rs` — Parses `~/.cache/wal/colors.json` into `TuiTheme` for ratatui rendering; falls back to Catppuccin
-- `actions/` — `wallpaper.rs` (swww), `pywal.rs` (wal), `template.rs` (deploy), `reload.rs` (signal apps)
+- `actions/` — `wallpaper.rs` (awww), `pywal.rs` (wal), `template.rs` (deploy), `reload.rs` (signal apps)
 - `ui/` — Tab renderers: `wallpaper_tab.rs`, `theme_tab.rs`, `reload_tab.rs`, `settings_tab.rs`, `layout.rs` (logo, tabs, status, footer)
 
 ### Waybar Module System

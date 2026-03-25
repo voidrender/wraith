@@ -62,10 +62,11 @@ PACMAN_DEPS=(
     ttf-firacode-nerd
     ttf-jetbrains-mono-nerd
     otf-font-awesome
+    # Runtime — wallpaper daemon
+    awww
 )
 
 AUR_DEPS=(
-    swww
     rofi-wayland
     swaync
     wlogout
@@ -194,7 +195,7 @@ if [[ ! -f "$HOME/.config/wraith/config.toml" ]]; then
 wallpaper_dir = "~/Pictures/wallpapers"
 light_mode = false
 
-[swww]
+[awww]
 transition_type = "grow"
 transition_duration = 3
 transition_fps = 60

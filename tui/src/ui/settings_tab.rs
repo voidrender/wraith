@@ -67,9 +67,9 @@ fn current_value(state: &AppState, field: &SettingsField) -> String {
                 format!("{}m", state.config.random_interval)
             }
         }
-        SettingsField::TransitionType => state.config.swww.transition_type.clone(),
-        SettingsField::TransitionDuration => state.config.swww.transition_duration.to_string(),
-        SettingsField::TransitionFps => state.config.swww.transition_fps.to_string(),
-        SettingsField::TransitionPos => state.config.swww.transition_pos.clone(),
+        SettingsField::TransitionType => state.config.awww.transition_type.clone(),
+        SettingsField::TransitionDuration => state.config.awww.transition_duration.to_string(),
+        SettingsField::TransitionFps => state.config.awww.transition_fps.to_string(),
+        SettingsField::TransitionPos => state.config.awww.transition_pos.clone(),
     }
 }

@@ -17,12 +17,12 @@ Wraith coordinates wallpaper selection, color scheme generation, and application
 ## Features
 
 - **Interactive TUI** — 4-tab interface (Wallpaper, Theme, Reload, Settings) with vim-style keybindings
-- **Wallpaper management** — browse, cycle, and apply wallpapers with animated transitions via swww
+- **Wallpaper management** — browse, cycle, and apply wallpapers with animated transitions via awww
 - **Automatic color extraction** — pywal generates a 16-color palette from each wallpaper
 - **Coordinated app theming** — Hyprland, Waybar, Kitty, Rofi, and SwayNC are themed and reloaded in one step
 - **Template-based config** — Jinja2 templates map pywal colors into each application's config format
 - **Light/dark mode** — toggle between light and dark pywal backends
-- **Live settings editing** — modify swww transitions and wallpaper directory from the TUI
+- **Live settings editing** — modify awww transitions and wallpaper directory from the TUI
 - **Helper scripts** — volume, brightness, screenshot, and window management utilities
 - **GNU Stow deployment** — configs are symlinked into place for easy version control
 
@@ -37,8 +37,8 @@ _Coming soon._
 
 All other dependencies are installed automatically by `install.sh`:
 
-- **Official repos:** `stow`, `python-pywal`, `rustup`, `waybar`, `kitty`, `brightnessctl`, `grim`, `slurp`, `wl-clipboard`, `jq`, `playerctl`, `libnotify`
-- **AUR** (requires `paru` or `yay`): `swww`, `rofi-wayland`, `swaync`, `wlogout`, `hyprpicker`
+- **Official repos:** `stow`, `python-pywal`, `rustup`, `waybar`, `kitty`, `awww`, `brightnessctl`, `grim`, `slurp`, `wl-clipboard`, `jq`, `playerctl`, `libnotify`
+- **AUR** (requires `paru` or `yay`): `rofi-wayland`, `swaync`, `wlogout`, `hyprpicker`
 
 ## Installation
 
@@ -76,7 +76,7 @@ wraith --prev-wallpaper
 wraith --reload
 ```
 
-When a wallpaper is applied, wraith runs the full pipeline: set wallpaper via swww, generate colors with pywal, deploy templates to app configs, and reload all applications.
+When a wallpaper is applied, wraith runs the full pipeline: set wallpaper via awww, generate colors with pywal, deploy templates to app configs, and reload all applications.
 
 ## TUI Keybindings
 
@@ -132,7 +132,7 @@ Created automatically on first run with these defaults:
 wallpaper_dir = "~/Pictures/wallpapers"
 light_mode = false
 
-[swww]
+[awww]
 transition_type = "grow"
 transition_duration = 3
 transition_fps = 60
@@ -143,10 +143,10 @@ transition_pos = "center"
 |---|---|---|
 | `wallpaper_dir` | string | Path to wallpaper directory (supports `~`) |
 | `light_mode` | bool | Use pywal's light color backend |
-| `swww.transition_type` | string | Transition effect (`grow`, `fade`, `wipe`, `wave`, etc.) |
-| `swww.transition_duration` | u32 | Transition duration in seconds |
-| `swww.transition_fps` | u32 | Transition frames per second |
-| `swww.transition_pos` | string | Transition origin (`center`, `top`, `bottom`, etc.) |
+| `awww.transition_type` | string | Transition effect (`grow`, `fade`, `wipe`, `wave`, etc.) |
+| `awww.transition_duration` | u32 | Transition duration in seconds |
+| `awww.transition_fps` | u32 | Transition frames per second |
+| `awww.transition_pos` | string | Transition origin (`center`, `top`, `bottom`, etc.) |
 
 ## Themed Applications
 
