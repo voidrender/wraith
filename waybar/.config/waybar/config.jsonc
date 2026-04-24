@@ -31,7 +31,7 @@
   },
   "group/pill#right2": {
     "orientation": "inherit",
-    "modules": ["privacy", "battery", "backlight", "network", "pulseaudio", "pulseaudio#microphone"]
+    "modules": ["privacy", "battery", "network", "pulseaudio", "pulseaudio#microphone", "backlight"]
   },
   "group/pill#clock": {
     "orientation": "inherit",

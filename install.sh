@@ -48,6 +48,8 @@ PACMAN_DEPS=(
     pacman-contrib       # checkupdates
     # Runtime — script dependencies
     brightnessctl
+    ddcutil
+    i2c-tools
     grim
     slurp
     wl-clipboard
@@ -73,6 +75,7 @@ AUR_DEPS=(
     hyprpicker
     cliphist
     rofimoji
+    ddcci-driver-linux-dkms-git
 )
 
 info "Installing official repo dependencies..."
@@ -88,6 +91,12 @@ for helper in paru yay; do
 done
 
 if [[ -n "$AUR_HELPER" ]]; then
+    # ddcci-driver-linux-dkms stable (0.4.5) does not build on kernel >=6.19;
+    # remove it so -git can be installed in its place.
+    if pacman -Qq ddcci-driver-linux-dkms &>/dev/null; then
+        info "Removing ddcci-driver-linux-dkms (incompatible with current kernel)..."
+        sudo pacman -Rns --noconfirm ddcci-driver-linux-dkms || true
+    fi
     info "Installing AUR dependencies via $AUR_HELPER..."
     "$AUR_HELPER" -S --needed --noconfirm "${AUR_DEPS[@]}"
 else
@@ -102,6 +111,76 @@ if ! rustup toolchain list | grep -q '^stable'; then
 fi
 
 info "All dependencies installed."
+
+# --- DDC/CI backlight ---
+# ddcci-driver-linux-dkms creates /sys/class/backlight/ddcciN entries for
+# DDC-capable external monitors so brightnessctl and waybar's backlight
+# widget work.
+DDCCI_CONF=/etc/modules-load.d/wraith-ddcci.conf
+if [[ ! -f "$DDCCI_CONF" ]]; then
+    info "Enabling i2c-dev + ddcci_backlight at boot..."
+    sudo tee "$DDCCI_CONF" >/dev/null <<'EOF'
+i2c-dev
+ddcci_backlight
+EOF
+fi
+
+# The AUR package's dkms post-install hook does not always build for the
+# running kernel, leaving the module in "added" state. Force a build.
+if dkms status 2>/dev/null | grep -q '^ddcci.*: added$'; then
+    info "Building ddcci module for current kernel..."
+    sudo dkms autoinstall
+fi
+
+# Load now so the first-boot user doesn't have to reboot before testing.
+sudo modprobe i2c-dev 2>/dev/null || true
+sudo modprobe ddcci_backlight 2>/dev/null || warn "ddcci_backlight failed to load — check 'dkms status' and 'dmesg'."
+
+# ddcci does not auto-bind to i2c buses — we must explicitly attach at
+# address 0x37 (standard DDC/CI slave address) on each bus with a monitor.
+# Binding does not persist across reboots, so install a oneshot service.
+DDCCI_ATTACH_BIN=/usr/local/bin/wraith-ddcci-attach
+DDCCI_ATTACH_UNIT=/etc/systemd/system/wraith-ddcci-attach.service
+
+info "Installing ddcci attach helper and systemd unit..."
+sudo tee "$DDCCI_ATTACH_BIN" >/dev/null <<'EOF'
+#!/bin/sh
+# Attach ddcci at 0x37 to every non-SMBus i2c bus. Failures (bus has no
+# DDC-capable device, or already attached) are expected and ignored.
+for bus in /sys/bus/i2c/devices/i2c-*; do
+    name=$(cat "$bus/name" 2>/dev/null) || continue
+    case "$name" in
+        SMBus*) continue ;;
+    esac
+    echo "ddcci 0x37" > "$bus/new_device" 2>/dev/null || true
+done
+EOF
+sudo chmod +x "$DDCCI_ATTACH_BIN"
+
+sudo tee "$DDCCI_ATTACH_UNIT" >/dev/null <<EOF
+[Unit]
+Description=Attach ddcci to i2c buses for DDC/CI monitor brightness
+After=multi-user.target
+Requires=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=$DDCCI_ATTACH_BIN
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now wraith-ddcci-attach.service 2>&1 | grep -v "Created symlink" || true
+
+# brightnessctl's udev rule gates /sys/class/backlight writes on group=video.
+if ! id -nG "$USER" | tr ' ' '\n' | grep -qx video; then
+    info "Adding $USER to video group (needed for brightness writes)..."
+    sudo usermod -aG video "$USER"
+    warn "Log out and back in for the video group change to take effect."
+fi
 
 # --- Backup ---
 info "Backing up existing configs to $BACKUP_DIR..."

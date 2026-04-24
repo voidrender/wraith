@@ -4,7 +4,7 @@
 STEP=5
 
 get_brightness() {
-    brightnessctl -m | awk -F, '{print substr($4, 0, length($4)-1)}'
+    brightnessctl -c backlight -m | awk -F, '{print substr($4, 0, length($4)-1)}'
 }
 
 send_notification() {
@@ -15,11 +15,11 @@ send_notification() {
 
 case "${1:-}" in
     up)
-        brightnessctl set "${STEP}%+"
+        brightnessctl -c backlight set "${STEP}%+"
         send_notification
         ;;
     down)
-        brightnessctl set "${STEP}%-"
+        brightnessctl -c backlight set "${STEP}%-"
         send_notification
         ;;
     *)
