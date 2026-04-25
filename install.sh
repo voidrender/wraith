@@ -145,15 +145,33 @@ DDCCI_ATTACH_UNIT=/etc/systemd/system/wraith-ddcci-attach.service
 info "Installing ddcci attach helper and systemd unit..."
 sudo tee "$DDCCI_ATTACH_BIN" >/dev/null <<'EOF'
 #!/bin/sh
-# Attach ddcci at 0x37 to every non-SMBus i2c bus. Failures (bus has no
-# DDC-capable device, or already attached) are expected and ignored.
-for bus in /sys/bus/i2c/devices/i2c-*; do
-    name=$(cat "$bus/name" 2>/dev/null) || continue
-    case "$name" in
-        SMBus*) continue ;;
-    esac
-    echo "ddcci 0x37" > "$bus/new_device" 2>/dev/null || true
+# Attach ddcci at 0x37 to every non-SMBus i2c bus and retry until a
+# backlight device appears. At early boot the GPU/monitor often has not
+# finished bringing up its DDC channel, so the ddcci driver's probe
+# fails silently and the i2c-client is left without a driver. Delete +
+# re-add on each retry so probe runs again.
+attach() {
+    for bus in /sys/bus/i2c/devices/i2c-*; do
+        name=$(cat "$bus/name" 2>/dev/null) || continue
+        case "$name" in
+            SMBus*) continue ;;
+        esac
+        bus_num=$(basename "$bus" | sed 's/^i2c-//')
+        if [ -e "/sys/bus/i2c/devices/$bus_num-0037" ]; then
+            echo 0x37 > "$bus/delete_device" 2>/dev/null || true
+        fi
+        echo "ddcci 0x37" > "$bus/new_device" 2>/dev/null || true
+    done
+}
+
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
+    attach
+    sleep 2
+    if ls /sys/class/backlight/ddcci* >/dev/null 2>&1; then
+        exit 0
+    fi
 done
+exit 0
 EOF
 sudo chmod +x "$DDCCI_ATTACH_BIN"
 
