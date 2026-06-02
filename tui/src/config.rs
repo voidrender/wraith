@@ -8,6 +8,7 @@ pub struct Config {
     pub light_mode: bool,
     #[serde(default)]
     pub random_interval: u64,
+    #[serde(default)]
     pub awww: AwwwConfig,
 }
 
