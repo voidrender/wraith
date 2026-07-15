@@ -105,7 +105,7 @@ pub fn compute_cycle_index(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::config::{AwwwConfig, Config};
+    use crate::config::{AwwwConfig, Config, CursorConfig};
     use std::fs;
     use tempfile::TempDir;
 
@@ -115,6 +115,7 @@ mod tests {
             light_mode: false,
             random_interval: 0,
             awww: AwwwConfig::default(),
+            cursor: CursorConfig::default(),
         }
     }
 

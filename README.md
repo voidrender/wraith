@@ -118,9 +118,17 @@ When a wallpaper is applied, wraith runs the full pipeline: set wallpaper via aw
 |---|---|
 | `j` / `Down` | Next field |
 | `k` / `Up` | Previous field |
+| `h` / `l` | Cycle options (Cursor Theme) |
 | `Enter` | Edit field / save changes |
 | `Esc` | Cancel edit |
 | `Backspace` | Delete character |
+
+The Cursor Theme field lists every XCursor theme found in `/usr/share/icons`,
+`~/.local/share/icons`, and `~/.icons` — step through them with `h`/`l` and each
+one applies immediately, or press `Enter` to type a name directly. Changing the
+cursor writes `~/.config/hypr/cursor.conf` (sourced by `hyprland.conf`), the
+GTK 3/4 `settings.ini` cursor keys, and `~/.icons/default/index.theme`, then
+applies it live via `hyprctl setcursor` and `gsettings` — no relogin needed.
 
 ## Configuration
 
@@ -137,6 +145,10 @@ transition_type = "grow"
 transition_duration = 3
 transition_fps = 60
 transition_pos = "center"
+
+[cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
 ```
 
 | Field | Type | Description |

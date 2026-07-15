@@ -10,7 +10,7 @@ use std::path::PathBuf;
 
 use rand::Rng;
 
-use crate::actions::{pywal, reload, systemd, template, wallpaper};
+use crate::actions::{cursor, pywal, reload, systemd, template, wallpaper};
 use crate::config::Config;
 use crate::theme::{PywalColors, TuiTheme};
 use crate::ui;
@@ -53,6 +53,8 @@ pub enum SettingsField {
     TransitionDuration,
     TransitionFps,
     TransitionPos,
+    CursorTheme,
+    CursorSize,
 }
 
 impl SettingsField {
@@ -63,6 +65,8 @@ impl SettingsField {
         SettingsField::TransitionDuration,
         SettingsField::TransitionFps,
         SettingsField::TransitionPos,
+        SettingsField::CursorTheme,
+        SettingsField::CursorSize,
     ];
 
     pub fn label(&self) -> &'static str {
@@ -73,7 +77,15 @@ impl SettingsField {
             SettingsField::TransitionDuration => "Transition Duration",
             SettingsField::TransitionFps => "Transition FPS",
             SettingsField::TransitionPos => "Transition Position",
+            SettingsField::CursorTheme => "Cursor Theme",
+            SettingsField::CursorSize => "Cursor Size",
         }
+    }
+
+    /// Fields whose value is picked from a known set rather than typed freely,
+    /// so h/l can step through the options in place.
+    pub fn is_cyclable(&self) -> bool {
+        matches!(self, SettingsField::CursorTheme)
     }
 }
 
@@ -468,6 +480,8 @@ impl AppState {
                     self.settings_index - 1
                 };
             }
+            KeyCode::Char('l') | KeyCode::Right => self.cycle_setting(1),
+            KeyCode::Char('h') | KeyCode::Left => self.cycle_setting(-1),
             KeyCode::Enter => {
                 self.edit_buffer = self.current_setting_value();
                 self.editing_setting = true;
@@ -490,7 +504,38 @@ impl AppState {
             SettingsField::TransitionDuration => self.config.awww.transition_duration.to_string(),
             SettingsField::TransitionFps => self.config.awww.transition_fps.to_string(),
             SettingsField::TransitionPos => self.config.awww.transition_pos.clone(),
+            SettingsField::CursorTheme => self.config.cursor.theme.clone(),
+            SettingsField::CursorSize => self.config.cursor.size.to_string(),
         }
+    }
+
+    /// Steps the selected cyclable field to its next/previous option and
+    /// applies it immediately, so h/l previews cursors live.
+    fn cycle_setting(&mut self, delta: isize) {
+        if SettingsField::ALL[self.settings_index] != SettingsField::CursorTheme {
+            return;
+        }
+        match cursor::cycle_theme(&self.config.cursor.theme, delta) {
+            Some(theme) => {
+                self.config.cursor.theme = theme;
+                self.apply_cursor();
+            }
+            None => self.status = "No cursor themes installed".into(),
+        }
+    }
+
+    /// Writes the cursor config to disk and to the running session, reporting
+    /// either outcome in the status line.
+    fn apply_cursor(&mut self) {
+        if let Err(e) = cursor::apply(&self.config.cursor) {
+            self.status = format!("Cursor failed: {}", e);
+            return;
+        }
+        let _ = self.config.save();
+        self.status = format!(
+            "Cursor: {} @ {}px",
+            self.config.cursor.theme, self.config.cursor.size
+        );
     }
 
     fn apply_setting_edit(&mut self) {
@@ -527,6 +572,26 @@ impl AppState {
                 }
             }
             SettingsField::TransitionPos => self.config.awww.transition_pos = val,
+            SettingsField::CursorTheme => {
+                if !cursor::theme_installed(&val) {
+                    self.status = format!("No cursor theme named '{}'", val);
+                    return;
+                }
+                self.config.cursor.theme = val;
+                self.apply_cursor();
+                return;
+            }
+            SettingsField::CursorSize => {
+                match val.parse::<u32>() {
+                    Ok(v) if (8..=128).contains(&v) => self.config.cursor.size = v,
+                    _ => {
+                        self.status = "Cursor size must be 8-128".into();
+                        return;
+                    }
+                }
+                self.apply_cursor();
+                return;
+            }
         }
         let _ = self.config.save();
         self.status = "Settings saved".into();
@@ -643,11 +708,66 @@ mod tests {
         assert_eq!(SettingsField::TransitionDuration.label(), "Transition Duration");
         assert_eq!(SettingsField::TransitionFps.label(), "Transition FPS");
         assert_eq!(SettingsField::TransitionPos.label(), "Transition Position");
+        assert_eq!(SettingsField::CursorTheme.label(), "Cursor Theme");
+        assert_eq!(SettingsField::CursorSize.label(), "Cursor Size");
     }
 
     #[test]
     fn settings_field_all_length() {
-        assert_eq!(SettingsField::ALL.len(), 6);
+        assert_eq!(SettingsField::ALL.len(), 8);
+    }
+
+    #[test]
+    fn only_cursor_theme_is_cyclable() {
+        let cyclable: Vec<_> = SettingsField::ALL
+            .iter()
+            .filter(|f| f.is_cyclable())
+            .collect();
+        assert_eq!(cyclable, vec![&SettingsField::CursorTheme]);
+    }
+
+    #[test]
+    fn cursor_size_rejects_out_of_range() {
+        let mut state = AppState::test_state();
+        state.tab = Tab::Settings;
+        state.settings_index = SettingsField::ALL
+            .iter()
+            .position(|f| *f == SettingsField::CursorSize)
+            .unwrap();
+        state.edit_buffer = "500".into();
+        state.editing_setting = true;
+        state.handle_key(KeyCode::Enter);
+        assert_eq!(state.config.cursor.size, 24);
+        assert_eq!(state.status, "Cursor size must be 8-128");
+    }
+
+    #[test]
+    fn cursor_size_rejects_non_numeric() {
+        let mut state = AppState::test_state();
+        state.tab = Tab::Settings;
+        state.settings_index = SettingsField::ALL
+            .iter()
+            .position(|f| *f == SettingsField::CursorSize)
+            .unwrap();
+        state.edit_buffer = "big".into();
+        state.editing_setting = true;
+        state.handle_key(KeyCode::Enter);
+        assert_eq!(state.config.cursor.size, 24);
+    }
+
+    #[test]
+    fn cursor_theme_rejects_uninstalled() {
+        let mut state = AppState::test_state();
+        state.tab = Tab::Settings;
+        state.settings_index = SettingsField::ALL
+            .iter()
+            .position(|f| *f == SettingsField::CursorTheme)
+            .unwrap();
+        state.edit_buffer = "Not-A-Real-Cursor-Theme".into();
+        state.editing_setting = true;
+        state.handle_key(KeyCode::Enter);
+        assert_eq!(state.config.cursor.theme, "Bibata-Modern-Ice");
+        assert!(state.status.contains("No cursor theme named"));
     }
 
     // --- next_tab ---

@@ -6,7 +6,7 @@ use ratatui::{
     Frame,
 };
 
-use crate::app::{AppState, Tab};
+use crate::app::{AppState, SettingsField, Tab};
 
 const LOGO: &str = r#" █     █░ ██▀███   ▄▄▄       ██▓▄▄▄█████▓ ██░ ██
 ▓█░ █ ░█░▓██ ▒ ██▒▒████▄    ▓██▒▓  ██▒ ▓▒▓██░ ██▒
@@ -105,6 +105,8 @@ pub fn render_footer(frame: &mut Frame, area: Rect, state: &AppState) {
         Tab::Settings => {
             if state.editing_setting {
                 "Enter:save  Esc:cancel"
+            } else if SettingsField::ALL[state.settings_index].is_cyclable() {
+                "q:quit  Tab:switch  j/k:navigate  h/l:cycle  Enter:edit"
             } else {
                 "q:quit  Tab:switch  j/k:navigate  Enter:edit"
             }

@@ -2,6 +2,7 @@ tui/target/
 
 # Generated theme files
 hypr/.config/hypr/colors.conf
+hypr/.config/hypr/cursor.conf
 
 # User override configs (created by install.sh, not wraith-managed)
 hypr/.config/hypr/user.conf

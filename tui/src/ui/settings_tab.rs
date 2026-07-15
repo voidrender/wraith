@@ -21,6 +21,8 @@ pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
 
             let value = if state.editing_setting && i == state.settings_index {
                 format!("{}▏", state.edit_buffer)
+            } else if field.is_cyclable() && i == state.settings_index {
+                format!("‹ {} ›", current_value(state, field))
             } else {
                 current_value(state, field)
             };
@@ -71,5 +73,7 @@ fn current_value(state: &AppState, field: &SettingsField) -> String {
         SettingsField::TransitionDuration => state.config.awww.transition_duration.to_string(),
         SettingsField::TransitionFps => state.config.awww.transition_fps.to_string(),
         SettingsField::TransitionPos => state.config.awww.transition_pos.clone(),
+        SettingsField::CursorTheme => state.config.cursor.theme.clone(),
+        SettingsField::CursorSize => format!("{}px", state.config.cursor.size),
     }
 }

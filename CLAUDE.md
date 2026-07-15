@@ -88,8 +88,23 @@ The `colors-swaync.css` template defines semantic aliases (`@noti-bg`, `@cc-bord
 - `app.rs` — `AppState` state machine with `Tab` enum (Wallpaper, Theme, Reload, Settings)
 - `config.rs` — `Config` struct, TOML serialization, loaded from `~/.config/wraith/config.toml`
 - `theme.rs` — Parses `~/.cache/wal/colors.json` into `TuiTheme` for ratatui rendering; falls back to Catppuccin
-- `actions/` — `wallpaper.rs` (awww), `pywal.rs` (wal), `template.rs` (deploy), `reload.rs` (signal apps)
+- `actions/` — `wallpaper.rs` (awww), `pywal.rs` (wal), `template.rs` (deploy), `reload.rs` (signal apps), `cursor.rs` (XCursor theme detection + apply)
 - `ui/` — Tab renderers: `wallpaper_tab.rs`, `theme_tab.rs`, `reload_tab.rs`, `settings_tab.rs`, `layout.rs` (logo, tabs, status, footer)
+
+### Cursor Theme Pipeline
+
+Independent of the pywal color pipeline. `actions/cursor.rs` scans `/usr/share/icons`, `/usr/local/share/icons`, `~/.local/share/icons`, and `~/.icons` for directories containing a `cursors/` subdirectory (this check is what separates XCursor themes from plain icon themes like Papirus). Applying a cursor writes:
+
+```
+~/.config/hypr/cursor.conf        (env = XCURSOR_THEME / XCURSOR_SIZE, sourced by hyprland.conf)
+~/.config/gtk-3.0/settings.ini    (gtk-cursor-theme-name / -size, merged into existing keys)
+~/.config/gtk-4.0/settings.ini    (same)
+~/.icons/default/index.theme      (Inherits=<theme>, for XWayland and apps that ignore XCURSOR_THEME)
+```
+
+then applies live with `hyprctl setcursor <theme> <size>` and `gsettings set org.gnome.desktop.interface cursor-theme/cursor-size`. Both live calls are best-effort — the on-disk config still takes effect at next login if they fail.
+
+`cursor.conf` is generated and gitignored, seeded by install.sh so hyprland.conf's `source =` resolves on first boot. The GTK settings.ini writer merges rather than overwrites, since it shares the file with `gtk-application-prefer-dark-theme`.
 
 ### Waybar Module System
 
@@ -97,8 +112,9 @@ Waybar config (`waybar/.config/waybar/config.jsonc`) imports module definitions 
 
 ### Generated Files (gitignored)
 
-These are outputs of the color pipeline — never edit directly:
+These are outputs of the color/cursor pipelines — never edit directly:
 - `hypr/.config/hypr/colors.conf`
+- `hypr/.config/hypr/cursor.conf`
 - `waybar/.config/waybar/theme.css`
 - `kitty/.config/kitty/theme.conf`
 - `rofi/.config/rofi/theme.rasi`

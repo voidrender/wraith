@@ -10,6 +10,8 @@ pub struct Config {
     pub random_interval: u64,
     #[serde(default)]
     pub awww: AwwwConfig,
+    #[serde(default)]
+    pub cursor: CursorConfig,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -20,6 +22,12 @@ pub struct AwwwConfig {
     pub transition_pos: String,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CursorConfig {
+    pub theme: String,
+    pub size: u32,
+}
+
 impl Default for Config {
     fn default() -> Self {
         Self {
@@ -27,6 +35,16 @@ impl Default for Config {
             light_mode: false,
             random_interval: 0,
             awww: AwwwConfig::default(),
+            cursor: CursorConfig::default(),
+        }
+    }
+}
+
+impl Default for CursorConfig {
+    fn default() -> Self {
+        Self {
+            theme: "Bibata-Modern-Ice".into(),
+            size: 24,
         }
     }
 }
