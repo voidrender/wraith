@@ -61,11 +61,21 @@ impl Default for AwwwConfig {
 }
 
 impl Config {
+    /// `WRAITH_CONFIG` overrides the config location. Tests rely on this to
+    /// avoid writing to the real config; it also lets users keep alternate
+    /// profiles.
     pub fn config_path() -> PathBuf {
-        dirs::config_dir()
-            .unwrap_or_else(|| PathBuf::from("~/.config"))
-            .join("wraith")
-            .join("config.toml")
+        Self::resolve_config_path(std::env::var_os("WRAITH_CONFIG"))
+    }
+
+    fn resolve_config_path(override_path: Option<std::ffi::OsString>) -> PathBuf {
+        match override_path {
+            Some(path) => PathBuf::from(path),
+            None => dirs::config_dir()
+                .unwrap_or_else(|| PathBuf::from("~/.config"))
+                .join("wraith")
+                .join("config.toml"),
+        }
     }
 
     pub fn load() -> Result<Self> {
@@ -127,6 +137,18 @@ mod tests {
     fn expand_tilde_relative_unchanged() {
         let expanded = expand_tilde("relative/path");
         assert_eq!(expanded, PathBuf::from("relative/path"));
+    }
+
+    #[test]
+    fn config_path_honors_override() {
+        let path = Config::resolve_config_path(Some("/tmp/wraith-override.toml".into()));
+        assert_eq!(path, PathBuf::from("/tmp/wraith-override.toml"));
+    }
+
+    #[test]
+    fn config_path_defaults_under_config_dir() {
+        let path = Config::resolve_config_path(None);
+        assert!(path.ends_with("wraith/config.toml"));
     }
 
     #[test]

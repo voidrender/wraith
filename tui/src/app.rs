@@ -163,6 +163,17 @@ impl AppState {
     #[cfg(test)]
     pub fn test_state() -> Self {
         use std::path::PathBuf;
+
+        // Key handlers persist settings, and Config::save() targets the real
+        // ~/.config/wraith/config.toml. Redirect it before any test can run.
+        static REDIRECT_CONFIG: std::sync::Once = std::sync::Once::new();
+        REDIRECT_CONFIG.call_once(|| {
+            std::env::set_var(
+                "WRAITH_CONFIG",
+                std::env::temp_dir().join("wraith-test-config.toml"),
+            );
+        });
+
         let config = Config::default();
         let reload_results = reload::App::ALL
             .iter()

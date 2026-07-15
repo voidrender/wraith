@@ -151,6 +151,12 @@ theme = "Bibata-Modern-Ice"
 size = 24
 ```
 
+Set `WRAITH_CONFIG` to point wraith at a different config file:
+
+```bash
+WRAITH_CONFIG=~/.config/wraith/alt.toml wraith
+```
+
 | Field | Type | Description |
 |---|---|---|
 | `wallpaper_dir` | string | Path to wallpaper directory (supports `~`) |
