@@ -126,7 +126,7 @@ When a wallpaper is applied, wraith runs the full pipeline: set wallpaper via aw
 The Cursor Theme field lists every XCursor theme found in `/usr/share/icons`,
 `~/.local/share/icons`, and `~/.icons` — step through them with `h`/`l` and each
 one applies immediately, or press `Enter` to type a name directly. Changing the
-cursor writes `~/.config/hypr/cursor.conf` (sourced by `hyprland.conf`), the
+cursor writes `~/.config/hypr/cursor.lua` (loaded by `hyprland.lua`), the
 GTK 3/4 `settings.ini` cursor keys, and `~/.icons/default/index.theme`, then
 applies it live via `hyprctl setcursor` and `gsettings` — no relogin needed.
 
@@ -170,7 +170,7 @@ WRAITH_CONFIG=~/.config/wraith/alt.toml wraith
 
 | Application | Reload Method | Template | Deployed To |
 |---|---|---|---|
-| Hyprland | `hyprctl reload` | `colors-hyprland.conf` | `~/.config/hypr/colors.conf` |
+| Hyprland | `hyprctl reload` | `colors-hyprland.lua` | `~/.config/hypr/colors.lua` |
 | Waybar | `killall -SIGUSR2 waybar` | `colors-waybar.css` | `~/.config/waybar/theme.css` |
 | Kitty | `killall -SIGUSR1 kitty` | `colors-kitty.conf` | `~/.config/kitty/theme.conf` |
 | SwayNC | `swaync-client -rs` | `colors-swaync.css` | `~/.config/swaync/theme.css` |

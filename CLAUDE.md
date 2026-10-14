@@ -31,15 +31,15 @@ The built binary goes to `tui/target/release/wraith` and gets copied to `~/.loca
 Each top-level directory is a stow package mirroring `$HOME`. Running `stow -v <pkg> -t $HOME` creates symlinks:
 
 ```
-wraith/hypr/.config/hypr/hyprland.conf  →  ~/.config/hypr/hyprland.conf
+wraith/hypr/.config/hypr/hyprland.lua   →  ~/.config/hypr/hyprland.lua
 wraith/waybar/.config/waybar/style.css  →  ~/.config/waybar/style.css
 ```
 
 Stow packages: `hypr`, `waybar`, `kitty`, `rofi`, `swaync`, `wlogout`, `wal`, `scripts`, `wallpapers`
 
 User overrides live in two files (not stow-managed, persist across updates):
-- `~/.config/hypr/user-vars.conf` — variable overrides (`$TERMINAL`, `$BROWSER`, etc.), sourced before modules
-- `~/.config/hypr/user.conf` — keybindings, window rules, settings, exec-once, sourced after modules
+- `~/.config/hypr/user-vars.lua` returns a table of app overrides (`terminal`, `browser`, etc.), merged into `wraith.apps` before modules load
+- `~/.config/hypr/user.lua` holds keybindings, window rules, settings, and startup commands, loaded after modules
 
 The install script seeds both from `hypr/.config/hypr/examples/`.
 
@@ -50,7 +50,7 @@ Wallpaper image
   → wal -i <image> [-l] -n -q -e        (pywal generates ~/.cache/wal/)
   → Jinja2 templates in wal/.config/wal/templates/ are rendered by pywal
   → deploy_templates() copies rendered files from ~/.cache/wal/ to app configs:
-      colors-hyprland.conf  →  ~/.config/hypr/colors.conf
+      colors-hyprland.lua   →  ~/.config/hypr/colors.lua
       colors-waybar.css     →  ~/.config/waybar/theme.css
       colors-kitty.conf     →  ~/.config/kitty/theme.conf
       colors-rofi.rasi      →  ~/.config/rofi/theme.rasi
@@ -63,7 +63,7 @@ Wallpaper image
 
 Pywal templates use `{color0}`–`{color15}`, `{background}`, `{foreground}`, `{cursor}`, and `.rgb`/`.strip` variants. Each app's template maps these to its native format:
 
-- **Hyprland** (`colors-hyprland.conf`): `$color4 = rgb({color4.strip})`
+- **Hyprland** (`colors-hyprland.lua`): returns a Lua table, `color4 = "rgb({color4.strip})"`. Literal Lua braces are doubled (`{{`/`}}`) because pywal uses Python `str.format`
 - **Waybar/SwayNC/GTK4** (`colors-*.css`): `@define-color` with `rgba({background.rgb}, 0.8)` for transparency
 - **Kitty** (`colors-kitty.conf`): `color4 {color4}`
 - **Rofi** (`colors-rofi.rasi`): `main-bg: {background}E6;` (hex + alpha suffix)
@@ -96,7 +96,7 @@ The `colors-swaync.css` template defines semantic aliases (`@noti-bg`, `@cc-bord
 Independent of the pywal color pipeline. `actions/cursor.rs` scans `/usr/share/icons`, `/usr/local/share/icons`, `~/.local/share/icons`, and `~/.icons` for directories containing a `cursors/` subdirectory (this check is what separates XCursor themes from plain icon themes like Papirus). Applying a cursor writes:
 
 ```
-~/.config/hypr/cursor.conf        (env = XCURSOR_THEME / XCURSOR_SIZE, sourced by hyprland.conf)
+~/.config/hypr/cursor.lua         (hl.env XCURSOR_THEME / XCURSOR_SIZE, loaded by hyprland.lua)
 ~/.config/gtk-3.0/settings.ini    (gtk-cursor-theme-name / -size, merged into existing keys)
 ~/.config/gtk-4.0/settings.ini    (same)
 ~/.icons/default/index.theme      (Inherits=<theme>, for XWayland and apps that ignore XCURSOR_THEME)
@@ -104,7 +104,7 @@ Independent of the pywal color pipeline. `actions/cursor.rs` scans `/usr/share/i
 
 then applies live with `hyprctl setcursor <theme> <size>` and `gsettings set org.gnome.desktop.interface cursor-theme/cursor-size`. Both live calls are best-effort — the on-disk config still takes effect at next login if they fail.
 
-`cursor.conf` is generated and gitignored, seeded by install.sh so hyprland.conf's `source =` resolves on first boot. The GTK settings.ini writer merges rather than overwrites, since it shares the file with `gtk-application-prefer-dark-theme`.
+`cursor.lua` is generated and gitignored, and seeded by install.sh so a fresh install gets a themed cursor (hyprland.lua loads it optionally). The GTK settings.ini writer merges rather than overwrites, since it shares the file with `gtk-application-prefer-dark-theme`.
 
 ### Waybar Module System
 
@@ -113,8 +113,8 @@ Waybar config (`waybar/.config/waybar/config.jsonc`) imports module definitions 
 ### Generated Files (gitignored)
 
 These are outputs of the color/cursor pipelines — never edit directly:
-- `hypr/.config/hypr/colors.conf`
-- `hypr/.config/hypr/cursor.conf`
+- `hypr/.config/hypr/colors.lua`
+- `hypr/.config/hypr/cursor.lua`
 - `waybar/.config/waybar/theme.css`
 - `kitty/.config/kitty/theme.conf`
 - `rofi/.config/rofi/theme.rasi`
@@ -125,5 +125,6 @@ These are outputs of the color/cursor pipelines — never edit directly:
 - Helper scripts use `wr-` prefix and live in `scripts/.local/bin/`
 - Pywal template filenames use `colors-<app>.<ext>` pattern
 - CSS stylesheets import a `theme.css` (or `colors-swaync.css`) for color variables, then define layout/styling separately
-- Hyprland config uses `source =` imports for modularity (colors, monitors, animations, keybindings, windowrules)
-- User customizations (apps, startup, monitors, extra keybindings) go in `~/.config/hypr/user.conf`, not in wraith-managed files
+- Hyprland config is Lua (hyprlang `.conf` is deprecated and breaks in 0.57). `hyprland.lua` `require`s modules (monitors, animations, keybindings, windowrules) and exposes a global `wraith` table (`mainMod`, `apps`, `colors`) to them. Optional files (colors, cursor, user, user-vars) load through a `pcall(require, ...)` helper so a missing file isn't an error
+- Validate Hyprland config changes with `Hyprland --verify-config -c hypr/.config/hypr/hyprland.lua`. `hyprctl dispatch` now takes Lua (e.g. `hyprctl dispatch 'hl.dsp.exit()'`)
+- User customizations (apps, startup, monitors, extra keybindings) go in `~/.config/hypr/user.lua`, not in wraith-managed files

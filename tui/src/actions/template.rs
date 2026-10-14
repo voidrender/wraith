@@ -8,8 +8,8 @@ struct TemplateMapping {
 
 const MAPPINGS: &[TemplateMapping] = &[
     TemplateMapping {
-        source: "colors-hyprland.conf",
-        target: ".config/hypr/colors.conf",
+        source: "colors-hyprland.lua",
+        target: ".config/hypr/colors.lua",
     },
     TemplateMapping {
         source: "colors-waybar.css",
