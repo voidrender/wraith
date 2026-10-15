@@ -20,6 +20,9 @@ cargo test --manifest-path tui/Cargo.toml test_name
 
 # Full install (pacman deps, stow, build, deploy binary)
 ./install.sh
+
+# Rebuild and redeploy just the TUI binary
+wr-rebuild.sh
 ```
 
 The built binary goes to `tui/target/release/wraith` and gets copied to `~/.local/bin/wraith` during install.
