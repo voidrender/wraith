@@ -47,7 +47,7 @@ wraith = {
 
     -- Default apps (override in ~/.config/hypr/user-vars.lua)
     apps = merge({
-        terminal = "kitty",
+        terminal = "ghostty",
         editor   = "code",
         explorer = "nautilus -w",
         browser  = "firefox",

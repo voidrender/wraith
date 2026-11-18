@@ -4,7 +4,7 @@
 -- (e.g. Super+T opens `terminal`).
 
 return {
-    -- terminal = "kitty",
+    -- terminal = "ghostty",
     -- editor   = "code",
     -- explorer = "nautilus -w",
     -- browser  = "firefox",

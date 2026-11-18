@@ -27,7 +27,7 @@ wallpapers/Pictures/wallpapers/*.gif
 wallpapers/Pictures/wallpapers/*.bmp
 wallpapers/Pictures/wallpapers/README.md
 waybar/.config/waybar/theme.css
-kitty/.config/kitty/theme.conf
+ghostty/.config/ghostty/theme.ghostty
 rofi/.config/rofi/theme.rasi
 swaync/.config/swaync/theme.css
 /wallpapers/Pictures/screenshots

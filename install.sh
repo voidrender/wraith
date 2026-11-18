@@ -4,8 +4,8 @@ set -euo pipefail
 WRAITH_DIR="$(cd "$(dirname "$0")" && pwd)"
 BACKUP_DIR="$HOME/.config/wraith-backup-$(date +%Y%m%d-%H%M%S)"
 
-STOW_PACKAGES=(hypr waybar kitty rofi swaync wlogout scripts wal wallpapers)
-BACKUP_DIRS=(.config/hypr .config/waybar .config/kitty .config/rofi .config/swaync .config/wlogout .local/bin/wr-screenshot.sh .local/bin/wr-volume.sh .local/bin/wr-brightness.sh .local/bin/wr-dontkillsteam.sh .config/wal/templates)
+STOW_PACKAGES=(hypr waybar ghostty rofi swaync wlogout scripts wal wallpapers)
+BACKUP_DIRS=(.config/hypr .config/waybar .config/ghostty .config/rofi .config/swaync .config/wlogout .local/bin/wr-screenshot.sh .local/bin/wr-volume.sh .local/bin/wr-brightness.sh .local/bin/wr-dontkillsteam.sh .config/wal/templates)
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -27,7 +27,7 @@ PACMAN_DEPS=(
     rustup
     # Runtime — themed apps
     waybar
-    kitty
+    ghostty
     hyprlock
     # Runtime — audio
     pipewire
@@ -223,7 +223,7 @@ for pkg in "${STOW_PACKAGES[@]}"; do
 done
 
 # Remove non-stow managed conflicts (preserve user config directories)
-for rel in .config/hypr .config/waybar .config/kitty .config/rofi .config/swaync .config/wlogout .config/wal/templates; do
+for rel in .config/hypr .config/waybar .config/ghostty .config/rofi .config/swaync .config/wlogout .config/wal/templates; do
     target="$HOME/$rel"
     # Only remove real directories, never follow symlinks into the repo
     if [[ -d "$target" && ! -L "$target" ]]; then

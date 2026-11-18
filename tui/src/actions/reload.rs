@@ -6,18 +6,18 @@ use std::process::{Command, Stdio};
 pub enum App {
     Hyprland,
     Waybar,
-    Kitty,
+    Ghostty,
     SwayNC,
 }
 
 impl App {
-    pub const ALL: &[App] = &[App::Hyprland, App::Waybar, App::Kitty, App::SwayNC];
+    pub const ALL: &[App] = &[App::Hyprland, App::Waybar, App::Ghostty, App::SwayNC];
 
     pub fn name(&self) -> &'static str {
         match self {
             App::Hyprland => "Hyprland",
             App::Waybar => "Waybar",
-            App::Kitty => "Kitty",
+            App::Ghostty => "Ghostty",
             App::SwayNC => "SwayNC",
         }
     }
@@ -36,9 +36,9 @@ pub fn reload_app(app: App) -> Result<bool> {
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .status(),
-        App::Kitty => Command::new("killall")
-            .arg("-SIGUSR1")
-            .arg("kitty")
+        App::Ghostty => Command::new("killall")
+            .arg("-SIGUSR2")
+            .arg("ghostty")
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .status(),
@@ -97,7 +97,7 @@ mod tests {
     fn app_name_returns_correct_strings() {
         assert_eq!(App::Hyprland.name(), "Hyprland");
         assert_eq!(App::Waybar.name(), "Waybar");
-        assert_eq!(App::Kitty.name(), "Kitty");
+        assert_eq!(App::Ghostty.name(), "Ghostty");
         assert_eq!(App::SwayNC.name(), "SwayNC");
     }
 
@@ -106,7 +106,7 @@ mod tests {
         assert_eq!(App::ALL.len(), 4);
         assert_eq!(App::ALL[0], App::Hyprland);
         assert_eq!(App::ALL[1], App::Waybar);
-        assert_eq!(App::ALL[2], App::Kitty);
+        assert_eq!(App::ALL[2], App::Ghostty);
         assert_eq!(App::ALL[3], App::SwayNC);
     }
 }

@@ -5,7 +5,7 @@
     "return-type": "json",
     "exec": "~/.local/bin/wr-updates.sh",
     "interval": 600,
-    "on-click": "kitty --title 'System Update' sh -c 'yay -Syu && echo Done. && read'",
+    "on-click": "ghostty --title='System Update' -e sh -c 'yay -Syu && echo Done. && read'",
     "escape": true
   }
 }

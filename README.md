@@ -19,7 +19,7 @@ Wraith coordinates wallpaper selection, color scheme generation, and application
 - **Interactive TUI** — 4-tab interface (Wallpaper, Theme, Reload, Settings) with vim-style keybindings
 - **Wallpaper management** — browse, cycle, and apply wallpapers with animated transitions via awww
 - **Automatic color extraction** — pywal generates a 16-color palette from each wallpaper
-- **Coordinated app theming** — Hyprland, Waybar, Kitty, Rofi, and SwayNC are themed and reloaded in one step
+- **Coordinated app theming** — Hyprland, Waybar, Ghostty, Rofi, and SwayNC are themed and reloaded in one step
 - **Template-based config** — Jinja2 templates map pywal colors into each application's config format
 - **Light/dark mode** — toggle between light and dark pywal backends
 - **Live settings editing** — modify awww transitions and wallpaper directory from the TUI
@@ -37,7 +37,7 @@ _Coming soon._
 
 All other dependencies are installed automatically by `install.sh`:
 
-- **Official repos:** `stow`, `python-pywal`, `rustup`, `waybar`, `kitty`, `awww`, `brightnessctl`, `grim`, `slurp`, `wl-clipboard`, `jq`, `playerctl`, `libnotify`
+- **Official repos:** `stow`, `python-pywal`, `rustup`, `waybar`, `ghostty`, `awww`, `brightnessctl`, `grim`, `slurp`, `wl-clipboard`, `jq`, `playerctl`, `libnotify`
 - **AUR** (requires `paru` or `yay`): `rofi-wayland`, `swaync`, `wlogout`, `hyprpicker`
 
 ## Installation
@@ -54,7 +54,7 @@ The install script will:
 2. Install AUR dependencies via `paru`/`yay` if available
 3. Set up the stable Rust toolchain via `rustup` if needed
 3. Back up existing configs to `~/.config/wraith-backup-<timestamp>/`
-4. Stow all config packages (`hypr`, `waybar`, `kitty`, `rofi`, `swaync`, `wlogout`, `scripts`, `wal`, `wallpapers`)
+4. Stow all config packages (`hypr`, `waybar`, `ghostty`, `rofi`, `swaync`, `wlogout`, `scripts`, `wal`, `wallpapers`)
 5. Build the Rust binary with `cargo build --release`
 6. Copy the binary to `~/.local/bin/wraith`
 7. Create a default `~/.config/wraith/config.toml` if one doesn't exist
@@ -172,7 +172,7 @@ WRAITH_CONFIG=~/.config/wraith/alt.toml wraith
 |---|---|---|---|
 | Hyprland | `hyprctl reload` | `colors-hyprland.lua` | `~/.config/hypr/colors.lua` |
 | Waybar | `killall -SIGUSR2 waybar` | `colors-waybar.css` | `~/.config/waybar/theme.css` |
-| Kitty | `killall -SIGUSR1 kitty` | `colors-kitty.conf` | `~/.config/kitty/theme.conf` |
+| Ghostty | `killall -SIGUSR2 ghostty` | `colors-ghostty.conf` | `~/.config/ghostty/theme.ghostty` |
 | SwayNC | `swaync-client -rs` | `colors-swaync.css` | `~/.config/swaync/theme.css` |
 | GTK4/libadwaita | _(reads on launch)_ | `colors-gtk4.css` | `~/.config/gtk-4.0/gtk.css` |
 | Rofi | _(reads on launch)_ | `colors-rofi.rasi` | `~/.config/rofi/theme.rasi` |
@@ -203,7 +203,7 @@ wraith/
 │       └── ui/                 # Tab rendering (wallpaper, theme, reload, settings)
 ├── hypr/                       # Hyprland config (stowed)
 ├── waybar/                     # Waybar config (stowed)
-├── kitty/                      # Kitty config (stowed)
+├── ghostty/                    # Ghostty config (stowed)
 ├── rofi/                       # Rofi config (stowed)
 ├── swaync/                     # SwayNC config (stowed)
 ├── wlogout/                    # Logout menu config (stowed)

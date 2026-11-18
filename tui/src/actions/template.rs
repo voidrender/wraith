@@ -16,8 +16,8 @@ const MAPPINGS: &[TemplateMapping] = &[
         target: ".config/waybar/theme.css",
     },
     TemplateMapping {
-        source: "colors-kitty.conf",
-        target: ".config/kitty/theme.conf",
+        source: "colors-ghostty.conf",
+        target: ".config/ghostty/theme.ghostty",
     },
     TemplateMapping {
         source: "colors-rofi.rasi",

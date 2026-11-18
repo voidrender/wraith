@@ -38,7 +38,7 @@ wraith/hypr/.config/hypr/hyprland.lua   →  ~/.config/hypr/hyprland.lua
 wraith/waybar/.config/waybar/style.css  →  ~/.config/waybar/style.css
 ```
 
-Stow packages: `hypr`, `waybar`, `kitty`, `rofi`, `swaync`, `wlogout`, `wal`, `scripts`, `wallpapers`
+Stow packages: `hypr`, `waybar`, `ghostty`, `rofi`, `swaync`, `wlogout`, `wal`, `scripts`, `wallpapers`
 
 User overrides live in two files (not stow-managed, persist across updates):
 - `~/.config/hypr/user-vars.lua` returns a table of app overrides (`terminal`, `browser`, etc.), merged into `wraith.apps` before modules load
@@ -55,11 +55,11 @@ Wallpaper image
   → deploy_templates() copies rendered files from ~/.cache/wal/ to app configs:
       colors-hyprland.lua   →  ~/.config/hypr/colors.lua
       colors-waybar.css     →  ~/.config/waybar/theme.css
-      colors-kitty.conf     →  ~/.config/kitty/theme.conf
+      colors-ghostty.conf   →  ~/.config/ghostty/theme.ghostty
       colors-rofi.rasi      →  ~/.config/rofi/theme.rasi
       colors-swaync.css     →  ~/.config/swaync/theme.css
       colors-gtk4.css       →  ~/.config/gtk-4.0/gtk.css
-  → App reloads: hyprctl reload, killall -SIGUSR2 waybar, killall -SIGUSR1 kitty, swaync-client -rs
+  → App reloads: hyprctl reload, killall -SIGUSR2 waybar, killall -SIGUSR2 ghostty, swaync-client -rs
 ```
 
 ### Template Variable System
@@ -68,7 +68,7 @@ Pywal templates use `{color0}`–`{color15}`, `{background}`, `{foreground}`, `{
 
 - **Hyprland** (`colors-hyprland.lua`): returns a Lua table, `color4 = "rgb({color4.strip})"`. Literal Lua braces are doubled (`{{`/`}}`) because pywal uses Python `str.format`
 - **Waybar/SwayNC/GTK4** (`colors-*.css`): `@define-color` with `rgba({background.rgb}, 0.8)` for transparency
-- **Kitty** (`colors-kitty.conf`): `color4 {color4}`
+- **Ghostty** (`colors-ghostty.conf`): `palette = 4={color4}`
 - **Rofi** (`colors-rofi.rasi`): `main-bg: {background}E6;` (hex + alpha suffix)
 
 App stylesheets import the generated theme file (e.g., `@import "theme.css"`) then reference the `@define-color` variables.
@@ -119,7 +119,7 @@ These are outputs of the color/cursor pipelines — never edit directly:
 - `hypr/.config/hypr/colors.lua`
 - `hypr/.config/hypr/cursor.lua`
 - `waybar/.config/waybar/theme.css`
-- `kitty/.config/kitty/theme.conf`
+- `ghostty/.config/ghostty/theme.ghostty`
 - `rofi/.config/rofi/theme.rasi`
 - `swaync/.config/swaync/theme.css`
 

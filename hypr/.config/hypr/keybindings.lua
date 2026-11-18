@@ -65,8 +65,7 @@ hl.bind(mod .. " + Z",         dsp.window.drag(),   mouse)
 hl.bind(mod .. " + X",         dsp.window.resize(), mouse)
 
 -- App launchers
-hl.bind(mod .. " + T",         exec("warp-terminal"))
-hl.bind(mod .. " + SHIFT + T", exec("kitty"))
+hl.bind(mod .. " + T",         exec(apps.terminal))
 hl.bind(mod .. " + E",      exec(apps.explorer))
 hl.bind(mod .. " + C",      exec(apps.editor))
 hl.bind(mod .. " + B",      exec(apps.browser))
@@ -76,7 +75,7 @@ hl.bind(mod .. " + V",      exec("pkill -x rofi || cliphist list | rofi -dmenu -
 hl.bind(mod .. " + period", exec("pkill -x rofi || ~/.local/bin/wr-emoji.sh"))
 
 -- Wraith
-hl.bind(mod .. " + R",           exec("kitty --class wraith -e ~/.local/bin/wraith"))
+hl.bind(mod .. " + R",           exec("ghostty --class=wraith.tui -e ~/.local/bin/wraith"))
 hl.bind(mod .. " + ALT + Right", exec("~/.local/bin/wraith --next-wallpaper"))
 hl.bind(mod .. " + ALT + Left",  exec("~/.local/bin/wraith --prev-wallpaper"))
 
