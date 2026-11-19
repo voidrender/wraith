@@ -217,3 +217,7 @@ install.sh    Installer
 ```
 
 Each top-level directory except `tui/` is a Stow package laid out like `$HOME`, so `hypr/.config/hypr/hyprland.lua` ends up at `~/.config/hypr/hyprland.lua`. The files wraith generates (`colors.lua`, `cursor.lua`, `theme.css`, and the rest) are gitignored and shouldn't be edited by hand.
+
+## License
+
+Wraith is released under the [MIT License](LICENSE).
