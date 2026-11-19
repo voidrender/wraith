@@ -10,139 +10,114 @@
     ░       ░           ░  ░ ░             ░  ░  ░
 ```
 
-Lightweight Hyprland theme manager with pywal integration.
+Wraith is a Hyprland desktop that themes itself from your wallpaper.
 
-Wraith coordinates wallpaper selection, color scheme generation, and application theming through a single CLI tool and interactive TUI. Set a wallpaper and every themed application updates automatically.
+Pick a wallpaper and wraith sets it with an animated transition, pulls a color palette out of it with pywal, writes that palette into Hyprland, Waybar, Ghostty, Rofi, SwayNC, and GTK4, then tells each app to reload. One keypress recolors the whole desktop.
 
-## Features
+It ships as two pieces:
 
-- **Interactive TUI** — 4-tab interface (Wallpaper, Theme, Reload, Settings) with vim-style keybindings
-- **Wallpaper management** — browse, cycle, and apply wallpapers with animated transitions via awww
-- **Automatic color extraction** — pywal generates a 16-color palette from each wallpaper
-- **Coordinated app theming** — Hyprland, Waybar, Ghostty, Rofi, and SwayNC are themed and reloaded in one step
-- **Template-based config** — Jinja2 templates map pywal colors into each application's config format
-- **Light/dark mode** — toggle between light and dark pywal backends
-- **Live settings editing** — modify awww transitions and wallpaper directory from the TUI
-- **Helper scripts** — volume, brightness, screenshot, and window management utilities
-- **GNU Stow deployment** — configs are symlinked into place for easy version control
-
-## Screenshots
-
-_Coming soon._
+- **The `wraith` binary**, a Rust CLI and TUI that runs the theme pipeline and manages wallpapers, light/dark mode, and cursor themes.
+- **A set of dotfiles** for Hyprland and the apps around it, installed with GNU Stow so they stay under version control.
 
 ## Requirements
 
-- An **Arch-based** distro (install script uses `pacman`)
-- [Hyprland](https://hyprland.org) as your Wayland compositor
+- An Arch-based distro. The installer uses `pacman`.
+- [Hyprland](https://hyprland.org) 0.57 or newer. The config is written in Lua.
+- `paru` or `yay` for the AUR packages. Without one, the installer prints the list for you to install by hand.
 
-All other dependencies are installed automatically by `install.sh`:
+The installer pulls in everything else, including pywal, awww, Waybar, Ghostty, Rofi, SwayNC, wlogout, PipeWire, fonts, and the Papirus and Bibata icon and cursor themes. See `PACMAN_DEPS` and `AUR_DEPS` in [`install.sh`](install.sh) for the full list.
 
-- **Official repos:** `stow`, `python-pywal`, `rustup`, `waybar`, `ghostty`, `awww`, `brightnessctl`, `grim`, `slurp`, `wl-clipboard`, `jq`, `playerctl`, `libnotify`
-- **AUR** (requires `paru` or `yay`): `rofi-wayland`, `swaync`, `wlogout`, `hyprpicker`
-
-## Installation
+## Install
 
 ```bash
-git clone https://github.com/<your-user>/wraith.git
+git clone https://github.com/voidrender/wraith.git
 cd wraith
 ./install.sh
 ```
 
-The install script will:
+The installer:
 
-1. Install official repo dependencies via `pacman` (prompts for sudo)
-2. Install AUR dependencies via `paru`/`yay` if available
-3. Set up the stable Rust toolchain via `rustup` if needed
-3. Back up existing configs to `~/.config/wraith-backup-<timestamp>/`
-4. Stow all config packages (`hypr`, `waybar`, `ghostty`, `rofi`, `swaync`, `wlogout`, `scripts`, `wal`, `wallpapers`)
-5. Build the Rust binary with `cargo build --release`
-6. Copy the binary to `~/.local/bin/wraith`
-7. Create a default `~/.config/wraith/config.toml` if one doesn't exist
+1. Installs packages from the official repos and the AUR, plus the stable Rust toolchain.
+2. Sets up DDC/CI so external monitors get brightness control (see [Monitor brightness](#monitor-brightness)).
+3. Copies your existing configs to `~/.config/wraith-backup-<timestamp>/`.
+4. Stows the config packages into `$HOME`.
+5. Creates `~/.config/hypr/user.lua`, `user-vars.lua`, and `cursor.lua` if they don't exist yet.
+6. Builds `wraith` and copies it to `~/.local/bin/wraith`.
+7. Writes a default `~/.config/wraith/config.toml`.
+
+Running it again is safe. It re-stows everything and leaves your `user.lua` and `user-vars.lua` alone.
+
+After pulling changes to the Rust code, `wr-rebuild.sh` rebuilds and redeploys just the binary.
 
 ## Usage
 
-```bash
-# Launch the interactive TUI
-wraith
+Run `wraith` with no arguments to open the TUI, or press `Super+R`.
 
-# Apply a specific wallpaper (runs the full pipeline)
-wraith --apply ~/Pictures/wallpapers/photo.jpg
+The CLI covers the same actions for scripts and keybindings:
 
-# Cycle wallpapers
-wraith --next-wallpaper
-wraith --prev-wallpaper
+| Command | What it does |
+|---|---|
+| `wraith --apply <image>` | Apply an image and run the full theme pipeline |
+| `wraith --next-wallpaper` | Apply the next wallpaper in the directory (`Super+Alt+Right`) |
+| `wraith --prev-wallpaper` | Apply the previous wallpaper (`Super+Alt+Left`) |
+| `wraith --random` | Apply a random wallpaper |
+| `wraith --reload` | Reload every themed app without changing colors |
 
-# Reload all themed applications
-wraith --reload
-```
+### The TUI
 
-When a wallpaper is applied, wraith runs the full pipeline: set wallpaper via awww, generate colors with pywal, deploy templates to app configs, and reload all applications.
+The TUI has four tabs. Switch with `Tab`/`Shift+Tab` or `1` through `4`, and quit with `q` or `Esc`.
 
-## TUI Keybindings
-
-### Global
+The Wallpaper tab lists the images in your wallpaper directory.
 
 | Key | Action |
 |---|---|
-| `q` / `Esc` | Quit |
-| `Tab` / `Shift+Tab` | Next / previous tab |
-| `1`–`4` | Jump to tab |
+| `j`/`k` | Move down/up |
+| `Enter` | Apply the selected wallpaper |
+| `r` | Apply a random wallpaper |
+| `/` | Filter by name. `Enter` keeps the filter, `Esc` clears it |
 
-### Wallpaper Tab
-
-| Key | Action |
-|---|---|
-| `j` / `Down` | Next wallpaper |
-| `k` / `Up` | Previous wallpaper |
-| `Enter` | Apply selected wallpaper |
-
-### Theme Tab
+The Theme tab controls the palette.
 
 | Key | Action |
 |---|---|
-| `l` / `Enter` | Toggle light/dark mode |
-| `r` | Regenerate colors from current wallpaper |
+| `l` or `Enter` | Toggle light/dark mode |
+| `r` | Regenerate colors from the current wallpaper |
 
-### Reload Tab
+The Reload tab restarts themed apps one at a time or all at once.
 
 | Key | Action |
 |---|---|
-| `j` / `Down` | Next app |
-| `k` / `Up` | Previous app |
-| `Enter` | Reload selected app |
+| `j`/`k` | Move down/up |
+| `Enter` | Reload the selected app |
 | `a` | Reload all apps |
 
-### Settings Tab
+The Settings tab edits `config.toml` in place.
 
 | Key | Action |
 |---|---|
-| `j` / `Down` | Next field |
-| `k` / `Up` | Previous field |
-| `h` / `l` | Cycle options (Cursor Theme) |
-| `Enter` | Edit field / save changes |
-| `Esc` | Cancel edit |
-| `Backspace` | Delete character |
+| `j`/`k` | Move down/up |
+| `Enter` | Edit the field, then `Enter` again to save |
+| `Esc` | Cancel the edit |
+| `h`/`l` | Step through installed cursor themes |
 
-The Cursor Theme field lists every XCursor theme found in `/usr/share/icons`,
-`~/.local/share/icons`, and `~/.icons` — step through them with `h`/`l` and each
-one applies immediately, or press `Enter` to type a name directly. Changing the
-cursor writes `~/.config/hypr/cursor.lua` (loaded by `hyprland.lua`), the
-GTK 3/4 `settings.ini` cursor keys, and `~/.icons/default/index.theme`, then
-applies it live via `hyprctl setcursor` and `gsettings` — no relogin needed.
+Cursor changes apply right away, with no relogin. Wraith finds every XCursor theme under `/usr/share/icons`, `/usr/local/share/icons`, `~/.local/share/icons`, and `~/.icons`. It writes the choice to `~/.config/hypr/cursor.lua`, the GTK 3 and 4 `settings.ini` files, and `~/.icons/default/index.theme`, then applies it live through `hyprctl setcursor` and `gsettings`.
+
+Setting a random interval above zero installs a systemd user timer (`wraith-random.timer`) that runs `wraith --random` every N minutes. Setting it back to zero removes the timer.
 
 ## Configuration
 
-Config file: `~/.config/wraith/config.toml`
+### Wraith
 
-Created automatically on first run with these defaults:
+`~/.config/wraith/config.toml` is created on first run. Set `WRAITH_CONFIG` to use a different file.
 
 ```toml
 wallpaper_dir = "~/Pictures/wallpapers"
 light_mode = false
+random_interval = 0        # minutes between random wallpapers; 0 disables
 
 [awww]
-transition_type = "grow"
-transition_duration = 3
+transition_type = "grow"   # grow, fade, wipe, wave, outer, ...
+transition_duration = 3    # seconds
 transition_fps = 60
 transition_pos = "center"
 
@@ -151,68 +126,94 @@ theme = "Bibata-Modern-Ice"
 size = 24
 ```
 
-Set `WRAITH_CONFIG` to point wraith at a different config file:
+### Hyprland
+
+The stowed Hyprland files belong to wraith and get replaced on update. Put your own changes in these two files, which wraith never touches:
+
+- `~/.config/hypr/user-vars.lua` returns a table of default apps. Keybindings like `Super+T` read from it.
+
+  ```lua
+  return {
+      terminal = "ghostty",
+      browser  = "firefox",
+  }
+  ```
+
+- `~/.config/hypr/user.lua` loads after all of wraith's modules, so anything set there wins. Use it for monitors, extra keybindings, window rules, and startup apps. The global `wraith` table (`wraith.mainMod`, `wraith.apps`, `wraith.colors`) is available there.
+
+Check your changes with:
 
 ```bash
-WRAITH_CONFIG=~/.config/wraith/alt.toml wraith
+Hyprland --verify-config -c ~/.config/hypr/hyprland.lua
 ```
 
-| Field | Type | Description |
-|---|---|---|
-| `wallpaper_dir` | string | Path to wallpaper directory (supports `~`) |
-| `light_mode` | bool | Use pywal's light color backend |
-| `awww.transition_type` | string | Transition effect (`grow`, `fade`, `wipe`, `wave`, etc.) |
-| `awww.transition_duration` | u32 | Transition duration in seconds |
-| `awww.transition_fps` | u32 | Transition frames per second |
-| `awww.transition_pos` | string | Transition origin (`center`, `top`, `bottom`, etc.) |
+## How theming works
 
-## Themed Applications
+```
+wallpaper ─▶ awww ─▶ wal ─▶ ~/.cache/wal/colors-* ─▶ app configs ─▶ reload
+```
 
-| Application | Reload Method | Template | Deployed To |
+1. awww sets the wallpaper with the configured transition.
+2. pywal runs on the image and renders each template in `wal/.config/wal/templates/` into `~/.cache/wal/`.
+3. Wraith copies the rendered files into each app's config directory.
+4. Wraith signals each running app to reload.
+
+| App | Template | Written to | Reload |
 |---|---|---|---|
-| Hyprland | `hyprctl reload` | `colors-hyprland.lua` | `~/.config/hypr/colors.lua` |
-| Waybar | `killall -SIGUSR2 waybar` | `colors-waybar.css` | `~/.config/waybar/theme.css` |
-| Ghostty | `killall -SIGUSR2 ghostty` | `colors-ghostty.conf` | `~/.config/ghostty/theme.ghostty` |
-| SwayNC | `swaync-client -rs` | `colors-swaync.css` | `~/.config/swaync/theme.css` |
-| GTK4/libadwaita | _(reads on launch)_ | `colors-gtk4.css` | `~/.config/gtk-4.0/gtk.css` |
-| Rofi | _(reads on launch)_ | `colors-rofi.rasi` | `~/.config/rofi/theme.rasi` |
+| Hyprland | `colors-hyprland.lua` | `~/.config/hypr/colors.lua` | `hyprctl reload` |
+| Waybar | `colors-waybar.css` | `~/.config/waybar/theme.css` | `SIGUSR2` |
+| Ghostty | `colors-ghostty.conf` | `~/.config/ghostty/theme.ghostty` | `SIGUSR2` |
+| SwayNC | `colors-swaync.css` | `~/.config/swaync/theme.css` | `swaync-client -rs` |
+| Rofi | `colors-rofi.rasi` | `~/.config/rofi/theme.rasi` | next launch |
+| GTK4 | `colors-gtk4.css` | `~/.config/gtk-4.0/gtk.css` | next launch |
 
-Templates live in `wal/.config/wal/templates/` and use pywal's Jinja2 syntax (`{color0}`–`{color15}`, `{background}`, `{foreground}`, `{cursor}`).
+Templates use pywal's placeholders: `{color0}` through `{color15}`, `{background}`, `{foreground}`, and `{cursor}`, plus `.rgb` and `.strip` variants. Because pywal fills them with Python's `str.format`, any literal brace in a template has to be doubled (`{{` and `}}`). To theme another app, add a `colors-<app>.<ext>` template and a matching entry in `tui/src/actions/template.rs`.
 
-## Helper Scripts
+## Helper scripts
 
-Installed to `~/.local/bin/`:
+These are stowed into `~/.local/bin/` and wired to keybindings and Waybar modules.
 
-| Script | Description |
-|---|---|
-| `wr-volume.sh` | Volume control via PipeWire (`up`, `down`, `mute`, `mic-mute`) |
-| `wr-brightness.sh` | Brightness control via brightnessctl (`up`, `down`) |
-| `wr-screenshot.sh` | Screenshot capture via grim+slurp (`area`, `monitor`, `all`) |
+| Script | Purpose | Bound to |
+|---|---|---|
+| `wr-volume.sh` | Volume and mic mute through `wpctl`, with a notification | Media keys, Waybar scroll |
+| `wr-brightness.sh` | Backlight control through `brightnessctl` | Brightness keys, Waybar scroll |
+| `wr-screenshot.sh` | `area`, `monitor`, or `all` screenshots, saved and copied | `Super+P`, `Super+Alt+P`, `Print` |
+| `wr-emoji.sh` | Emoji picker through rofimoji | `Super+.` |
+| `wr-updates.sh` | Pending pacman and AUR update count | Waybar |
+| `wr-rebuild.sh` | Rebuild and redeploy the `wraith` binary | |
 
-## Project Structure
+## Monitor brightness
 
-```
-wraith/
-├── tui/                        # Rust TUI binary
-│   └── src/
-│       ├── main.rs             # CLI parsing and pipeline execution
-│       ├── app.rs              # TUI state machine and keybindings
-│       ├── config.rs           # Config loading and serialization
-│       ├── theme.rs            # Pywal color parsing, TUI theme
-│       ├── actions/            # Wallpaper, pywal, reload, template actions
-│       └── ui/                 # Tab rendering (wallpaper, theme, reload, settings)
-├── hypr/                       # Hyprland config (stowed)
-├── waybar/                     # Waybar config (stowed)
-├── ghostty/                    # Ghostty config (stowed)
-├── rofi/                       # Rofi config (stowed)
-├── swaync/                     # SwayNC config (stowed)
-├── wlogout/                    # Logout menu config (stowed)
-├── wal/                        # Pywal templates (stowed)
-├── scripts/                    # Helper scripts (stowed)
-├── wallpapers/                 # Default wallpaper directory (stowed)
-└── install.sh                  # Installation script
+Laptop panels work out of the box. External monitors need DDC/CI, so the installer:
+
+- installs `ddcci-driver-linux-dkms-git` (the stable package doesn't build on kernel 6.19 and newer),
+- loads `i2c-dev` and `ddcci_backlight` at boot,
+- adds a `wraith-ddcci-attach` systemd service that binds the driver to each monitor once its DDC channel is up,
+- adds you to the `video` group, which `brightnessctl` needs. Log out and back in once for this to take effect.
+
+If the brightness keys do nothing on an external monitor, check `ls /sys/class/backlight` and `systemctl status wraith-ddcci-attach`.
+
+## Development
+
+```bash
+cargo build --release --manifest-path tui/Cargo.toml
+cargo test --manifest-path tui/Cargo.toml
 ```
 
-## License
+Repository layout:
 
-_No license specified yet._
+```
+tui/          Rust source for the wraith binary
+hypr/         Hyprland, hyprlock, and hypridle config
+waybar/       Waybar config, modules, and styles
+ghostty/      Ghostty config
+rofi/         Rofi config
+swaync/       SwayNC config
+wlogout/      Logout menu
+wal/          pywal templates
+scripts/      wr-* helper scripts
+wallpapers/   Stows ~/Pictures/wallpapers (images are gitignored)
+install.sh    Installer
+```
+
+Each top-level directory except `tui/` is a Stow package laid out like `$HOME`, so `hypr/.config/hypr/hyprland.lua` ends up at `~/.config/hypr/hyprland.lua`. The files wraith generates (`colors.lua`, `cursor.lua`, `theme.css`, and the rest) are gitignored and shouldn't be edited by hand.
