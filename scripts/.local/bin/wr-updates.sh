@@ -12,9 +12,16 @@ if command -v checkupdates &>/dev/null; then
     fi
 fi
 
-# AUR updates
-if command -v yay &>/dev/null; then
-    aur_list=$(yay -Qua 2>/dev/null)
+# AUR updates, through whichever helper install.sh found (paru first, then yay)
+aur_helper=""
+for helper in paru yay; do
+    if command -v "$helper" &>/dev/null; then
+        aur_helper="$helper"
+        break
+    fi
+done
+if [[ -n "$aur_helper" ]]; then
+    aur_list=$("$aur_helper" -Qua 2>/dev/null)
     if [[ -n "$aur_list" ]]; then
         aur=$(echo "$aur_list" | wc -l)
     fi
