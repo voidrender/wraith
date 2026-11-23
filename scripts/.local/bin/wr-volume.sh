@@ -12,8 +12,9 @@ get_mute() {
 }
 
 send_notification() {
-    local vol=$(get_volume)
-    local muted=$(get_mute)
+    local vol muted
+    vol=$(get_volume)
+    muted=$(get_mute)
     local icon="audio-volume-medium"
 
     if [[ "$muted" == "yes" ]]; then
