@@ -6,7 +6,12 @@
     "modules": [
       { "type": "screenshare", "tooltip": true, "tooltip-icon-size": 20 },
       { "type": "audio-in", "tooltip": true, "tooltip-icon-size": 20 },
-      { "type": "audio-out", "tooltip": true, "tooltip-icon-size": 20 }
+      {
+        "type": "audio-out",
+        "tooltip": true,
+        "tooltip-icon-size": 20,
+        "icon-name": "audio-x-generic-symbolic"
+      }
     ]
   }
 }
