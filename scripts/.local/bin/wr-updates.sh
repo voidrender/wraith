@@ -30,4 +30,8 @@ else
     class="uptodate"
 fi
 
-printf '{"text": "%s", "tooltip": "%s", "class": "%s"}\n' "$total" "$tooltip" "$class"
+# Empty text hides the waybar pill when there's nothing to update
+text=""
+(( total > 0 )) && text="$total"
+
+printf '{"text": "%s", "tooltip": "%s", "class": "%s"}\n' "$text" "$tooltip" "$class"

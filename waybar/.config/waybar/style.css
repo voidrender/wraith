@@ -67,8 +67,15 @@ tooltip label {
     color: @color6;
 }
 
+/* Update count: styled as its own pill rather than wrapped in a group,
+ * so it disappears entirely when wr-updates.sh prints empty text */
 #custom-updates {
+    background: @bar-bg;
     color: @color2;
+    border-radius: 20px;
+    margin: 2px;
+    padding: 0 12px;
+    box-shadow: 0 0 4px 0 rgba(0, 0, 0, .3);
 }
 
 #custom-swaync {
