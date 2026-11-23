@@ -8,53 +8,162 @@
   "layer-shell": true,
   "layer-shell-cover-screen": true,
   "cssPriority": "user",
-  "control-center-margin-top": 0,
-  "control-center-margin-bottom": 0,
-  "control-center-margin-right": 0,
-  "control-center-margin-left": 0,
-  "notification-2fa-action": true,
-  "notification-inline-replies": false,
-  "notification-icon-size": 48,
-  "notification-body-image-height": 100,
-  "notification-body-image-width": 200,
-  "timeout": 10,
-  "timeout-low": 5,
-  "timeout-critical": 0,
+  "control-center-margin-top": 10,
+  "control-center-margin-bottom": 10,
+  "control-center-margin-right": 10,
+  "control-center-margin-left": 10,
+  "control-center-width": 460,
+  "control-center-height": 900,
   "fit-to-screen": true,
+  "notification-window-width": 420,
+  "notification-2fa-action": true,
+  "notification-inline-replies": true,
+  "notification-icon-size": 48,
+  "notification-body-image-height": 120,
+  "notification-body-image-width": 240,
+  "timeout": 8,
+  "timeout-low": 4,
+  "timeout-critical": 0,
   "relative-timestamps": true,
-  "control-center-width": 500,
-  "control-center-height": 600,
-  "notification-window-width": 500,
   "keyboard-shortcuts": true,
   "notification-grouping": true,
   "image-visibility": "when-available",
   "transition-time": 200,
   "hide-on-clear": false,
-  "hide-on-action": false,
-  "text-empty": "No Notifications",
+  "hide-on-action": true,
+  "script-fail-notify": true,
+  "text-empty": "All caught up",
   "widgets": [
+    "menubar",
+    "buttons-grid#toggles",
+    "slider#brightness",
+    "volume",
+    "slider#mic",
+    "buttons-grid#audio",
     "mpris",
     "inhibitors",
     "title",
     "notifications"
   ],
   "widget-config": {
-    "notifications": {
-      "vexpand": true
+    "menubar": {
+      "buttons#tools": {
+        "position": "left",
+        "actions": [
+          {
+            "label": "󰹑",
+            "command": "swaync-client -cp; sleep 0.4; ~/.local/bin/wr-screenshot.sh area"
+          },
+          {
+            "label": "󰈋",
+            "command": "swaync-client -cp; sleep 0.4; hyprpicker -a"
+          }
+        ]
+      },
+      "buttons#session": {
+        "position": "right",
+        "actions": [
+          {
+            "label": "󰌾",
+            "command": "swaync-client -cp; hyprlock"
+          },
+          {
+            "label": "󰐥",
+            "command": "swaync-client -cp; wlogout"
+          }
+        ]
+      }
+    },
+    "buttons-grid#toggles": {
+      "buttons-per-row": 3,
+      "actions": [
+        {
+          "label": "󰖩  Wi-Fi",
+          "type": "toggle",
+          "command": "[ $SWAYNC_TOGGLE_STATE = true ] && nmcli radio wifi on || nmcli radio wifi off",
+          "update-command": "[ $(nmcli radio wifi) = enabled ] && echo true || echo false"
+        },
+        {
+          "label": "󰂯  Bluetooth",
+          "type": "toggle",
+          "command": "[ $SWAYNC_TOGGLE_STATE = true ] && bluetoothctl power on || bluetoothctl power off",
+          "update-command": "bluetoothctl show | grep -q 'Powered: yes' && echo true || echo false"
+        },
+        {
+          "label": "󰂛  DND",
+          "type": "toggle",
+          "command": "[ $SWAYNC_TOGGLE_STATE = true ] && swaync-client -dn || swaync-client -df",
+          "update-command": "swaync-client -D"
+        }
+      ]
+    },
+    "slider#brightness": {
+      "label": "󰃟",
+      "cmd_getter": "brightnessctl -c backlight -m | cut -d, -f4 | tr -d %",
+      "cmd_setter": "brightnessctl -c backlight -q set $value%",
+      "min": 0,
+      "max": 100,
+      "min_limit": 1,
+      "max_limit": 100
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true,
+      "show-per-app-icon": true,
+      "show-per-app-label": true,
+      "empty-list-label": "Nothing playing",
+      "expand-button-label": "󰅀",
+      "collapse-button-label": "󰅃",
+      "animation-type": "slide_down",
+      "animation-duration": 200
+    },
+    "slider#mic": {
+      "label": "󰍬",
+      "cmd_getter": "wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | awk '{print int($2 * 100 + 0.5)}'",
+      "cmd_setter": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ $value%",
+      "min": 0,
+      "max": 100,
+      "min_limit": 0,
+      "max_limit": 100
+    },
+    "buttons-grid#audio": {
+      "buttons-per-row": 3,
+      "actions": [
+        {
+          "label": "󰕾  Speaker",
+          "type": "toggle",
+          "command": "wpctl set-mute @DEFAULT_AUDIO_SINK@ $([ $SWAYNC_TOGGLE_STATE = true ] && echo 0 || echo 1)",
+          "update-command": "wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo false || echo true"
+        },
+        {
+          "label": "󰍬  Mic",
+          "type": "toggle",
+          "command": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ $([ $SWAYNC_TOGGLE_STATE = true ] && echo 0 || echo 1)",
+          "update-command": "wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo false || echo true"
+        },
+        {
+          "label": "󰓃  Mixer",
+          "command": "swaync-client -cp; pavucontrol"
+        }
+      ]
+    },
+    "mpris": {
+      "show-album-art": "always",
+      "autohide": true,
+      "loop-carousel": true
     },
     "inhibitors": {
       "text": "Inhibitors",
-      "button-text": "Clear All",
+      "button-text": "Clear",
       "clear-all-button": true
     },
     "title": {
       "text": "Notifications",
       "clear-all-button": true,
-      "button-text": " 󰎟 "
+      "button-text": "󰎟  Clear"
     },
-    "mpris": {
-      "image-size": 96,
-      "image-radius": 12
+    "notifications": {
+      "vexpand": true
     }
   }
 }

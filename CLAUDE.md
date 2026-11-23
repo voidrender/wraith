@@ -87,6 +87,8 @@ style.css
 
 `palette.css` maps the pywal colors to semantic names (`@accent`, `@card`, `@stroke`, `@urgent`, etc.). The other stylesheets use only those names. Don't reintroduce `* { all: unset }`: under GTK4 it strips the layout swaync relies on and makes popups and collapsed groups overlap. Card spacing lives in `.notification-background` padding.
 
+In `config.json`, swaync runs every widget command as `/bin/sh -c "<cmd>"` through `g_shell_parse_argv`. Commands must not contain double quotes and don't need their own `sh -c` wrapper. The `slider` widget also needs an explicit `max_limit`, because a missing value is read as 0 and clamps the slider to 0.
+
 ### Rust TUI (`tui/src/`)
 
 - `main.rs` — CLI parsing (clap), pipeline orchestration, delegates to `app::run()` for TUI mode
