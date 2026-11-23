@@ -32,6 +32,8 @@ PACMAN_DEPS=(
     waybar
     ghostty
     hyprlock
+    rofi
+    swaync
     # Runtime — audio
     pipewire
     wireplumber
@@ -59,6 +61,9 @@ PACMAN_DEPS=(
     jq
     playerctl
     libnotify        # notify-send
+    hyprpicker
+    cliphist
+    rofimoji
     # Icons
     papirus-icon-theme
     # Fonts
@@ -73,12 +78,7 @@ PACMAN_DEPS=(
 
 AUR_DEPS=(
     python-pywal
-    rofi-wayland
-    swaync
     wlogout
-    hyprpicker
-    cliphist
-    rofimoji
     ddcci-driver-linux-dkms-git
     bibata-cursor-theme-bin
 )
