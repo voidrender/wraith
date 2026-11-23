@@ -75,15 +75,17 @@ App stylesheets import the generated theme file (e.g., `@import "theme.css"`) th
 
 ### SwayNC CSS Structure
 
-SwayNC uses a modular CSS import chain:
+SwayNC (0.12+, GTK4) uses a modular CSS import chain:
 ```
 style.css
   → @import "../../.cache/wal/colors-swaync.css"   (pywal color variables)
-  → @import "notifications.css"                      (floating popup styling)
-  → @import "control-center.css"                     (panel + widget styling)
+  → @import "palette.css"                            (semantic colors, radii, base rules)
+  → @import "notifications.css"                      (notification cards, popup + panel)
+  → @import "control-center.css"                     (panel shell, notification groups)
+  → @import "widgets.css"                            (toggles, sliders, mpris, headers)
 ```
 
-The `colors-swaync.css` template defines semantic aliases (`@noti-bg`, `@cc-border`, `@background-alt`, etc.) over the raw pywal colors. The CSS files use GTK CSS conventions (`alpha()`, `@define-color`).
+`palette.css` maps the pywal colors to semantic names (`@accent`, `@card`, `@stroke`, `@urgent`, etc.). The other stylesheets use only those names. Don't reintroduce `* { all: unset }`: under GTK4 it strips the layout swaync relies on and makes popups and collapsed groups overlap. Card spacing lives in `.notification-background` padding.
 
 ### Rust TUI (`tui/src/`)
 

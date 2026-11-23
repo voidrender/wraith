@@ -1,3 +1,5 @@
 @import "../../.cache/wal/colors-swaync.css";
+@import "palette.css";
 @import "notifications.css";
 @import "control-center.css";
+@import "widgets.css";

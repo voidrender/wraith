@@ -1,0 +1,48 @@
+/* Semantic palette and base rules for the wraith swaync theme.
+ * Retune the look here; the other stylesheets only use these names. */
+@define-color accent        @color4;
+@define-color accent-hi     @color6;
+@define-color on-accent     @background;
+@define-color panel         @background;
+@define-color card          alpha(@foreground, 0.05);
+@define-color card-hover    alpha(@foreground, 0.09);
+@define-color card-active   alpha(@foreground, 0.14);
+@define-color stroke        alpha(@foreground, 0.10);
+@define-color stroke-strong alpha(@accent, 0.55);
+@define-color text          @foreground;
+@define-color text-dim      alpha(@foreground, 0.62);
+@define-color urgent        mix(@color1, #f0506e, 0.8);
+
+:root {
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --notification-icon-size: 48px;
+    --notification-app-icon-size: 18px;
+    --notification-group-icon-size: 24px;
+    --mpris-album-art-icon-size: 84px;
+    --widget-volume-row-icon-size: 20px;
+}
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+
+notificationwindow,
+blankwindow,
+.blank-window,
+.floating-notifications {
+    background: transparent;
+}
+
+button {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: @text;
+    transition: background 150ms ease-in-out, color 150ms ease-in-out;
+}
+

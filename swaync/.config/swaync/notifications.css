@@ -1,108 +1,201 @@
-/* Floating notification popup styling
- * Adapted from HyprNova nova-dark, using wraith pywal colors */
-
-* {
-    all: unset;
-    font-size: 14px;
-    font-family: "JetBrainsMono Nerd Font";
-    font-weight: bold;
-    transition: 200ms;
-}
+/* Notification cards, shared by the floating popups and the control center.
+ * Spacing between cards lives on .notification-background as padding, so
+ * each row reserves its own room and shadows never overlap the next card. */
 
 .notification-row {
+    background: transparent;
     outline: none;
+}
+
+.notification-row:focus .notification {
+    border-color: @stroke-strong;
+}
+
+.notification-row .notification-background {
+    padding: 5px 10px;
+}
+
+.notification-row .notification-background .notification {
+    background: @panel;
+    border: 1px solid @stroke;
+    border-radius: var(--radius-lg);
+    padding: 0;
+    color: @text;
+}
+
+.notification-row .notification-background .notification.low {
+    opacity: 0.85;
+}
+
+.notification-row .notification-background .notification.critical {
+    border: 1px solid alpha(@urgent, 0.7);
+    background: mix(@panel, @urgent, 0.10);
+}
+
+/* Main clickable area holding icon, summary, and body */
+.notification .notification-default-action {
+    background: transparent;
+    border-radius: var(--radius-lg);
+    padding: 10px 12px;
     margin: 0;
+}
+
+.notification .notification-default-action:hover {
+    background: @card-hover;
+}
+
+.notification .notification-default-action:not(:only-child) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.notification .notification-content {
+    background: transparent;
     padding: 0;
 }
 
-/* Floating notifications (popups) */
-.floating-notifications.background .notification-row .notification-background {
-    background: alpha(@background, .55);
-    box-shadow: 0 0 8px 0 rgba(0, 0, 0, .6);
-    border: 1px solid @noti-bg-focus;
-    border-radius: 24px;
-    margin: 16px;
-    padding: 0;
+.notification .notification-content .image {
+    -gtk-icon-size: var(--notification-icon-size);
+    border-radius: var(--radius-md);
+    margin: 2px 12px 2px 0;
 }
 
-.floating-notifications.background .notification-row .notification-background .notification {
-    padding: 6px;
-    border-radius: 12px;
+.notification .notification-content .app-icon {
+    -gtk-icon-size: var(--notification-app-icon-size);
+    margin: 4px 14px 0 0;
 }
 
-.floating-notifications.background .notification-row .notification-background .notification.critical {
-    border: 2px solid @noti-urgent;
+.notification .notification-content .text-box label {
+    filter: none;
 }
 
-.floating-notifications.background .notification-row .notification-background .notification .notification-content {
-    margin: 14px;
-}
-
-.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * {
-    min-height: 3.4em;
-}
-
-/* Action buttons */
-.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action {
-    border-radius: 8px;
-    background-color: @background-alt;
-    margin: 6px;
-    border: 1px solid transparent;
-}
-
-.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action:hover {
-    background-color: @noti-bg-hover;
-    border: 1px solid @noti-bg-focus;
-}
-
-.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action:active {
-    background-color: @noti-bg-focus;
-    color: @background;
-}
-
-/* Image */
-.image {
-    margin: 10px 20px 10px 0;
-}
-
-/* Text */
-.summary {
-    color: @noti-fg;
+.notification .notification-content .text-box .summary {
+    color: @text;
+    font-size: 14px;
     font-weight: 800;
-    font-size: 1rem;
 }
 
-.body {
-    color: @noti-fg;
-    font-size: 0.8rem;
+.notification .notification-content .text-box .time {
+    color: @text-dim;
+    font-size: 11px;
+    font-weight: 500;
+    margin-right: 28px;
+}
+
+.notification .notification-content .text-box .body {
+    color: alpha(@text, 0.82);
+    font-size: 12.5px;
     font-weight: normal;
+    margin-top: 2px;
 }
 
-/* Close button */
-.floating-notifications.background .notification-row .notification-background .close-button {
-    margin: 6px;
-    padding: 2px;
-    border-radius: 6px;
-    background-color: transparent;
-    color: @noti-fg;
-    border: 1px solid transparent;
+.notification .notification-content .body-image {
+    border-radius: var(--radius-sm);
+    margin-top: 8px;
+    background: transparent;
 }
 
-.floating-notifications.background .notification-row .notification-background .close-button:hover {
-    background-color: @noti-close-bg;
+/* Progress bars (volume/brightness OSD style notifications) */
+.notification .notification-content progressbar {
+    margin-top: 8px;
 }
 
-.floating-notifications.background .notification-row .notification-background .close-button:active {
-    background-color: @noti-close-bg-hover;
-    color: @background;
+.notification progressbar trough {
+    min-height: 6px;
+    border-radius: 999px;
+    background: @card-active;
 }
 
-/* Progress bars */
-.notification.critical progress {
-    background-color: @noti-urgent;
+.notification progressbar progress {
+    min-height: 6px;
+    border-radius: 999px;
+    background: @accent;
 }
 
-.notification.low progress,
-.notification.normal progress {
-    background-color: @noti-bg-focus;
+.notification.critical progressbar progress {
+    background: @urgent;
+}
+
+/* Inline reply */
+.notification .inline-reply {
+    margin-top: 8px;
+}
+
+.notification .inline-reply .inline-reply-entry {
+    background: @card;
+    color: @text;
+    caret-color: @accent-hi;
+    border: 1px solid @stroke;
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    min-height: 30px;
+}
+
+.notification .inline-reply .inline-reply-entry:focus-within {
+    border-color: @stroke-strong;
+}
+
+.notification .inline-reply .inline-reply-button {
+    margin-left: 6px;
+    padding: 0 14px;
+    background: @accent;
+    color: @on-accent;
+    border-radius: var(--radius-sm);
+    font-weight: bold;
+}
+
+.notification .inline-reply .inline-reply-button:disabled {
+    background: @card;
+    color: @text-dim;
+}
+
+/* Action buttons under the main area */
+.notification .notification-alt-actions {
+    background: transparent;
+    padding: 0 8px 8px 8px;
+}
+
+.notification .notification-action {
+    margin: 0 4px;
+}
+
+.notification .notification-action > button {
+    background: @card;
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-weight: 600;
+}
+
+.notification .notification-action > button:hover {
+    background: @card-hover;
+}
+
+.notification .notification-action > button:active {
+    background: @accent;
+    color: @on-accent;
+}
+
+/* Close button, overlaid in the top-right corner */
+.close-button {
+    background: @card;
+    color: @text-dim;
+    border-radius: 999px;
+    min-width: 22px;
+    min-height: 22px;
+    padding: 0;
+    margin: 12px 18px 0 0;
+}
+
+.close-button:hover {
+    background: alpha(@urgent, 0.85);
+    color: @text;
+}
+
+/* Floating popups get a drop shadow; padding above leaves room for it */
+.floating-notifications .notification-row .notification-background {
+    padding: 6px 12px 8px 12px;
+}
+
+.floating-notifications .notification-row .notification-background .notification {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }

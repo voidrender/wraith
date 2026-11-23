@@ -1,235 +1,95 @@
-/* Control center panel styling
- * Adapted from HyprNova nova-dark, using wraith pywal colors */
-
-/* Avoid background bleed */
-.blank-window {
-    background: transparent;
-}
-
-/* CONTROL CENTER ---------------------------------------------------------------- */
+/* Control center panel, notification list, and notification groups */
 
 .control-center {
-    background: alpha(@background, .55);
+    background: @panel;
+    color: @text;
+    border: 1px solid @stroke;
     border-radius: 24px;
-    border: 1px solid @cc-border;
-    box-shadow: 0 0 10px 0 rgba(0, 0, 0, .6);
-    margin: 18px;
-    padding: 12px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    padding: 10px 6px;
 }
 
-/* In-panel notifications */
-.control-center .notification-row .notification-background,
-.control-center .notification-row .notification-background .notification.critical {
-    background-color: @background-alt;
-    border-radius: 16px;
-    margin: 4px 0;
-    padding: 4px;
-}
-
-.control-center .notification-row .notification-background .notification.critical {
-    color: @noti-urgent;
-}
-
-.control-center .notification-row .notification-background .notification .notification-content {
-    margin: 6px;
-    padding: 8px 6px 2px 2px;
-}
-
-.control-center .notification-row .notification-background .notification > *:last-child > * {
-    min-height: 3.4em;
-}
-
-/* Notification action buttons */
-.control-center .notification-row .notification-background .notification > *:last-child > * .notification-action {
-    background: alpha(@cc-border, .6);
-    color: @noti-fg;
-    border-radius: 12px;
-    margin: 6px;
-}
-
-.control-center .notification-row .notification-background .notification > *:last-child > * .notification-action:hover {
-    background: @cc-border;
-}
-
-.control-center .notification-row .notification-background .notification > *:last-child > * .notification-action:active {
-    background-color: @cc-border;
-    color: @background;
-}
-
-/* Close button */
-.control-center .notification-row .notification-background .close-button {
+.control-center .control-center-list {
     background: transparent;
-    border-radius: 6px;
-    color: @noti-fg;
-    margin: 0;
-    padding: 4px;
 }
 
-.control-center .notification-row .notification-background .close-button:hover {
-    background-color: @noti-close-bg;
+.control-center .control-center-list-placeholder {
+    color: @text-dim;
+    font-size: 15px;
+    opacity: 0.7;
 }
 
-.control-center .notification-row .notification-background .close-button:active {
-    background-color: @noti-close-bg-hover;
-}
-
-/* Progress bars */
-progressbar,
-progress,
-trough {
-    border-radius: 12px;
-}
-
-progressbar {
-    background-color: rgba(255, 255, 255, .1);
-}
-
-/* Notification groups */
-.notification-group {
-    margin: 2px 8px;
-}
-
-.notification-group-headers {
-    font-weight: bold;
-    font-size: 1.25rem;
-    color: @noti-fg;
-    letter-spacing: 2px;
-}
-
-.notification-group-icon {
-    color: @noti-fg;
-}
-
-.notification-group-collapse-button,
-.notification-group-close-all-button {
-    background: transparent;
-    color: @noti-fg;
-    margin: 4px;
-    border-radius: 6px;
-    padding: 4px;
-}
-
-.notification-group-collapse-button:hover,
-.notification-group-close-all-button:hover {
-    background: alpha(@cc-border, .4);
-}
-
-/* WIDGETS ----------------------------------------------------------------------- */
-
-/* Title / clear-all button */
-.widget-title {
-    color: @noti-fg;
-    font-size: 1.2em;
-    margin: 6px;
-}
-
-.widget-title button {
-    background: @background-alt;
-    border-radius: 6px;
-    padding: 4px 16px;
-}
-
-.widget-title button:hover {
-    background-color: alpha(@cc-border, .4);
-}
-
-.widget-title button:active {
-    background-color: @cc-border;
-    color: @background;
-}
-
-/* Do not disturb */
-.widget-dnd {
-    color: @noti-fg;
-    margin: 6px;
-    font-size: 1.2rem;
-}
-
-.widget-dnd > switch {
-    background: @background-alt;
-    font-size: initial;
-    border-radius: 8px;
+/* Cards inside the panel sit on a slightly raised surface instead of the
+ * popup panel color, so they read as layered on the glass */
+.control-center .notification-row .notification-background .notification {
+    background: @card;
     box-shadow: none;
-    padding: 2px;
 }
 
-.widget-dnd > switch:hover {
-    background: alpha(@cc-border, .4);
+.control-center .notification-row .notification-background .notification.critical {
+    background: alpha(@urgent, 0.12);
 }
 
-.widget-dnd > switch:checked {
-    background: @cc-border;
+/* Notification groups ------------------------------------------------------- */
+
+.notification-group {
+    transition: opacity 200ms ease-in-out;
 }
 
-.widget-dnd > switch:checked:hover {
-    background: alpha(@cc-border, .4);
+.notification-group:focus {
+    background: transparent;
 }
 
-.widget-dnd > switch slider {
-    background: @noti-fg;
-    border-radius: 6px;
+.notification-group .notification-group-headers,
+.notification-group .notification-group-buttons {
+    margin: 4px 14px 2px 14px;
+    color: @text;
 }
 
-/* Music player (mpris) */
-.widget-mpris {
-    background: @background-alt;
-    border-radius: 16px;
-    color: @noti-fg;
-    margin: 6px;
+.notification-group .notification-group-headers .notification-group-icon {
+    -gtk-icon-size: var(--notification-group-icon-size);
+    color: @accent-hi;
+    margin-right: 6px;
 }
 
-.widget-mpris-player {
-    background-color: alpha(@background, .8);
-    border-radius: 22px;
-    padding: 6px 14px;
-    margin: 6px;
+.notification-group .notification-group-headers .notification-group-header {
+    color: @text;
+    font-weight: 800;
+    font-size: 13px;
 }
 
-.widget-mpris > box > button {
-    color: @noti-fg;
-    border-radius: 20px;
+.notification-group .notification-group-buttons button {
+    background: @card;
+    border-radius: 999px;
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0 6px;
+    margin-left: 4px;
 }
 
-.widget-mpris button {
-    color: alpha(@noti-fg, .6);
+.notification-group .notification-group-buttons button:hover {
+    background: @card-hover;
 }
 
-.widget-mpris button:hover {
-    color: @noti-fg;
+.notification-group .notification-group-close-button .close-button {
+    margin: 10px 20px;
 }
 
-.widget-mpris-album-art {
-    border-radius: 16px;
+/* Collapsed stacks: only the top card shows content. Cards underneath are
+ * opaque so their text can't bleed through the top card */
+.notification-group.collapsed .notification-row .notification {
+    background: mix(@background, @foreground, 0.06);
 }
 
-.widget-mpris-title {
-    font-weight: 700;
-    font-size: 1rem;
-}
-
-.widget-mpris-subtitle {
-    font-weight: 500;
-    font-size: 0.8rem;
-}
-
-picture.mpris-background {
+.notification-group.collapsed .notification-row:not(:last-child) .notification-action,
+.notification-group.collapsed .notification-row:not(:last-child) .notification-default-action {
     opacity: 0;
 }
 
-/* Inhibitors */
-.widget-inhibitors {
-    color: @noti-fg;
-    margin: 6px;
+.notification-group.collapsed:hover .notification-row:not(:only-child) .notification {
+    background: mix(@background, @foreground, 0.10);
 }
 
-.widget-inhibitors > button {
-    background: @background-alt;
-    color: @noti-fg;
-    border-radius: 8px;
-    padding: 4px 8px;
+.notification-group.collapsed.not-expanded {
+    opacity: 0.45;
 }
-
-.widget-inhibitors > button:hover {
-    background: alpha(@cc-border, .4);
-}
-
