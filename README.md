@@ -38,7 +38,7 @@ cd wraith
 The installer:
 
 1. Installs packages from the official repos and the AUR, plus the stable Rust toolchain.
-2. Sets up DDC/CI so external monitors get brightness control (see [Monitor brightness](#monitor-brightness)).
+2. Asks whether to set up DDC/CI brightness control for external monitors (see [Monitor brightness](#monitor-brightness)). Pass `--ddcci` or `--no-ddcci` to answer up front.
 3. Copies your existing configs to `~/.config/wraith-backup-<timestamp>/`.
 4. Links the config files into `$HOME` with Stow. Each file gets its own symlink, so the directories themselves stay real and files other programs write there stay out of the repo.
 5. Creates `~/.config/hypr/user.lua`, `user-vars.lua`, and `cursor.lua` if they don't exist yet.
@@ -185,12 +185,14 @@ These are stowed into `~/.local/bin/` and wired to keybindings, Waybar, and the 
 
 ## Monitor brightness
 
-Laptop panels work out of the box. External monitors need DDC/CI, so the installer:
+Laptop panels work out of the box. External monitors need DDC/CI, which changes system files, so the installer only sets it up if you say yes or pass `--ddcci`. When enabled, it:
 
 - installs `ddcci-driver-linux-dkms-git` (the stable package doesn't build on kernel 6.19 and newer),
 - loads `i2c-dev` and `ddcci_backlight` at boot,
 - adds a `wraith-ddcci-attach` systemd service that binds the driver to each monitor once its DDC channel is up,
 - adds you to the `video` group, which `brightnessctl` needs. Log out and back in once for this to take effect.
+
+Later runs keep it without asking.
 
 If the brightness keys do nothing on an external monitor, check `ls /sys/class/backlight` and `systemctl status wraith-ddcci-attach`.
 

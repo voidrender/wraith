@@ -22,8 +22,49 @@ info()  { echo -e "${GREEN}[wraith]${NC} $*"; }
 warn()  { echo -e "${YELLOW}[wraith]${NC} $*"; }
 error() { echo -e "${RED}[wraith]${NC} $*"; exit 1; }
 
+DDCCI_CONF=/etc/modules-load.d/wraith-ddcci.conf
+DDCCI_ATTACH_BIN=/usr/local/bin/wraith-ddcci-attach
+DDCCI_ATTACH_UNIT=/etc/systemd/system/wraith-ddcci-attach.service
+
+usage() {
+    cat <<'USAGE'
+Usage: ./install.sh [options]
+
+  --ddcci       Set up DDC/CI brightness control for external monitors
+  --no-ddcci    Skip DDC/CI setup without asking
+  -h, --help    Show this help
+
+Without --ddcci or --no-ddcci, the installer asks. It skips the question
+and keeps DDC/CI when an earlier run already set it up.
+USAGE
+}
+
+DDCCI=""
+while (($#)); do
+    case "$1" in
+        --ddcci)    DDCCI=yes ;;
+        --no-ddcci) DDCCI=no ;;
+        -h|--help)  usage; exit 0 ;;
+        *)          usage >&2; error "Unknown option: $1" ;;
+    esac
+    shift
+done
+
 # --- Prerequisites ---
 command -v pacman >/dev/null 2>&1 || error "pacman not found — wraith requires an Arch-based distro."
+
+# DDC/CI adds a DKMS kernel module, a root systemd service, and video group
+# membership. Only external monitors need it, so it's opt-in.
+if [[ -z "$DDCCI" ]]; then
+    if [[ -f "$DDCCI_ATTACH_UNIT" ]]; then
+        DDCCI=yes
+    elif [[ -t 0 ]]; then
+        read -rp "Set up DDC/CI brightness control for external monitors? [y/N] " reply || reply=""
+        [[ "$reply" == [yY]* ]] && DDCCI=yes || DDCCI=no
+    else
+        DDCCI=no
+    fi
+fi
 
 PACMAN_DEPS=(
     # Build
@@ -78,9 +119,11 @@ PACMAN_DEPS=(
 AUR_DEPS=(
     python-pywal
     wlogout
-    ddcci-driver-linux-dkms-git
     bibata-cursor-theme-bin
 )
+if [[ "$DDCCI" == yes ]]; then
+    AUR_DEPS+=(ddcci-driver-linux-dkms-git)
+fi
 
 info "Installing official repo dependencies..."
 sudo pacman -S --needed --noconfirm "${PACMAN_DEPS[@]}"
@@ -97,7 +140,7 @@ done
 if [[ -n "$AUR_HELPER" ]]; then
     # ddcci-driver-linux-dkms stable (0.4.5) does not build on kernel >=6.19;
     # remove it so -git can be installed in its place.
-    if pacman -Qq ddcci-driver-linux-dkms &>/dev/null; then
+    if [[ "$DDCCI" == yes ]] && pacman -Qq ddcci-driver-linux-dkms &>/dev/null; then
         info "Removing ddcci-driver-linux-dkms (incompatible with current kernel)..."
         sudo pacman -Rns --noconfirm ddcci-driver-linux-dkms || true
     fi
@@ -116,38 +159,35 @@ fi
 
 info "All dependencies installed."
 
-# --- DDC/CI backlight ---
-# ddcci-driver-linux-dkms creates /sys/class/backlight/ddcciN entries for
-# DDC-capable external monitors so brightnessctl and waybar's backlight
-# widget work.
-DDCCI_CONF=/etc/modules-load.d/wraith-ddcci.conf
-if [[ ! -f "$DDCCI_CONF" ]]; then
-    info "Enabling i2c-dev + ddcci_backlight at boot..."
-    sudo tee "$DDCCI_CONF" >/dev/null <<'EOF'
+# --- DDC/CI backlight (opt-in) ---
+if [[ "$DDCCI" == yes ]]; then
+    # ddcci-driver-linux-dkms creates /sys/class/backlight/ddcciN entries for
+    # DDC-capable external monitors so brightnessctl and waybar's backlight
+    # widget work.
+    if [[ ! -f "$DDCCI_CONF" ]]; then
+        info "Enabling i2c-dev + ddcci_backlight at boot..."
+        sudo tee "$DDCCI_CONF" >/dev/null <<'EOF'
 i2c-dev
 ddcci_backlight
 EOF
-fi
+    fi
 
-# The AUR package's dkms post-install hook does not always build for the
-# running kernel, leaving the module in "added" state. Force a build.
-if dkms status 2>/dev/null | grep -q '^ddcci.*: added$'; then
-    info "Building ddcci module for current kernel..."
-    sudo dkms autoinstall
-fi
+    # The AUR package's dkms post-install hook does not always build for the
+    # running kernel, leaving the module in "added" state. Force a build.
+    if dkms status 2>/dev/null | grep -q '^ddcci.*: added$'; then
+        info "Building ddcci module for current kernel..."
+        sudo dkms autoinstall
+    fi
 
-# Load now so the first-boot user doesn't have to reboot before testing.
-sudo modprobe i2c-dev 2>/dev/null || true
-sudo modprobe ddcci_backlight 2>/dev/null || warn "ddcci_backlight failed to load — check 'dkms status' and 'dmesg'."
+    # Load now so the first-boot user doesn't have to reboot before testing.
+    sudo modprobe i2c-dev 2>/dev/null || true
+    sudo modprobe ddcci_backlight 2>/dev/null || warn "ddcci_backlight failed to load — check 'dkms status' and 'dmesg'."
 
-# ddcci does not auto-bind to i2c buses — we must explicitly attach at
-# address 0x37 (standard DDC/CI slave address) on each bus with a monitor.
-# Binding does not persist across reboots, so install a oneshot service.
-DDCCI_ATTACH_BIN=/usr/local/bin/wraith-ddcci-attach
-DDCCI_ATTACH_UNIT=/etc/systemd/system/wraith-ddcci-attach.service
-
-info "Installing ddcci attach helper and systemd unit..."
-sudo tee "$DDCCI_ATTACH_BIN" >/dev/null <<'EOF'
+    # ddcci does not auto-bind to i2c buses — we must explicitly attach at
+    # address 0x37 (standard DDC/CI slave address) on each bus with a monitor.
+    # Binding does not persist across reboots, so install a oneshot service.
+    info "Installing ddcci attach helper and systemd unit..."
+    sudo tee "$DDCCI_ATTACH_BIN" >/dev/null <<'EOF'
 #!/bin/sh
 # Attach ddcci at 0x37 to every non-SMBus i2c bus and retry until a
 # backlight device appears. At early boot the GPU/monitor often has not
@@ -177,9 +217,9 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
 done
 exit 0
 EOF
-sudo chmod +x "$DDCCI_ATTACH_BIN"
+    sudo chmod +x "$DDCCI_ATTACH_BIN"
 
-sudo tee "$DDCCI_ATTACH_UNIT" >/dev/null <<EOF
+    sudo tee "$DDCCI_ATTACH_UNIT" >/dev/null <<EOF
 [Unit]
 Description=Attach ddcci to i2c buses for DDC/CI monitor brightness
 After=multi-user.target
@@ -194,14 +234,15 @@ RemainAfterExit=yes
 WantedBy=multi-user.target
 EOF
 
-sudo systemctl daemon-reload
-sudo systemctl enable --now wraith-ddcci-attach.service 2>&1 | grep -v "Created symlink" || true
+    sudo systemctl daemon-reload
+    sudo systemctl enable --now wraith-ddcci-attach.service 2>&1 | grep -v "Created symlink" || true
 
-# brightnessctl's udev rule gates /sys/class/backlight writes on group=video.
-if ! id -nG "$USER" | tr ' ' '\n' | grep -qx video; then
-    info "Adding $USER to video group (needed for brightness writes)..."
-    sudo usermod -aG video "$USER"
-    warn "Log out and back in for the video group change to take effect."
+    # brightnessctl's udev rule gates /sys/class/backlight writes on group=video.
+    if ! id -nG "$USER" | tr ' ' '\n' | grep -qx video; then
+        info "Adding $USER to video group (needed for brightness writes)..."
+        sudo usermod -aG video "$USER"
+        warn "Log out and back in for the video group change to take effect."
+    fi
 fi
 
 # --- Stow helpers ---
