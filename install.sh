@@ -5,7 +5,11 @@ WRAITH_DIR="$(cd "$(dirname "$0")" && pwd)"
 BACKUP_DIR="$HOME/.config/wraith-backup-$(date +%Y%m%d-%H%M%S)"
 
 STOW_PACKAGES=(hypr waybar ghostty rofi swaync wlogout scripts wal wallpapers)
-BACKUP_DIRS=(.config/hypr .config/waybar .config/ghostty .config/rofi .config/swaync .config/wlogout .local/bin/wr-screenshot.sh .local/bin/wr-volume.sh .local/bin/wr-brightness.sh .local/bin/wr-dontkillsteam.sh .config/wal/templates)
+BACKUP_DIRS=(.config/hypr .config/waybar .config/ghostty .config/rofi .config/swaync .config/wlogout .config/wal/templates)
+# Back up every helper script this repo installs, so the list can't go stale.
+for script in "$WRAITH_DIR"/scripts/.local/bin/wr-*.sh; do
+    BACKUP_DIRS+=(".local/bin/$(basename "$script")")
+done
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
