@@ -407,13 +407,28 @@ mkdir -p "$BACKUP_DIR"
 
 for rel in "${BACKUP_DIRS[@]}"; do
     src="$HOME/$rel"
-    if [[ -e "$src" ]]; then
-        dst="$BACKUP_DIR/$rel"
-        mkdir -p "$(dirname "$dst")"
-        cp -a "$src" "$dst"
+    [[ -e "$src" ]] || continue
+    dst="$BACKUP_DIR/$rel"
+    mkdir -p "$(dirname "$dst")"
+    cp -a "$src" "$dst"
+    # Links from an earlier wraith install point into the repo and would
+    # break once copied, so keep only the files that came from elsewhere.
+    while IFS= read -r -d '' link; do
+        if [[ "$(readlink -f "$HOME/${link#"$BACKUP_DIR/"}")" == "$WRAITH_DIR/"* ]]; then
+            rm "$link"
+        fi
+    done < <(find "$dst" -type l -print0)
+    if [[ -d "$dst" && ! -L "$dst" ]]; then
+        find "$dst" -depth -type d -empty -delete
+    fi
+    if [[ -e "$dst" || -L "$dst" ]]; then
         info "  Backed up $rel"
     fi
 done
+find "$BACKUP_DIR" -depth -type d -empty -delete
+if [[ ! -d "$BACKUP_DIR" ]]; then
+    info "  Nothing to back up"
+fi
 
 # --- Unstow previous install ---
 info "Removing previous stow links..."
