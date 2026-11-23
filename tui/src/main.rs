@@ -6,7 +6,7 @@ mod ui;
 
 use anyhow::Result;
 use clap::Parser;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use rand::Rng;
 
@@ -83,7 +83,7 @@ fn main() -> Result<()> {
     app::run(config)
 }
 
-fn run_apply_pipeline(path: &PathBuf, config: &Config) -> Result<()> {
+fn run_apply_pipeline(path: &Path, config: &Config) -> Result<()> {
     println!("Setting wallpaper: {}", path.display());
     wallpaper::set_wallpaper(path, config)?;
 
