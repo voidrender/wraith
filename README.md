@@ -130,7 +130,7 @@ size = 24
 
 The stowed Hyprland files belong to wraith and get replaced on update. Put your own changes in these two files, which wraith never touches:
 
-- `~/.config/hypr/user-vars.lua` returns a table of default apps. Keybindings like `Super+T` read from it.
+- `~/.config/hypr/user-vars.lua` returns a table of default apps, which `Super+T`, `Super+E`, `Super+C`, and `Super+B` open. The defaults are Ghostty, Nautilus, VS Code (`code`), and Firefox. The installer sets up Ghostty and Nautilus but not VS Code or Firefox, so install those or point `editor` and `browser` at apps you use.
 
   ```lua
   return {
@@ -171,15 +171,16 @@ Templates use pywal's placeholders: `{color0}` through `{color15}`, `{background
 
 ## Helper scripts
 
-These are stowed into `~/.local/bin/` and wired to keybindings and Waybar modules.
+These are stowed into `~/.local/bin/` and wired to keybindings, Waybar, and the SwayNC panel.
 
 | Script | Purpose | Bound to |
 |---|---|---|
-| `wr-volume.sh` | Volume and mic mute through `wpctl`, with a notification | Media keys, Waybar scroll |
-| `wr-brightness.sh` | Backlight control through `brightnessctl` | Brightness keys, Waybar scroll |
-| `wr-screenshot.sh` | `area`, `monitor`, or `all` screenshots, saved and copied | `Super+P`, `Super+Alt+P`, `Print` |
+| `wr-volume.sh` | Volume and mic mute through `wpctl`, with a notification | Media keys |
+| `wr-brightness.sh` | Backlight control through `brightnessctl` | Brightness keys |
+| `wr-screenshot.sh` | `area`, `monitor`, or `all` screenshots, saved and copied | `Super+P`, `Super+Alt+P`, `Print`, SwayNC panel |
 | `wr-emoji.sh` | Emoji picker through rofimoji | `Super+.` |
-| `wr-updates.sh` | Pending pacman and AUR update count | Waybar |
+| `wr-updates.sh` | Counts pending pacman and AUR updates for the Waybar badge and the SwayNC update button | Waybar |
+| `wr-sysupdate.sh` | Runs a full system update in a Ghostty window, through paru or yay if installed and pacman otherwise | Waybar update badge, SwayNC panel |
 | `wr-rebuild.sh` | Rebuild and redeploy the `wraith` binary | |
 
 ## Monitor brightness
