@@ -69,6 +69,7 @@ unfold_links() {
             rel="${dir#"$WRAITH_DIR/$pkg/"}"
             dst="$HOME/$rel"
             [[ -L "$dst" && "$(readlink -f "$dst")" == "$dir" ]] || continue
+            # shellcheck disable=SC2088 # the message shows a literal ~
             git -C "$WRAITH_DIR" rev-parse --git-dir >/dev/null 2>&1 \
                 || error "~/$rel links into $WRAITH_DIR, which is not a git checkout. Move your files out of it and remove the link."
             info "  Unfolding ~/$rel"
@@ -479,6 +480,7 @@ info "Edit ~/.config/hypr/user-vars.lua for apps, user-hypridle.conf for idle ti
 # Hyprland now loads hyprland.lua, so the old hyprlang overrides are ignored.
 for f in user-vars.conf user.conf; do
     if [[ -f "$HOME/.config/hypr/$f" ]]; then
+        # shellcheck disable=SC2088 # the message shows a literal ~
         warn "~/.config/hypr/$f is no longer loaded. Port its contents to ${f%.conf}.lua"
     fi
 done
@@ -522,6 +524,7 @@ info ""
 if ! echo "$PATH" | tr ':' '\n' | grep -qx "$HOME/.local/bin"; then
     warn "\$HOME/.local/bin is not in your PATH."
     warn "Add it to your shell profile:"
+    # shellcheck disable=SC2016 # print the command for the user to run
     warn '  echo '\''export PATH="$HOME/.local/bin:$PATH"'\'' >> ~/.bashrc'
     warn "Then restart your shell or run: source ~/.bashrc"
     warn ""

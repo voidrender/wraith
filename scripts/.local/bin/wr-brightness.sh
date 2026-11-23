@@ -8,7 +8,8 @@ get_brightness() {
 }
 
 send_notification() {
-    local bright=$(get_brightness)
+    local bright
+    bright=$(get_brightness)
     notify-send -h string:x-canonical-private-synchronous:brightness \
         -h int:value:"$bright" -i "display-brightness" "Brightness: ${bright}%"
 }

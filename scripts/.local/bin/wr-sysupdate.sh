@@ -11,6 +11,8 @@ for helper in paru yay; do
     fi
 done
 
+# The inner script expands $1 itself, so single quotes are intended.
+# shellcheck disable=SC2016
 ghostty --title='System Update' -e bash -c '
     $1
     pkill -RTMIN+8 waybar
