@@ -115,7 +115,7 @@
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     margin-top: 0;
     margin-bottom: 8px;
-    padding: 2px 7px 7px 7px;
+    padding: 5px 7px;
 }
 
 .widget-buttons-grid.audio flowboxchild > button {
