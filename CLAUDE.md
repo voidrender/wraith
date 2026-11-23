@@ -42,11 +42,12 @@ Stow packages: `hypr`, `waybar`, `ghostty`, `rofi`, `swaync`, `wlogout`, `wal`, 
 
 Always stow with `--no-folding`. Without it, stow links a whole directory when the target doesn't exist yet, so files other programs write to `~/.local/bin` or `~/.config/hypr` end up inside the repo. `install.sh` unfolds links left by older installs and moves untracked files back into real directories. `~/Pictures/wallpapers` is created with `mkdir`, not stowed.
 
-User overrides live in two files (not stow-managed, persist across updates):
+User overrides live in three files (not stow-managed, persist across updates):
 - `~/.config/hypr/user-vars.lua` returns a table of app overrides (`terminal`, `browser`, etc.), merged into `wraith.apps` before modules load
 - `~/.config/hypr/user.lua` holds keybindings, window rules, settings, and startup commands, loaded after modules
+- `~/.config/hypr/user-hypridle.conf` holds hypridle `listener` blocks. Wraith's `hypridle.conf` `source`s it, and hypridle logs a config error if it's missing
 
-The install script seeds both from `hypr/.config/hypr/examples/`.
+The install script seeds all three from `hypr/.config/hypr/examples/`.
 
 ### Color Pipeline
 

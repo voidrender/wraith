@@ -179,7 +179,7 @@ uninstall() {
     info "wraith is uninstalled."
     info ""
     info "Left in place:"
-    info "  ~/.config/hypr/user.lua and user-vars.lua"
+    info "  ~/.config/hypr/user.lua, user-vars.lua, and user-hypridle.conf"
     info "  ~/.config/wraith/config.toml"
     info "  GTK theme and cursor settings in ~/.config/gtk-3.0, ~/.config/gtk-4.0, and ~/.icons/default"
     info "  Installed packages and group membership"
@@ -468,13 +468,13 @@ fi
 # --- Bootstrap user configs ---
 # These files are NOT managed by stow. They hold user overrides that persist
 # across wraith updates.
-for f in user-vars.lua user.lua; do
+for f in user-vars.lua user.lua user-hypridle.conf; do
     if [[ ! -f "$HOME/.config/hypr/$f" ]]; then
         cp "$HOME/.config/hypr/examples/$f" "$HOME/.config/hypr/$f"
         info "Created ~/.config/hypr/$f"
     fi
 done
-info "Edit ~/.config/hypr/user-vars.lua for apps, ~/.config/hypr/user.lua for everything else"
+info "Edit ~/.config/hypr/user-vars.lua for apps, user-hypridle.conf for idle timeouts, and user.lua for everything else"
 
 # Hyprland now loads hyprland.lua, so the old hyprlang overrides are ignored.
 for f in user-vars.conf user.conf; do

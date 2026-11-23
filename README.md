@@ -41,11 +41,11 @@ Run `./install.sh --help` for all options. The installer:
 2. Asks whether to set up DDC/CI brightness control for external monitors (see [Monitor brightness](#monitor-brightness)). Pass `--ddcci` or `--no-ddcci` to answer up front.
 3. Copies any existing configs that aren't already wraith's links to `~/.config/wraith-backup-<timestamp>/`.
 4. Links the config files into `$HOME` with Stow. Each file gets its own symlink, so the directories themselves stay real and files other programs write there stay out of the repo.
-5. Creates `~/.config/hypr/user.lua`, `user-vars.lua`, and `cursor.lua` if they don't exist yet.
+5. Creates `~/.config/hypr/user.lua`, `user-vars.lua`, `user-hypridle.conf`, and `cursor.lua` if they don't exist yet.
 6. Builds `wraith` and copies it to `~/.local/bin/wraith`.
 7. Writes a default `~/.config/wraith/config.toml`.
 
-Running it again is safe. It re-stows everything and leaves your `user.lua` and `user-vars.lua` alone. Older versions linked whole directories such as `~/.local/bin` and `~/Pictures` into the repo. If it finds one of those links, it turns it back into a real directory and moves your files into it.
+Running it again is safe. It re-stows everything and leaves your `user.lua`, `user-vars.lua`, and `user-hypridle.conf` alone. Older versions linked whole directories such as `~/.local/bin` and `~/Pictures` into the repo. If it finds one of those links, it turns it back into a real directory and moves your files into it.
 
 After pulling changes to the Rust code, `wr-rebuild.sh` rebuilds and redeploys just the binary.
 
@@ -55,7 +55,7 @@ After pulling changes to the Rust code, `wr-rebuild.sh` rebuilds and redeploys j
 ./install.sh --uninstall
 ```
 
-This removes the config links, the `wraith` binary, the generated theme files, the random wallpaper timer, and the DDC/CI service if you set it up. Your `user.lua`, `user-vars.lua`, and `config.toml` stay, as do the GTK theme and cursor settings and every installed package. It finishes by printing the oldest `~/.config/wraith-backup-*` directory so you can copy your old configs back.
+This removes the config links, the `wraith` binary, the generated theme files, the random wallpaper timer, and the DDC/CI service if you set it up. Your `user.lua`, `user-vars.lua`, `user-hypridle.conf`, and `config.toml` stay, as do the GTK theme and cursor settings and every installed package. It finishes by printing the oldest `~/.config/wraith-backup-*` directory so you can copy your old configs back.
 
 ## Usage
 
@@ -136,7 +136,7 @@ size = 24
 
 ### Hyprland
 
-The stowed Hyprland files belong to wraith and get replaced on update. Put your own changes in these two files, which wraith never touches:
+The stowed Hyprland files belong to wraith and get replaced on update. Put your own changes in these files, which wraith never touches:
 
 - `~/.config/hypr/user-vars.lua` returns a table of default apps, which `Super+T`, `Super+E`, `Super+C`, and `Super+B` open. The defaults are Ghostty, Nautilus, VS Code (`code`), and Firefox. The installer sets up Ghostty and Nautilus but not VS Code or Firefox, so install those or point `editor` and `browser` at apps you use.
 
@@ -148,6 +148,8 @@ The stowed Hyprland files belong to wraith and get replaced on update. Put your 
   ```
 
 - `~/.config/hypr/user.lua` loads after all of wraith's modules, so anything set there wins. Use it for monitors, extra keybindings, window rules, and startup apps. The global `wraith` table (`wraith.mainMod`, `wraith.apps`, `wraith.colors`) is available there.
+
+- `~/.config/hypr/user-hypridle.conf` holds hypridle's idle timeouts. By default it has none, so the screen only locks before sleep. The file has commented-out examples for dimming, locking, turning the screen off, and suspending. Uncomment the ones you want and restart hypridle. Keep the file even if it's empty, because wraith's `hypridle.conf` sources it.
 
 Check your changes with:
 
