@@ -35,11 +35,11 @@ cd wraith
 ./install.sh
 ```
 
-The installer:
+Run `./install.sh --help` for all options. The installer:
 
 1. Installs packages from the official repos and the AUR, plus the stable Rust toolchain.
 2. Asks whether to set up DDC/CI brightness control for external monitors (see [Monitor brightness](#monitor-brightness)). Pass `--ddcci` or `--no-ddcci` to answer up front.
-3. Copies your existing configs to `~/.config/wraith-backup-<timestamp>/`.
+3. Copies any existing configs that aren't already wraith's links to `~/.config/wraith-backup-<timestamp>/`.
 4. Links the config files into `$HOME` with Stow. Each file gets its own symlink, so the directories themselves stay real and files other programs write there stay out of the repo.
 5. Creates `~/.config/hypr/user.lua`, `user-vars.lua`, and `cursor.lua` if they don't exist yet.
 6. Builds `wraith` and copies it to `~/.local/bin/wraith`.
