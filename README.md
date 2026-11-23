@@ -49,6 +49,14 @@ Running it again is safe. It re-stows everything and leaves your `user.lua` and 
 
 After pulling changes to the Rust code, `wr-rebuild.sh` rebuilds and redeploys just the binary.
 
+### Uninstall
+
+```bash
+./install.sh --uninstall
+```
+
+This removes the config links, the `wraith` binary, the generated theme files, the random wallpaper timer, and the DDC/CI service if you set it up. Your `user.lua`, `user-vars.lua`, and `config.toml` stay, as do the GTK theme and cursor settings and every installed package. It finishes by printing the oldest `~/.config/wraith-backup-*` directory so you can copy your old configs back.
+
 ## Usage
 
 Run `wraith` with no arguments to open the TUI, or press `Super+R`.

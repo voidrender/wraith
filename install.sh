@@ -32,6 +32,7 @@ Usage: ./install.sh [options]
 
   --ddcci       Set up DDC/CI brightness control for external monitors
   --no-ddcci    Skip DDC/CI setup without asking
+  --uninstall   Remove wraith's links, binary, and services
   -h, --help    Show this help
 
 Without --ddcci or --no-ddcci, the installer asks. It skips the question
@@ -40,15 +41,166 @@ USAGE
 }
 
 DDCCI=""
+UNINSTALL=false
 while (($#)); do
     case "$1" in
         --ddcci)    DDCCI=yes ;;
         --no-ddcci) DDCCI=no ;;
+        --uninstall) UNINSTALL=true ;;
         -h|--help)  usage; exit 0 ;;
         *)          usage >&2; error "Unknown option: $1" ;;
     esac
     shift
 done
+
+# --- Stow helpers ---
+# Older installs let stow fold whole directories into one symlink, so
+# ~/.local/bin or ~/Pictures could point into this repo and anything
+# written there landed in the clone. Turn each folded link back into a
+# real directory and move the files git doesn't track out into it.
+unfold_links() {
+    local pkg dir rel dst file
+    local -a dirs
+    for pkg in "${STOW_PACKAGES[@]}" "${LEGACY_PACKAGES[@]}"; do
+        [[ -d "$WRAITH_DIR/$pkg" ]] || continue
+        mapfile -d '' dirs < <(find "$WRAITH_DIR/$pkg" -mindepth 1 -type d -print0)
+        for dir in "${dirs[@]}"; do
+            [[ -d "$dir" ]] || continue
+            rel="${dir#"$WRAITH_DIR/$pkg/"}"
+            dst="$HOME/$rel"
+            [[ -L "$dst" && "$(readlink -f "$dst")" == "$dir" ]] || continue
+            git -C "$WRAITH_DIR" rev-parse --git-dir >/dev/null 2>&1 \
+                || error "~/$rel links into $WRAITH_DIR, which is not a git checkout. Move your files out of it and remove the link."
+            info "  Unfolding ~/$rel"
+            rm "$dst"
+            mkdir -p "$dst"
+            while IFS= read -r -d '' file; do
+                mkdir -p "$(dirname "$dst/$file")"
+                mv -n "$dir/$file" "$dst/$file"
+            done < <(git -C "$dir" ls-files --others -z)
+            find "$dir" -depth -mindepth 1 -type d -empty -delete
+        done
+    done
+    for pkg in "${LEGACY_PACKAGES[@]}"; do
+        if [[ -d "$WRAITH_DIR/$pkg" ]]; then
+            find "$WRAITH_DIR/$pkg" -depth -type d -empty -delete
+        fi
+    done
+}
+
+# Remove symlinks into the repo whose targets are gone, such as files a
+# newer wraith deleted or moved.
+prune_stale_links() {
+    local pkg rel link
+    local -a rels=(Pictures/wallpapers)
+    for pkg in "${STOW_PACKAGES[@]}"; do
+        while IFS= read -r -d '' rel; do
+            rels+=("${rel#"$WRAITH_DIR/$pkg/"}")
+        done < <(find "$WRAITH_DIR/$pkg" -mindepth 1 -type d -print0)
+    done
+    for rel in "${rels[@]}"; do
+        [[ -d "$HOME/$rel" && ! -L "$HOME/$rel" ]] || continue
+        while IFS= read -r -d '' link; do
+            if [[ "$(readlink -m "$link")" == "$WRAITH_DIR/"* ]]; then
+                rm "$link"
+                info "  Removed stale link ${link#"$HOME/"}"
+            fi
+        done < <(find "$HOME/$rel" -maxdepth 1 -xtype l -print0)
+    done
+}
+
+# Stow won't replace files it doesn't own. They're in the backup, so
+# delete whatever sits where a wraith file is about to be linked.
+clear_conflicts() {
+    local pkg file rel dst
+    for pkg in "${STOW_PACKAGES[@]}"; do
+        while IFS= read -r -d '' file; do
+            rel="${file#"$WRAITH_DIR/$pkg/"}"
+            dst="$HOME/$rel"
+            [[ -L "$dst" && "$(readlink -f "$dst")" == "$file" ]] && continue
+            if [[ -f "$dst" || -L "$dst" ]]; then
+                rm -f "$dst"
+                info "  Replaced ~/$rel"
+            fi
+        done < <(find "$WRAITH_DIR/$pkg" \( -type f -o -type l \) ! -name .gitignore -print0)
+    done
+}
+
+# --- Uninstall ---
+# Generated files that wraith writes next to the stowed configs.
+GENERATED_FILES=(
+    .config/hypr/colors.lua
+    .config/hypr/cursor.lua
+    .config/waybar/theme.css
+    .config/ghostty/theme.ghostty
+    .config/rofi/theme.rasi
+    .config/swaync/theme.css
+)
+
+uninstall() {
+    command -v stow >/dev/null 2>&1 || error "stow not found."
+
+    if [[ -t 0 ]]; then
+        read -rp "Remove wraith's config links, binary, and services? [y/N] " reply || reply=""
+        [[ "$reply" == [yY]* ]] || { info "Nothing removed."; exit 0; }
+    fi
+
+    info "Removing config links..."
+    unfold_links
+    cd "$WRAITH_DIR"
+    for pkg in "${STOW_PACKAGES[@]}" "${LEGACY_PACKAGES[@]}"; do
+        [[ -d "$pkg" ]] || continue
+        stow -D "$pkg" -t "$HOME" 2>/dev/null || true
+    done
+    prune_stale_links
+
+    info "Removing the wraith binary and generated theme files..."
+    rm -f "$HOME/.local/bin/wraith"
+    for rel in "${GENERATED_FILES[@]}"; do
+        rm -f "$HOME/$rel"
+    done
+
+    local unit_dir="$HOME/.config/systemd/user"
+    if [[ -f "$unit_dir/wraith-random.timer" ]]; then
+        info "Removing the random wallpaper timer..."
+        systemctl --user disable --now wraith-random.timer 2>/dev/null || true
+        rm -f "$unit_dir/wraith-random.timer" "$unit_dir/wraith-random.service"
+        systemctl --user daemon-reload 2>/dev/null || true
+    fi
+
+    if [[ -e "$DDCCI_ATTACH_UNIT" || -e "$DDCCI_ATTACH_BIN" || -e "$DDCCI_CONF" ]]; then
+        info "Removing DDC/CI setup..."
+        sudo systemctl disable --now wraith-ddcci-attach.service 2>/dev/null || true
+        sudo rm -f "$DDCCI_ATTACH_UNIT" "$DDCCI_ATTACH_BIN" "$DDCCI_CONF"
+        sudo systemctl daemon-reload
+    fi
+
+    echo ""
+    info "wraith is uninstalled."
+    info ""
+    info "Left in place:"
+    info "  ~/.config/hypr/user.lua and user-vars.lua"
+    info "  ~/.config/wraith/config.toml"
+    info "  GTK theme and cursor settings in ~/.config/gtk-3.0, ~/.config/gtk-4.0, and ~/.icons/default"
+    info "  Installed packages and group membership"
+
+    local -a backups=()
+    local backup
+    for backup in "$HOME"/.config/wraith-backup-*; do
+        [[ -d "$backup" ]] && backups+=("$backup")
+    done
+    if (( ${#backups[@]} )); then
+        info ""
+        info "install.sh backed up your configs on each run. The oldest backup is:"
+        info "  ${backups[0]}"
+        info "Restore it with: cp -a '${backups[0]}/.' ~/"
+    fi
+}
+
+if $UNINSTALL; then
+    uninstall
+    exit 0
+fi
 
 # --- Prerequisites ---
 command -v pacman >/dev/null 2>&1 || error "pacman not found — wraith requires an Arch-based distro."
@@ -244,79 +396,6 @@ EOF
         warn "Log out and back in for the video group change to take effect."
     fi
 fi
-
-# --- Stow helpers ---
-# Older installs let stow fold whole directories into one symlink, so
-# ~/.local/bin or ~/Pictures could point into this repo and anything
-# written there landed in the clone. Turn each folded link back into a
-# real directory and move the files git doesn't track out into it.
-unfold_links() {
-    local pkg dir rel dst file
-    local -a dirs
-    for pkg in "${STOW_PACKAGES[@]}" "${LEGACY_PACKAGES[@]}"; do
-        [[ -d "$WRAITH_DIR/$pkg" ]] || continue
-        mapfile -d '' dirs < <(find "$WRAITH_DIR/$pkg" -mindepth 1 -type d -print0)
-        for dir in "${dirs[@]}"; do
-            [[ -d "$dir" ]] || continue
-            rel="${dir#"$WRAITH_DIR/$pkg/"}"
-            dst="$HOME/$rel"
-            [[ -L "$dst" && "$(readlink -f "$dst")" == "$dir" ]] || continue
-            git -C "$WRAITH_DIR" rev-parse --git-dir >/dev/null 2>&1 \
-                || error "~/$rel links into $WRAITH_DIR, which is not a git checkout. Move your files out of it and remove the link."
-            info "  Unfolding ~/$rel"
-            rm "$dst"
-            mkdir -p "$dst"
-            while IFS= read -r -d '' file; do
-                mkdir -p "$(dirname "$dst/$file")"
-                mv -n "$dir/$file" "$dst/$file"
-            done < <(git -C "$dir" ls-files --others -z)
-            find "$dir" -depth -mindepth 1 -type d -empty -delete
-        done
-    done
-    for pkg in "${LEGACY_PACKAGES[@]}"; do
-        if [[ -d "$WRAITH_DIR/$pkg" ]]; then
-            find "$WRAITH_DIR/$pkg" -depth -type d -empty -delete
-        fi
-    done
-}
-
-# Remove symlinks into the repo whose targets are gone, such as files a
-# newer wraith deleted or moved.
-prune_stale_links() {
-    local pkg rel link
-    local -a rels=(Pictures/wallpapers)
-    for pkg in "${STOW_PACKAGES[@]}"; do
-        while IFS= read -r -d '' rel; do
-            rels+=("${rel#"$WRAITH_DIR/$pkg/"}")
-        done < <(find "$WRAITH_DIR/$pkg" -mindepth 1 -type d -print0)
-    done
-    for rel in "${rels[@]}"; do
-        [[ -d "$HOME/$rel" && ! -L "$HOME/$rel" ]] || continue
-        while IFS= read -r -d '' link; do
-            if [[ "$(readlink -m "$link")" == "$WRAITH_DIR/"* ]]; then
-                rm "$link"
-                info "  Removed stale link ${link#"$HOME/"}"
-            fi
-        done < <(find "$HOME/$rel" -maxdepth 1 -xtype l -print0)
-    done
-}
-
-# Stow won't replace files it doesn't own. They're in the backup, so
-# delete whatever sits where a wraith file is about to be linked.
-clear_conflicts() {
-    local pkg file rel dst
-    for pkg in "${STOW_PACKAGES[@]}"; do
-        while IFS= read -r -d '' file; do
-            rel="${file#"$WRAITH_DIR/$pkg/"}"
-            dst="$HOME/$rel"
-            [[ -L "$dst" && "$(readlink -f "$dst")" == "$file" ]] && continue
-            if [[ -f "$dst" || -L "$dst" ]]; then
-                rm -f "$dst"
-                info "  Replaced ~/$rel"
-            fi
-        done < <(find "$WRAITH_DIR/$pkg" \( -type f -o -type l \) ! -name .gitignore -print0)
-    done
-}
 
 # --- Unfold links from older installs ---
 info "Checking for folded stow links..."
