@@ -78,7 +78,7 @@ pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
         ),
         Span::raw(" "),
         Span::styled(
-            format!("bg      {}", &colors.special.background),
+            format!("bg      {}", colors.special.background),
             Style::default().fg(state.tui_theme.fg),
         ),
     ]));
@@ -90,7 +90,7 @@ pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
         ),
         Span::raw(" "),
         Span::styled(
-            format!("fg      {}", &colors.special.foreground),
+            format!("fg      {}", colors.special.foreground),
             Style::default().fg(state.tui_theme.fg),
         ),
     ]));
