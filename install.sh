@@ -32,6 +32,7 @@ PACMAN_DEPS=(
     waybar
     ghostty
     hyprlock
+    hypridle
     rofi
     swaync
     # Runtime — audio
