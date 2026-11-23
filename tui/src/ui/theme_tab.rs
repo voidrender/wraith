@@ -23,7 +23,7 @@ pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
     let chunks = Layout::vertical([
         Constraint::Length(2), // mode display
         Constraint::Length(1), // spacer
-        Constraint::Min(1),   // color palette
+        Constraint::Min(1),    // color palette
     ])
     .split(inner);
 
@@ -36,10 +36,7 @@ pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
                 .fg(state.tui_theme.fg)
                 .add_modifier(Modifier::BOLD),
         ),
-        Span::styled(
-            mode_text,
-            Style::default().fg(state.tui_theme.accent),
-        ),
+        Span::styled(mode_text, Style::default().fg(state.tui_theme.accent)),
         Span::raw("  (press 'l' to toggle, 'r' to regenerate)"),
     ]))
     .style(Style::default().fg(state.tui_theme.subtle));
@@ -63,7 +60,12 @@ pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
             format!("color{:<2}  {}", i, hex),
             Style::default().fg(state.tui_theme.fg),
         );
-        lines.push(Line::from(vec![Span::raw(" "), swatch, Span::raw(" "), label]));
+        lines.push(Line::from(vec![
+            Span::raw(" "),
+            swatch,
+            Span::raw(" "),
+            label,
+        ]));
     }
 
     // Add special colors

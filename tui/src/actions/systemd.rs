@@ -24,8 +24,7 @@ fn wraith_binary() -> String {
 
 pub fn enable_timer(interval_minutes: u64) -> Result<()> {
     let dir = unit_dir();
-    std::fs::create_dir_all(&dir)
-        .with_context(|| format!("Failed to create {}", dir.display()))?;
+    std::fs::create_dir_all(&dir).with_context(|| format!("Failed to create {}", dir.display()))?;
 
     let service = format!(
         "[Unit]\n\

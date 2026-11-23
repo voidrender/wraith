@@ -115,7 +115,6 @@ pub struct AppState {
     pub settings_index: usize,
     pub editing_setting: bool,
     pub edit_buffer: String,
-
 }
 
 impl AppState {
@@ -134,10 +133,7 @@ impl AppState {
             .and_then(|c| wallpapers.iter().position(|w| w == c))
             .unwrap_or(0);
 
-        let reload_results = reload::App::ALL
-            .iter()
-            .map(|&app| (app, None))
-            .collect();
+        let reload_results = reload::App::ALL.iter().map(|&app| (app, None)).collect();
 
         Self {
             config,
@@ -175,10 +171,7 @@ impl AppState {
         });
 
         let config = Config::default();
-        let reload_results = reload::App::ALL
-            .iter()
-            .map(|&app| (app, None))
-            .collect();
+        let reload_results = reload::App::ALL.iter().map(|&app| (app, None)).collect();
         Self {
             config,
             tab: Tab::Wallpaper,
@@ -401,10 +394,7 @@ impl AppState {
                 self.light_mode = !self.light_mode;
                 self.config.light_mode = self.light_mode;
                 let _ = self.config.save();
-                self.status = format!(
-                    "Mode: {}",
-                    if self.light_mode { "light" } else { "dark" }
-                );
+                self.status = format!("Mode: {}", if self.light_mode { "light" } else { "dark" });
             }
             KeyCode::Char('r') => {
                 if let Some(current) = wallpaper::current_wallpaper() {
@@ -675,7 +665,6 @@ pub fn run(config: Config) -> Result<()> {
                 }
             }
         }
-
     }
 
     disable_raw_mode()?;
@@ -716,7 +705,10 @@ mod tests {
     fn settings_field_labels() {
         assert_eq!(SettingsField::WallpaperDir.label(), "Wallpaper Dir");
         assert_eq!(SettingsField::TransitionType.label(), "Transition Type");
-        assert_eq!(SettingsField::TransitionDuration.label(), "Transition Duration");
+        assert_eq!(
+            SettingsField::TransitionDuration.label(),
+            "Transition Duration"
+        );
         assert_eq!(SettingsField::TransitionFps.label(), "Transition FPS");
         assert_eq!(SettingsField::TransitionPos.label(), "Transition Position");
         assert_eq!(SettingsField::CursorTheme.label(), "Cursor Theme");

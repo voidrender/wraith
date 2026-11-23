@@ -179,7 +179,13 @@ mod tests {
             deserialized.awww.transition_duration,
             original.awww.transition_duration
         );
-        assert_eq!(deserialized.awww.transition_fps, original.awww.transition_fps);
-        assert_eq!(deserialized.awww.transition_pos, original.awww.transition_pos);
+        assert_eq!(
+            deserialized.awww.transition_fps,
+            original.awww.transition_fps
+        );
+        assert_eq!(
+            deserialized.awww.transition_pos,
+            original.awww.transition_pos
+        );
     }
 }

@@ -88,8 +88,7 @@ fn render_gtk_settings(existing: &str, cursor: &CursorConfig) -> String {
         .lines()
         .filter(|l| {
             let key = l.trim_start();
-            !key.starts_with("gtk-cursor-theme-name")
-                && !key.starts_with("gtk-cursor-theme-size")
+            !key.starts_with("gtk-cursor-theme-name") && !key.starts_with("gtk-cursor-theme-size")
         })
         .map(|l| l.to_string())
         .collect();
@@ -133,7 +132,10 @@ fn write_default_index_theme(cursor: &CursorConfig) -> Result<()> {
     std::fs::create_dir_all(&dir)?;
     std::fs::write(
         dir.join("index.theme"),
-        format!("[Icon Theme]\nName=default\nComment=Managed by wraith\nInherits={}\n", cursor.theme),
+        format!(
+            "[Icon Theme]\nName=default\nComment=Managed by wraith\nInherits={}\n",
+            cursor.theme
+        ),
     )
     .context("Failed to write ~/.icons/default/index.theme")?;
     Ok(())

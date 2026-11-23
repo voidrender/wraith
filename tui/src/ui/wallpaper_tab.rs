@@ -45,7 +45,10 @@ pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
             Span::styled(&state.filter_text, Style::default().fg(state.tui_theme.fg)),
         ];
         if state.filtering {
-            spans.push(Span::styled("▏", Style::default().fg(state.tui_theme.accent)));
+            spans.push(Span::styled(
+                "▏",
+                Style::default().fg(state.tui_theme.accent),
+            ));
         }
 
         let input = Paragraph::new(Line::from(spans)).block(
@@ -71,7 +74,11 @@ pub fn render(frame: &mut Frame, area: Rect, state: &AppState) {
         .collect();
 
     let title = if !state.filter_text.is_empty() {
-        format!(" Wallpapers ({}/{}) ", filtered.len(), state.wallpapers.len())
+        format!(
+            " Wallpapers ({}/{}) ",
+            filtered.len(),
+            state.wallpapers.len()
+        )
     } else {
         " Wallpapers ".to_string()
     };

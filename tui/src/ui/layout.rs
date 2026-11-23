@@ -23,10 +23,10 @@ pub const LOGO_HEIGHT: u16 = 9;
 pub fn main_layout(area: Rect) -> Vec<Rect> {
     Layout::vertical([
         Constraint::Length(LOGO_HEIGHT), // logo
-        Constraint::Length(3),  // tabs
-        Constraint::Min(1),    // content
-        Constraint::Length(3),  // status
-        Constraint::Length(1),  // footer
+        Constraint::Length(3),           // tabs
+        Constraint::Min(1),              // content
+        Constraint::Length(3),           // status
+        Constraint::Length(1),           // footer
     ])
     .split(area)
     .to_vec()
@@ -38,8 +38,7 @@ pub fn render_logo(frame: &mut Frame, area: Rect, state: &AppState) {
         .map(|l| Line::from(Span::styled(l, Style::default().fg(state.tui_theme.accent))))
         .collect();
 
-    let logo = Paragraph::new(lines)
-        .alignment(ratatui::layout::Alignment::Center);
+    let logo = Paragraph::new(lines).alignment(ratatui::layout::Alignment::Center);
 
     frame.render_widget(logo, area);
 }
@@ -56,7 +55,11 @@ pub fn render_tabs(frame: &mut Frame, area: Rect, state: &AppState) {
                 .borders(Borders::ALL)
                 .border_style(Style::default().fg(state.tui_theme.subtle))
                 .title(" wraith ")
-                .title_style(Style::default().fg(state.tui_theme.accent).add_modifier(Modifier::BOLD)),
+                .title_style(
+                    Style::default()
+                        .fg(state.tui_theme.accent)
+                        .add_modifier(Modifier::BOLD),
+                ),
         )
         .select(state.tab.index())
         .style(Style::default().fg(state.tui_theme.fg))
