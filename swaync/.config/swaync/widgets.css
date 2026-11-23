@@ -146,6 +146,13 @@
     padding: 6px 10px 6px 14px;
 }
 
+/* The volume row is 8px taller than a plain slider (its expand button and
+ * per-app revealer), so plain sliders get extra padding to match it */
+.widget-slider {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
 .widget-volume > box > label,
 .widget-slider > label,
 .widget-slider > box > label,
