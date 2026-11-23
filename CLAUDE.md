@@ -31,14 +31,16 @@ The built binary goes to `tui/target/release/wraith` and gets copied to `~/.loca
 
 ### Deployment Model — GNU Stow
 
-Each top-level directory is a stow package mirroring `$HOME`. Running `stow -v <pkg> -t $HOME` creates symlinks:
+Each top-level directory is a stow package mirroring `$HOME`. Running `stow -v --no-folding <pkg> -t $HOME` creates one symlink per file:
 
 ```
 wraith/hypr/.config/hypr/hyprland.lua   →  ~/.config/hypr/hyprland.lua
 wraith/waybar/.config/waybar/style.css  →  ~/.config/waybar/style.css
 ```
 
-Stow packages: `hypr`, `waybar`, `ghostty`, `rofi`, `swaync`, `wlogout`, `wal`, `scripts`, `wallpapers`
+Stow packages: `hypr`, `waybar`, `ghostty`, `rofi`, `swaync`, `wlogout`, `wal`, `scripts`
+
+Always stow with `--no-folding`. Without it, stow links a whole directory when the target doesn't exist yet, so files other programs write to `~/.local/bin` or `~/.config/hypr` end up inside the repo. `install.sh` unfolds links left by older installs and moves untracked files back into real directories. `~/Pictures/wallpapers` is created with `mkdir`, not stowed.
 
 User overrides live in two files (not stow-managed, persist across updates):
 - `~/.config/hypr/user-vars.lua` returns a table of app overrides (`terminal`, `browser`, etc.), merged into `wraith.apps` before modules load
@@ -117,15 +119,17 @@ then applies live with `hyprctl setcursor <theme> <size>` and `gsettings set org
 
 Waybar config (`waybar/.config/waybar/config.jsonc`) imports module definitions from `waybar/.config/waybar/modules/*.jsonc`. The swaync custom module queries notification count via `swaync-client -swb` and toggles the panel on click.
 
-### Generated Files (gitignored)
+### Generated Files
 
-These are outputs of the color/cursor pipelines — never edit directly:
-- `hypr/.config/hypr/colors.lua`
-- `hypr/.config/hypr/cursor.lua`
-- `waybar/.config/waybar/theme.css`
-- `ghostty/.config/ghostty/theme.ghostty`
-- `rofi/.config/rofi/theme.rasi`
-- `swaync/.config/swaync/theme.css`
+These are outputs of the color/cursor pipelines. They live in `$HOME`, not the repo, and should never be edited directly:
+- `~/.config/hypr/colors.lua`
+- `~/.config/hypr/cursor.lua`
+- `~/.config/waybar/theme.css`
+- `~/.config/ghostty/theme.ghostty`
+- `~/.config/rofi/theme.rasi`
+- `~/.config/swaync/theme.css`
+
+Their repo paths stay in `.gitignore` because installs from before `--no-folding` write them into the package directories.
 
 ## Conventions
 

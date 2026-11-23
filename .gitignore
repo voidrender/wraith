@@ -1,33 +1,30 @@
 tui/target/
 
+# Installs from before --no-folding linked whole directories into the
+# repo, so programs wrote these files into the package directories.
+# install.sh moves them back to $HOME on its next run.
+
 # Generated theme files
 hypr/.config/hypr/colors.lua
 hypr/.config/hypr/cursor.lua
+waybar/.config/waybar/theme.css
+ghostty/.config/ghostty/theme.ghostty
+rofi/.config/rofi/theme.rasi
+swaync/.config/swaync/theme.css
 
-# User override configs (created by install.sh, not wraith-managed)
+# User override configs
 hypr/.config/hypr/user.lua
 hypr/.config/hypr/user-vars.lua
 
-# Pre-Lua equivalents, left behind in existing installs
+# Pre-Lua equivalents
 hypr/.config/hypr/colors.conf
 hypr/.config/hypr/cursor.conf
 hypr/.config/hypr/user.conf
 hypr/.config/hypr/user-vars.conf
 
-# Binaries (stow folds the directory, so installed binaries land here)
+# Binaries installed to ~/.local/bin
 scripts/.local/bin/wraith
 scripts/.local/bin/claude
 
-# Wallpaper images (stow folds the directory into the repo)
-wallpapers/Pictures/wallpapers/*.jpg
-wallpapers/Pictures/wallpapers/*.jpeg
-wallpapers/Pictures/wallpapers/*.png
-wallpapers/Pictures/wallpapers/*.webp
-wallpapers/Pictures/wallpapers/*.gif
-wallpapers/Pictures/wallpapers/*.bmp
-wallpapers/Pictures/wallpapers/README.md
-waybar/.config/waybar/theme.css
-ghostty/.config/ghostty/theme.ghostty
-rofi/.config/rofi/theme.rasi
-swaync/.config/swaync/theme.css
-/wallpapers/Pictures/screenshots
+# The old wallpapers package, which stowed ~/Pictures
+/wallpapers/

@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WRAITH_DIR="$(cd "$(dirname "$0")" && pwd)"
+WRAITH_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 BACKUP_DIR="$HOME/.config/wraith-backup-$(date +%Y%m%d-%H%M%S)"
 
-STOW_PACKAGES=(hypr waybar ghostty rofi swaync wlogout scripts wal wallpapers)
+STOW_PACKAGES=(hypr waybar ghostty rofi swaync wlogout scripts wal)
+# Packages earlier versions stowed. They are only unlinked now.
+LEGACY_PACKAGES=(wallpapers)
 BACKUP_DIRS=(.config/hypr .config/waybar .config/ghostty .config/rofi .config/swaync .config/wlogout .config/wal/templates)
 # Back up every helper script this repo installs, so the list can't go stale.
 for script in "$WRAITH_DIR"/scripts/.local/bin/wr-*.sh; do
@@ -202,6 +204,83 @@ if ! id -nG "$USER" | tr ' ' '\n' | grep -qx video; then
     warn "Log out and back in for the video group change to take effect."
 fi
 
+# --- Stow helpers ---
+# Older installs let stow fold whole directories into one symlink, so
+# ~/.local/bin or ~/Pictures could point into this repo and anything
+# written there landed in the clone. Turn each folded link back into a
+# real directory and move the files git doesn't track out into it.
+unfold_links() {
+    local pkg dir rel dst file
+    local -a dirs
+    for pkg in "${STOW_PACKAGES[@]}" "${LEGACY_PACKAGES[@]}"; do
+        [[ -d "$WRAITH_DIR/$pkg" ]] || continue
+        mapfile -d '' dirs < <(find "$WRAITH_DIR/$pkg" -mindepth 1 -type d -print0)
+        for dir in "${dirs[@]}"; do
+            [[ -d "$dir" ]] || continue
+            rel="${dir#"$WRAITH_DIR/$pkg/"}"
+            dst="$HOME/$rel"
+            [[ -L "$dst" && "$(readlink -f "$dst")" == "$dir" ]] || continue
+            git -C "$WRAITH_DIR" rev-parse --git-dir >/dev/null 2>&1 \
+                || error "~/$rel links into $WRAITH_DIR, which is not a git checkout. Move your files out of it and remove the link."
+            info "  Unfolding ~/$rel"
+            rm "$dst"
+            mkdir -p "$dst"
+            while IFS= read -r -d '' file; do
+                mkdir -p "$(dirname "$dst/$file")"
+                mv -n "$dir/$file" "$dst/$file"
+            done < <(git -C "$dir" ls-files --others -z)
+            find "$dir" -depth -mindepth 1 -type d -empty -delete
+        done
+    done
+    for pkg in "${LEGACY_PACKAGES[@]}"; do
+        if [[ -d "$WRAITH_DIR/$pkg" ]]; then
+            find "$WRAITH_DIR/$pkg" -depth -type d -empty -delete
+        fi
+    done
+}
+
+# Remove symlinks into the repo whose targets are gone, such as files a
+# newer wraith deleted or moved.
+prune_stale_links() {
+    local pkg rel link
+    local -a rels=(Pictures/wallpapers)
+    for pkg in "${STOW_PACKAGES[@]}"; do
+        while IFS= read -r -d '' rel; do
+            rels+=("${rel#"$WRAITH_DIR/$pkg/"}")
+        done < <(find "$WRAITH_DIR/$pkg" -mindepth 1 -type d -print0)
+    done
+    for rel in "${rels[@]}"; do
+        [[ -d "$HOME/$rel" && ! -L "$HOME/$rel" ]] || continue
+        while IFS= read -r -d '' link; do
+            if [[ "$(readlink -m "$link")" == "$WRAITH_DIR/"* ]]; then
+                rm "$link"
+                info "  Removed stale link ${link#"$HOME/"}"
+            fi
+        done < <(find "$HOME/$rel" -maxdepth 1 -xtype l -print0)
+    done
+}
+
+# Stow won't replace files it doesn't own. They're in the backup, so
+# delete whatever sits where a wraith file is about to be linked.
+clear_conflicts() {
+    local pkg file rel dst
+    for pkg in "${STOW_PACKAGES[@]}"; do
+        while IFS= read -r -d '' file; do
+            rel="${file#"$WRAITH_DIR/$pkg/"}"
+            dst="$HOME/$rel"
+            [[ -L "$dst" && "$(readlink -f "$dst")" == "$file" ]] && continue
+            if [[ -f "$dst" || -L "$dst" ]]; then
+                rm -f "$dst"
+                info "  Replaced ~/$rel"
+            fi
+        done < <(find "$WRAITH_DIR/$pkg" \( -type f -o -type l \) ! -name .gitignore -print0)
+    done
+}
+
+# --- Unfold links from older installs ---
+info "Checking for folded stow links..."
+unfold_links
+
 # --- Backup ---
 info "Backing up existing configs to $BACKUP_DIR..."
 mkdir -p "$BACKUP_DIR"
@@ -216,41 +295,25 @@ for rel in "${BACKUP_DIRS[@]}"; do
     fi
 done
 
-# --- Unstow previous install (safe symlink removal) ---
+# --- Unstow previous install ---
 info "Removing previous stow links..."
 cd "$WRAITH_DIR"
-for pkg in "${STOW_PACKAGES[@]}"; do
+for pkg in "${STOW_PACKAGES[@]}" "${LEGACY_PACKAGES[@]}"; do
+    [[ -d "$pkg" ]] || continue
     stow -D "$pkg" -t "$HOME" 2>/dev/null || true
 done
-
-# Remove non-stow managed conflicts (preserve user config directories)
-for rel in .config/hypr .config/waybar .config/ghostty .config/rofi .config/swaync .config/wlogout .config/wal/templates; do
-    target="$HOME/$rel"
-    # Only remove real directories, never follow symlinks into the repo
-    if [[ -d "$target" && ! -L "$target" ]]; then
-        # Preserve user config files before removing
-        tmp_dir="$(mktemp -d)"
-        for uf in user.lua user-vars.lua user.conf user-vars.conf; do
-            [[ -f "$target/$uf" ]] && cp -a "$target/$uf" "$tmp_dir/$uf"
-        done
-        rm -rf "$target"
-        if [[ -n "$(ls -A "$tmp_dir")" ]]; then
-            mkdir -p "$target"
-            mv "$tmp_dir"/* "$target/"
-            info "  Removed $target (preserved user configs)"
-        else
-            info "  Removed $target"
-        fi
-        rm -rf "$tmp_dir"
-    fi
-done
+prune_stale_links
+clear_conflicts
 
 # --- Stow ---
+# --no-folding links individual files, so the directories in $HOME stay
+# real and files other programs write there stay out of the repo.
 info "Stowing packages..."
 for pkg in "${STOW_PACKAGES[@]}"; do
-    stow -v "$pkg" -t "$HOME"
+    stow -v --no-folding "$pkg" -t "$HOME"
     info "  Stowed $pkg"
 done
+mkdir -p "$HOME/Pictures/wallpapers"
 
 # --- Seed generated files ---
 # colors.lua is generated when a wallpaper is applied. Until then hyprland.lua

@@ -40,12 +40,12 @@ The installer:
 1. Installs packages from the official repos and the AUR, plus the stable Rust toolchain.
 2. Sets up DDC/CI so external monitors get brightness control (see [Monitor brightness](#monitor-brightness)).
 3. Copies your existing configs to `~/.config/wraith-backup-<timestamp>/`.
-4. Stows the config packages into `$HOME`.
+4. Links the config files into `$HOME` with Stow. Each file gets its own symlink, so the directories themselves stay real and files other programs write there stay out of the repo.
 5. Creates `~/.config/hypr/user.lua`, `user-vars.lua`, and `cursor.lua` if they don't exist yet.
 6. Builds `wraith` and copies it to `~/.local/bin/wraith`.
 7. Writes a default `~/.config/wraith/config.toml`.
 
-Running it again is safe. It re-stows everything and leaves your `user.lua` and `user-vars.lua` alone.
+Running it again is safe. It re-stows everything and leaves your `user.lua` and `user-vars.lua` alone. Older versions linked whole directories such as `~/.local/bin` and `~/Pictures` into the repo. If it finds one of those links, it turns it back into a real directory and moves your files into it.
 
 After pulling changes to the Rust code, `wr-rebuild.sh` rebuilds and redeploys just the binary.
 
@@ -213,11 +213,10 @@ swaync/       SwayNC config
 wlogout/      Logout menu
 wal/          pywal templates
 scripts/      wr-* helper scripts
-wallpapers/   Stows ~/Pictures/wallpapers (images are gitignored)
 install.sh    Installer
 ```
 
-Each top-level directory except `tui/` is a Stow package laid out like `$HOME`, so `hypr/.config/hypr/hyprland.lua` ends up at `~/.config/hypr/hyprland.lua`. The files wraith generates (`colors.lua`, `cursor.lua`, `theme.css`, and the rest) are gitignored and shouldn't be edited by hand.
+Each top-level directory except `tui/` is a Stow package laid out like `$HOME`, so `hypr/.config/hypr/hyprland.lua` ends up at `~/.config/hypr/hyprland.lua`. The files wraith generates (`colors.lua`, `cursor.lua`, `theme.css`, and the rest) live in `$HOME` beside those links, not in the repo, and shouldn't be edited by hand.
 
 ## License
 
