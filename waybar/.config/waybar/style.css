@@ -67,15 +67,20 @@ tooltip label {
     color: @color6;
 }
 
-/* Update count: styled as its own pill rather than wrapped in a group,
- * so it disappears entirely when wr-updates.sh prints empty text */
+/* Standalone pills: styled on the module itself rather than wrapped in a
+ * group, so each disappears entirely when it has nothing to show (privacy
+ * when nothing is recording or playing, updates when the count is zero) */
+#privacy,
 #custom-updates {
     background: @bar-bg;
-    color: @color2;
     border-radius: 20px;
     margin: 2px;
     padding: 0 12px;
     box-shadow: 0 0 4px 0 rgba(0, 0, 0, .3);
+}
+
+#custom-updates {
+    color: @color2;
 }
 
 #custom-swaync {
