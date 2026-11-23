@@ -27,7 +27,6 @@ PACMAN_DEPS=(
     # Build
     base-devel
     stow
-    python-pywal
     rustup
     # Runtime — themed apps
     waybar
@@ -73,6 +72,7 @@ PACMAN_DEPS=(
 )
 
 AUR_DEPS=(
+    python-pywal
     rofi-wayland
     swaync
     wlogout
