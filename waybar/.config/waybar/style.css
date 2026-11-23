@@ -40,17 +40,13 @@ tooltip label {
 
 /* Module defaults */
 #taskbar,
-#mpris,
 #clock,
 #privacy,
 #tray,
 #battery,
-#backlight,
 #network,
-#pulseaudio,
 #custom-updates,
-#custom-swaync,
-#custom-power {
+#custom-swaync {
     padding: 2px 8px;
     margin: 2px 1px;
     border-radius: 16px;
@@ -71,14 +67,6 @@ tooltip label {
     color: @color6;
 }
 
-#pulseaudio {
-    color: @color5;
-}
-
-#backlight {
-    color: @color4;
-}
-
 #custom-updates {
     color: @color2;
 }
@@ -87,22 +75,14 @@ tooltip label {
     color: @color4;
 }
 
-#custom-power {
-    color: @color1;
-}
-
 /* Hover */
 #taskbar button:hover,
-#mpris:hover,
 #clock:hover,
 #tray:hover,
 #battery:hover,
-#backlight:hover,
 #network:hover,
-#pulseaudio:hover,
 #custom-updates:hover,
-#custom-swaync:hover,
-#custom-power:hover {
+#custom-swaync:hover {
     background: @wb-hvr-bg;
     color: @wb-hvr-fg;
 }
@@ -126,11 +106,6 @@ tooltip label {
 
 #battery.critical:not(.charging) {
     color: @color1;
-}
-
-/* Pulseaudio muted */
-#pulseaudio.muted {
-    color: @wb-muted-fg;
 }
 
 /* Network disconnected */
