@@ -1,5 +1,10 @@
 -- wraith: Hyprland config
 
+-- Hyprland follows the stow symlink to this file and looks for modules
+-- next to the repo copy. The generated and user files live in
+-- ~/.config/hypr, so search there first.
+package.path = os.getenv("HOME") .. "/.config/hypr/?.lua;" .. package.path
+
 -- Loads an optional module from ~/.config/hypr. Returns the module's table, or
 -- an empty table when the file doesn't exist. Errors inside an existing module
 -- still surface in `hyprctl configerrors`.
