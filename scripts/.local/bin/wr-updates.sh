@@ -22,6 +22,12 @@ fi
 
 total=$((official + aur))
 
+# Cache the count so the swaync update button can light up without
+# re-querying the mirrors every time the panel opens
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/wraith"
+mkdir -p "$cache_dir"
+echo "$total" > "$cache_dir/updates"
+
 if (( total > 0 )); then
     tooltip="System Updates\n${official} Official\n${aur} AUR"
     class="available"
