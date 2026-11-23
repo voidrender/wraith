@@ -13,7 +13,7 @@
   "control-center-margin-right": 10,
   "control-center-margin-left": 10,
   "control-center-width": 460,
-  "control-center-height": 900,
+  "control-center-height": -1,
   "fit-to-screen": true,
   "notification-window-width": 420,
   "notification-2fa-action": true,
