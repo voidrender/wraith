@@ -95,7 +95,7 @@ In `config.json`, swaync runs every widget command as `/bin/sh -c "<cmd>"` throu
 - `app.rs` — `AppState` state machine with `Tab` enum (Wallpaper, Theme, Reload, Settings)
 - `config.rs` — `Config` struct, TOML serialization, loaded from `~/.config/wraith/config.toml`
 - `theme.rs` — Parses `~/.cache/wal/colors.json` into `TuiTheme` for ratatui rendering; falls back to Catppuccin
-- `actions/` — `wallpaper.rs` (awww), `pywal.rs` (wal), `template.rs` (deploy), `reload.rs` (signal apps), `cursor.rs` (XCursor theme detection + apply)
+- `actions/` — `wallpaper.rs` (awww), `pywal.rs` (wal), `template.rs` (deploy), `reload.rs` (signal apps), `cursor.rs` (XCursor theme detection + apply), `systemd.rs` (random-wallpaper timer)
 - `ui/` — Tab renderers: `wallpaper_tab.rs`, `theme_tab.rs`, `reload_tab.rs`, `settings_tab.rs`, `layout.rs` (logo, tabs, status, footer)
 
 ### Cursor Theme Pipeline
