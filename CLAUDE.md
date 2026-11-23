@@ -69,7 +69,7 @@ Pywal templates use `{color0}`–`{color15}`, `{background}`, `{foreground}`, `{
 - **Hyprland** (`colors-hyprland.lua`): returns a Lua table, `color4 = "rgb({color4.strip})"`. Literal Lua braces are doubled (`{{`/`}}`) because pywal uses Python `str.format`
 - **Waybar/SwayNC/GTK4** (`colors-*.css`): `@define-color` with `rgba({background.rgb}, 0.8)` for transparency
 - **Ghostty** (`colors-ghostty.conf`): `palette = 4={color4}`
-- **Rofi** (`colors-rofi.rasi`): `main-bg: {background}E6;` (hex + alpha suffix)
+- **Rofi** (`colors-rofi.rasi`): palette variables only, like `bg: {background}B3;` (hex + alpha suffix). `base.rasi` imports it and holds the shared panel styling, and `launcher.rasi` (the `config.rasi` theme), `clipboard.rasi`, and `emoji.rasi` import `base.rasi`
 
 App stylesheets import the generated theme file (e.g., `@import "theme.css"`) then reference the `@define-color` variables.
 

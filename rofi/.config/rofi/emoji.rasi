@@ -1,85 +1,34 @@
+/* Emoji picker (Super+.): large glyphs in a 10x8 grid. */
+
 configuration {
     font: "JetBrainsMono Nerd Font 28";
 }
 
-* {
-    background:                  #040407FF;
-    foreground:                  #ddcde4FF;
-    selected:                    #7984D0FF;
-    text:                        @foreground;
-    shade-shadow:                white / 6%;
-    shade-bg:                    white / 12%;
-    shade-border:                white / 24%;
-}
-
-window {
-    transparency:                "real";
-    location:                    center;
-    anchor:                      center;
-    width:                       800px;
-    background-color:            black / 35%;
-    border:                      0px;
-    border-radius:               0px;
-}
-
-mainbox {
-    children:                    [ "inputbar", "listview" ];
-    background-color:            transparent;
-    spacing:                     16px;
-    margin:                      0px;
-    padding:                     24px;
-}
+@import "base.rasi"
 
 inputbar {
-    children:                    [ "entry" ];
-    border-radius:               12px;
-    background-color:            @shade-bg;
-    text-color:                  @text;
-    padding:                     10px;
+    children: [ "entry" ];
 }
 
 entry {
-    background-color:            transparent;
-    text-color:                  inherit;
-    cursor:                      text;
-    placeholder:                 "Search emoji...";
-    placeholder-color:           white / 30%;
+    placeholder: "Search emoji...";
 }
 
 listview {
-    columns:                     10;
-    lines:                       8;
-    fixed-height:                true;
-    fixed-columns:               true;
-    dynamic:                     false;
-    flow:                        horizontal;
-    scrollbar:                   false;
-    background-color:            transparent;
-    text-color:                  @text;
-    spacing:                     0px;
+    columns:       10;
+    lines:         8;
+    flow:          horizontal;
+    fixed-columns: true;
 }
 
 element {
-    background-color:            transparent;
-    text-color:                  @text;
-    padding:                     6px;
-    border-radius:               12px;
-}
-
-element selected.normal {
-    background-color:            @shade-bg;
-    text-color:                  white;
-    border:                      1px solid;
-    border-color:                @selected;
+    padding: 6px;
 }
 
 element-icon {
-    enabled:                     false;
+    enabled: false;
 }
 
 element-text {
-    background-color:            transparent;
-    text-color:                  inherit;
-    vertical-align:              0.5;
-    horizontal-align:            0.5;
+    horizontal-align: 0.5;
 }

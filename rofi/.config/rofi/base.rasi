@@ -1,0 +1,61 @@
+/* Shared look for every wraith rofi menu: a translucent centered panel,
+ * a rounded search field, and an accent outline on the selected entry.
+ * Colors come from theme.rasi, which wraith regenerates from the wallpaper. */
+
+@import "theme.rasi"
+
+* {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    transparency:     "real";
+    location:         center;
+    width:            800px;
+    background-color: @bg;
+}
+
+mainbox {
+    padding:  24px;
+    spacing:  16px;
+}
+
+inputbar {
+    padding:          10px 14px;
+    spacing:          10px;
+    border-radius:    12px;
+    background-color: @surface-hi;
+}
+
+entry {
+    cursor:            text;
+    placeholder-color: @hint;
+}
+
+listview {
+    scrollbar:    false;
+    fixed-height: true;
+}
+
+element {
+    cursor:        pointer;
+    border:        1px solid;
+    border-color:  transparent;
+    border-radius: 12px;
+}
+
+element selected.normal {
+    background-color: @surface-hi;
+    border-color:     @accent;
+}
+
+element-text {
+    text-color:     inherit;
+    vertical-align: 0.5;
+    cursor:         inherit;
+}
+
+element-icon {
+    cursor: inherit;
+}

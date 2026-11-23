@@ -1,0 +1,77 @@
+/* App launcher and window switcher (Super+Space, Super+Tab):
+ * a 4x4 icon grid with Apps / Windows / Run tabs underneath. */
+
+configuration {
+    modi:                "drun,window,run";
+    show-icons:          true;
+    icon-theme:          "Papirus";
+    font:                "JetBrainsMono Nerd Font 8";
+    display-drun:        "Apps";
+    display-window:      "Windows";
+    display-run:         "Run";
+    drun-display-format: "{name}";
+    window-format:       "{w} · {c} · {t}";
+}
+
+@import "base.rasi"
+
+mainbox {
+    children: [ "inputbar", "message", "listview", "mode-switcher" ];
+}
+
+listview {
+    columns:       4;
+    lines:         4;
+    cycle:         true;
+    fixed-columns: true;
+}
+
+element {
+    orientation: vertical;
+    padding:     20px 12px;
+    spacing:     10px;
+}
+
+element normal.active,
+element selected.active {
+    background-color: @ok;
+    text-color:       @bg;
+}
+
+element normal.urgent,
+element selected.urgent {
+    background-color: @alert;
+    text-color:       @fg;
+}
+
+element-icon {
+    size: 48px;
+}
+
+element-text {
+    horizontal-align: 0.5;
+}
+
+message {
+    padding:          16px;
+    border-radius:    12px;
+    background-color: @surface;
+}
+
+mode-switcher {
+    spacing: 12px;
+}
+
+button {
+    padding:          8px 0;
+    cursor:           pointer;
+    border:           1px solid;
+    border-color:     transparent;
+    border-radius:    12px;
+    background-color: @surface;
+}
+
+button selected {
+    background-color: @surface-hi;
+    border-color:     @accent;
+}
