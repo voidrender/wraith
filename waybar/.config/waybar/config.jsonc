@@ -27,7 +27,7 @@
   },
   "group/pill#right2": {
     "orientation": "inherit",
-    "modules": ["privacy", "battery", "network", "custom/updates"]
+    "modules": ["battery", "network", "custom/updates", "privacy"]
   },
   "group/pill#clock": {
     "orientation": "inherit",
