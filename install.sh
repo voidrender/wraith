@@ -48,13 +48,9 @@ PACMAN_DEPS=(
     # Runtime — file manager
     nautilus
     # Runtime — core tools
-    less
-    fastfetch
     pacman-contrib       # checkupdates
     # Runtime — script dependencies
     brightnessctl
-    ddcutil
-    i2c-tools
     grim
     slurp
     wl-clipboard
