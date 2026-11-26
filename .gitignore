@@ -22,9 +22,9 @@ hypr/.config/hypr/cursor.conf
 hypr/.config/hypr/user.conf
 hypr/.config/hypr/user-vars.conf
 
-# Binaries installed to ~/.local/bin
-scripts/.local/bin/wraith
-scripts/.local/bin/claude
+# Anything else installed to ~/.local/bin
+scripts/.local/bin/*
+!scripts/.local/bin/wr-*.sh
 
 # The old wallpapers package, which stowed ~/Pictures
 /wallpapers/
