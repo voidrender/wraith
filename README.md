@@ -213,6 +213,13 @@ cargo build --release --manifest-path tui/Cargo.toml
 cargo test --manifest-path tui/Cargo.toml
 ```
 
+CI also runs clippy and shellcheck, and fails on any warning. Run them before opening a pull request:
+
+```bash
+cargo clippy --manifest-path tui/Cargo.toml --all-targets -- -D warnings
+shellcheck install.sh scripts/.local/bin/*.sh
+```
+
 Repository layout:
 
 ```
