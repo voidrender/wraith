@@ -19,6 +19,14 @@ It ships as two pieces:
 - **The `wraith` binary**, a Rust CLI and TUI that runs the theme pipeline and manages wallpapers, light/dark mode, and cursor themes.
 - **A set of dotfiles** for Hyprland and the apps around it, installed with GNU Stow so they stay under version control.
 
+## Demo
+
+https://github.com/user-attachments/assets/288dc431-4b61-4000-956d-39bb9c6fd51d
+
+Switching wallpapers from the `wraith` TUI. Waybar, the window borders, and the TUI itself take on each wallpaper's palette.
+
+Wallpapers: [Green nebula with stars in deep space](https://unsplash.com/illustrations/green-nebula-with-stars-in-deep-space-JzAvCzl14rY) by [Dihumichi](https://unsplash.com/@dihumichi) and [Wavy orange and dark purple abstract background](https://unsplash.com/illustrations/wavy-orange-and-dark-purple-abstract-background-2MB8KwRBYF4) by [Simple Wallpapers](https://unsplash.com/@simple_wallpapers), both under the [Unsplash License](https://unsplash.com/license).
+
 ## Requirements
 
 - An Arch-based distro. The installer uses `pacman`.
