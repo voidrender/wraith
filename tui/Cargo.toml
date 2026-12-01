@@ -16,7 +16,7 @@ dirs = "6"
 toml = "0.8"
 anyhow = "1"
 rand = "0.9"
-wail = { git = "https://github.com/voidrender/wail", rev = "dd3c80bcfca1c020d9de483b2a02707abf751c9b" }
+wail = "0.1.0"
 
 [dev-dependencies]
 tempfile = "3"
