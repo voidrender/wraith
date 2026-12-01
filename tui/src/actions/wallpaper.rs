@@ -16,12 +16,7 @@ pub fn scan_wallpapers(config: &Config) -> Result<Vec<PathBuf>> {
         .filter(|p| {
             p.extension()
                 .and_then(|ext| ext.to_str())
-                .map(|ext| {
-                    matches!(
-                        ext.to_lowercase().as_str(),
-                        "jpg" | "jpeg" | "png" | "webp" | "gif" | "bmp"
-                    )
-                })
+                .map(|ext| matches!(ext.to_lowercase().as_str(), "jpg" | "jpeg" | "png"))
                 .unwrap_or(false)
         })
         .collect();
@@ -124,7 +119,7 @@ mod tests {
         let tmp = TempDir::new().unwrap();
         fs::write(tmp.path().join("a.png"), b"").unwrap();
         fs::write(tmp.path().join("b.jpg"), b"").unwrap();
-        fs::write(tmp.path().join("c.webp"), b"").unwrap();
+        fs::write(tmp.path().join("c.jpeg"), b"").unwrap();
 
         let cfg = config_with_dir(tmp.path());
         let result = scan_wallpapers(&cfg).unwrap();
@@ -152,6 +147,21 @@ mod tests {
         let cfg = config_with_dir(tmp.path());
         let result = scan_wallpapers(&cfg).unwrap();
         assert_eq!(result.len(), 2);
+    }
+
+    #[test]
+    fn scan_skips_formats_wail_cannot_decode() {
+        let tmp = TempDir::new().unwrap();
+        for name in ["a.png", "b.webp", "c.gif", "d.bmp", "e.jpg"] {
+            fs::write(tmp.path().join(name), b"").unwrap();
+        }
+
+        let cfg = config_with_dir(tmp.path());
+        let result = scan_wallpapers(&cfg).unwrap();
+        assert_eq!(
+            result,
+            vec![tmp.path().join("a.png"), tmp.path().join("e.jpg")]
+        );
     }
 
     #[test]
