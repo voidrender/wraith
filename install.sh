@@ -432,10 +432,14 @@ if [[ ! -d "$BACKUP_DIR" ]]; then
     info "  Nothing to back up"
 fi
 
-# --- Unstow previous install ---
-info "Removing previous stow links..."
+# --- Unlink legacy packages and stale links ---
+# Current packages are not unstowed. Stow leaves correct links in place, so
+# the configs of running apps never disappear mid-install (Hyprland's
+# autoreload would otherwise fall into safe mode). prune_stale_links removes
+# links to files the repo no longer has.
+info "Removing old stow links..."
 cd "$WRAITH_DIR"
-for pkg in "${STOW_PACKAGES[@]}" "${LEGACY_PACKAGES[@]}"; do
+for pkg in "${LEGACY_PACKAGES[@]}"; do
     [[ -d "$pkg" ]] || continue
     stow -D "$pkg" -t "$HOME" 2>/dev/null || true
 done
