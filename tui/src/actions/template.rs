@@ -34,9 +34,7 @@ const MAPPINGS: &[TemplateMapping] = &[
 ];
 
 pub fn deploy_templates() -> Result<Vec<String>> {
-    let cache_dir = dirs::cache_dir()
-        .unwrap_or_else(|| PathBuf::from("/tmp"))
-        .join("wal");
+    let cache_dir = super::palette::cache_dir().unwrap_or_else(|| PathBuf::from("/tmp/wail"));
     let home = dirs::home_dir().context("Cannot determine home directory")?;
 
     let mut deployed = Vec::new();

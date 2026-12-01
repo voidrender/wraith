@@ -16,18 +16,26 @@ pub fn scan_wallpapers(config: &Config) -> Result<Vec<PathBuf>> {
         .filter(|p| {
             p.extension()
                 .and_then(|ext| ext.to_str())
-                .map(|ext| {
-                    matches!(
-                        ext.to_lowercase().as_str(),
-                        "jpg" | "jpeg" | "png" | "webp" | "gif" | "bmp"
-                    )
-                })
+                .map(|ext| matches!(ext.to_lowercase().as_str(), "jpg" | "jpeg" | "png"))
                 .unwrap_or(false)
         })
+        .filter(|p| has_png_or_jpeg_signature(p))
         .collect();
 
     files.sort();
     Ok(files)
+}
+
+/// Checks the file's first bytes, since a download saved as `.jpg` can be
+/// WebP or another format wail can't decode.
+fn has_png_or_jpeg_signature(path: &Path) -> bool {
+    let mut head = [0u8; 8];
+    let Ok(mut f) = std::fs::File::open(path) else {
+        return false;
+    };
+    let n = std::io::Read::read(&mut f, &mut head).unwrap_or(0);
+    let head = &head[..n];
+    head.starts_with(b"\x89PNG\r\n\x1a\n") || head.starts_with(b"\xff\xd8\xff")
 }
 
 pub fn set_wallpaper(path: &Path, config: &Config) -> Result<()> {
@@ -66,13 +74,11 @@ pub fn cycle_wallpaper(config: &Config, direction: CycleDirection) -> Result<Pat
 
     let next_idx = compute_cycle_index(current_idx, direction, wallpapers.len());
 
-    let path = &wallpapers[next_idx];
-    set_wallpaper(path, config)?;
-    Ok(path.clone())
+    Ok(wallpapers[next_idx].clone())
 }
 
 pub fn current_wallpaper() -> Option<PathBuf> {
-    let path = dirs::cache_dir()?.join("wal").join("colors.json");
+    let path = super::palette::cache_dir()?.join("colors.json");
     let contents = std::fs::read_to_string(path).ok()?;
     let json: serde_json::Value = serde_json::from_str(&contents).ok()?;
     json.get("wallpaper")?.as_str().map(PathBuf::from)
@@ -105,6 +111,9 @@ pub fn compute_cycle_index(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    const PNG: &[u8] = b"\x89PNG\r\n\x1a\n";
+    const JPEG: &[u8] = b"\xff\xd8\xff\xe0";
     use crate::config::{AwwwConfig, Config, CursorConfig};
     use std::fs;
     use tempfile::TempDir;
@@ -122,9 +131,9 @@ mod tests {
     #[test]
     fn scan_finds_images() {
         let tmp = TempDir::new().unwrap();
-        fs::write(tmp.path().join("a.png"), b"").unwrap();
-        fs::write(tmp.path().join("b.jpg"), b"").unwrap();
-        fs::write(tmp.path().join("c.webp"), b"").unwrap();
+        fs::write(tmp.path().join("a.png"), PNG).unwrap();
+        fs::write(tmp.path().join("b.jpg"), JPEG).unwrap();
+        fs::write(tmp.path().join("c.jpeg"), JPEG).unwrap();
 
         let cfg = config_with_dir(tmp.path());
         let result = scan_wallpapers(&cfg).unwrap();
@@ -134,7 +143,7 @@ mod tests {
     #[test]
     fn scan_ignores_non_images() {
         let tmp = TempDir::new().unwrap();
-        fs::write(tmp.path().join("a.png"), b"").unwrap();
+        fs::write(tmp.path().join("a.png"), PNG).unwrap();
         fs::write(tmp.path().join("readme.txt"), b"").unwrap();
         fs::write(tmp.path().join("script.sh"), b"").unwrap();
 
@@ -146,12 +155,42 @@ mod tests {
     #[test]
     fn scan_case_insensitive_extensions() {
         let tmp = TempDir::new().unwrap();
-        fs::write(tmp.path().join("a.PNG"), b"").unwrap();
-        fs::write(tmp.path().join("b.JpEg"), b"").unwrap();
+        fs::write(tmp.path().join("a.PNG"), PNG).unwrap();
+        fs::write(tmp.path().join("b.JpEg"), JPEG).unwrap();
 
         let cfg = config_with_dir(tmp.path());
         let result = scan_wallpapers(&cfg).unwrap();
         assert_eq!(result.len(), 2);
+    }
+
+    #[test]
+    fn scan_skips_formats_wail_cannot_decode() {
+        let tmp = TempDir::new().unwrap();
+        for name in ["a.png", "b.webp", "c.gif", "d.bmp", "e.jpg"] {
+            fs::write(tmp.path().join(name), PNG).unwrap();
+        }
+
+        let cfg = config_with_dir(tmp.path());
+        let result = scan_wallpapers(&cfg).unwrap();
+        assert_eq!(
+            result,
+            vec![tmp.path().join("a.png"), tmp.path().join("e.jpg")]
+        );
+    }
+
+    #[test]
+    fn scan_skips_files_whose_bytes_are_not_png_or_jpeg() {
+        let tmp = TempDir::new().unwrap();
+        fs::write(tmp.path().join("webp.jpg"), b"RIFF\x24\0\0\0WEBPVP8 ").unwrap();
+        fs::write(tmp.path().join("real.jpg"), b"\xff\xd8\xff\xe0\0\x10JFIF").unwrap();
+        fs::write(tmp.path().join("real.png"), b"\x89PNG\r\n\x1a\n\0\0").unwrap();
+
+        let cfg = config_with_dir(tmp.path());
+        let result = scan_wallpapers(&cfg).unwrap();
+        assert_eq!(
+            result,
+            vec![tmp.path().join("real.jpg"), tmp.path().join("real.png")]
+        );
     }
 
     #[test]
@@ -171,9 +210,9 @@ mod tests {
     #[test]
     fn scan_sorted_output() {
         let tmp = TempDir::new().unwrap();
-        fs::write(tmp.path().join("c.png"), b"").unwrap();
-        fs::write(tmp.path().join("a.png"), b"").unwrap();
-        fs::write(tmp.path().join("b.png"), b"").unwrap();
+        fs::write(tmp.path().join("c.png"), PNG).unwrap();
+        fs::write(tmp.path().join("a.png"), PNG).unwrap();
+        fs::write(tmp.path().join("b.png"), PNG).unwrap();
 
         let cfg = config_with_dir(tmp.path());
         let result = scan_wallpapers(&cfg).unwrap();
