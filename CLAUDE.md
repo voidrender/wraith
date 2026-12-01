@@ -38,7 +38,7 @@ wraith/hypr/.config/hypr/hyprland.lua   →  ~/.config/hypr/hyprland.lua
 wraith/waybar/.config/waybar/style.css  →  ~/.config/waybar/style.css
 ```
 
-Stow packages: `hypr`, `waybar`, `ghostty`, `rofi`, `swaync`, `wlogout`, `wal`, `scripts`
+Stow packages: `hypr`, `waybar`, `ghostty`, `rofi`, `swaync`, `wlogout`, `wail`, `scripts`
 
 Always stow with `--no-folding`. Without it, stow links a whole directory when the target doesn't exist yet, so files other programs write to `~/.local/bin` or `~/.config/hypr` end up inside the repo. `install.sh` unfolds links left by older installs and moves untracked files back into real directories. `~/Pictures/wallpapers` is created with `mkdir`, not stowed.
 
@@ -54,9 +54,9 @@ The install script seeds all three from `hypr/.config/hypr/examples/`.
 ```
 Wallpaper image
   → actions/palette.rs runs the wail crate in-process (PNG/JPEG only) and writes
-    colors.json, colors, sequences to ~/.cache/wal/, plus sequences to open terminals
-  → templates in wal/.config/wal/templates/ are rendered into ~/.cache/wal/
-  → deploy_templates() copies rendered files from ~/.cache/wal/ to app configs:
+    colors.json, colors, sequences to ~/.cache/wail/, plus sequences to open terminals
+  → templates in wail/.config/wail/templates/ (installed to ~/.config/wail/templates/) are rendered into ~/.cache/wail/
+  → deploy_templates() copies rendered files from ~/.cache/wail/ to app configs:
       colors-hyprland.lua   →  ~/.config/hypr/colors.lua
       colors-waybar.css     →  ~/.config/waybar/theme.css
       colors-ghostty.conf   →  ~/.config/ghostty/theme.ghostty
@@ -82,7 +82,7 @@ App stylesheets import the generated theme file (e.g., `@import "theme.css"`) th
 SwayNC (0.12+, GTK4) uses a modular CSS import chain:
 ```
 style.css
-  → @import "../../.cache/wal/colors-swaync.css"   (generated color variables)
+  → @import "../../.cache/wail/colors-swaync.css"   (generated color variables)
   → @import "palette.css"                            (semantic colors, radii, base rules)
   → @import "notifications.css"                      (notification cards, popup + panel)
   → @import "control-center.css"                     (panel shell, notification groups)
@@ -98,8 +98,8 @@ In `config.json`, swaync runs every widget command as `/bin/sh -c "<cmd>"` throu
 - `main.rs` — CLI parsing (clap), pipeline orchestration, delegates to `app::run()` for TUI mode
 - `app.rs` — `AppState` state machine with `Tab` enum (Wallpaper, Theme, Reload, Settings)
 - `config.rs` — `Config` struct, TOML serialization, loaded from `~/.config/wraith/config.toml`
-- `theme.rs` — Parses `~/.cache/wal/colors.json` into `TuiTheme` for ratatui rendering; falls back to Catppuccin
-- `actions/` — `wallpaper.rs` (awww), `palette.rs` (wail palette + ~/.cache/wal outputs), `template.rs` (deploy), `reload.rs` (signal apps), `cursor.rs` (XCursor theme detection + apply), `systemd.rs` (random-wallpaper timer)
+- `theme.rs` — Parses `~/.cache/wail/colors.json` into `TuiTheme` for ratatui rendering; falls back to Catppuccin
+- `actions/` — `wallpaper.rs` (awww), `palette.rs` (wail palette + ~/.cache/wail outputs), `template.rs` (deploy), `reload.rs` (signal apps), `cursor.rs` (XCursor theme detection + apply), `systemd.rs` (random-wallpaper timer)
 - `ui/` — Tab renderers: `wallpaper_tab.rs`, `theme_tab.rs`, `reload_tab.rs`, `settings_tab.rs`, `layout.rs` (logo, tabs, status, footer)
 
 ### Cursor Theme Pipeline

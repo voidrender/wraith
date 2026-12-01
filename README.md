@@ -168,11 +168,11 @@ Hyprland --verify-config -c ~/.config/hypr/hyprland.lua
 ## How theming works
 
 ```
-wallpaper ─▶ awww ─▶ wail ─▶ ~/.cache/wal/colors-* ─▶ app configs ─▶ reload
+wallpaper ─▶ awww ─▶ wail ─▶ ~/.cache/wail/colors-* ─▶ app configs ─▶ reload
 ```
 
 1. awww sets the wallpaper with the configured transition.
-2. Wraith builds a palette from the image with wail and renders each template in `wal/.config/wal/templates/` into `~/.cache/wal/`. Wallpapers must be PNG or JPEG.
+2. Wraith builds a palette from the image with wail and renders each template in `wail/.config/wail/templates/` into `~/.cache/wail/`. Wallpapers must be PNG or JPEG.
 3. Wraith copies the rendered files into each app's config directory.
 4. Wraith signals each running app to reload.
 
@@ -238,7 +238,7 @@ ghostty/      Ghostty config
 rofi/         Rofi config
 swaync/       SwayNC config
 wlogout/      Logout menu
-wal/          color templates
+wail/         color templates
 scripts/      wr-* helper scripts
 install.sh    Installer
 ```
