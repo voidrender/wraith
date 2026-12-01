@@ -6,7 +6,7 @@ BACKUP_DIR="$HOME/.config/wraith-backup-$(date +%Y%m%d-%H%M%S)"
 
 STOW_PACKAGES=(hypr waybar ghostty rofi swaync wlogout scripts wail)
 # Packages earlier versions stowed. They are only unlinked now.
-LEGACY_PACKAGES=(wallpapers)
+LEGACY_PACKAGES=(wallpapers wal)
 BACKUP_DIRS=(.config/hypr .config/waybar .config/ghostty .config/rofi .config/swaync .config/wlogout .config/wail/templates)
 # Back up every helper script this repo installs, so the list can't go stale.
 for script in "$WRAITH_DIR"/scripts/.local/bin/wr-*.sh; do
@@ -93,8 +93,9 @@ unfold_links() {
 # newer wraith deleted or moved.
 prune_stale_links() {
     local pkg rel link
-    # .config/wal/templates held the links of the old pywal-era wal package.
-    local -a rels=(Pictures/wallpapers .config/wal/templates)
+    # .config/wal and .config/wal/templates held the links of the old
+    # pywal-era wal package, folded or not.
+    local -a rels=(Pictures/wallpapers .config/wal .config/wal/templates)
     for pkg in "${STOW_PACKAGES[@]}"; do
         while IFS= read -r -d '' rel; do
             rels+=("${rel#"$WRAITH_DIR/$pkg/"}")
