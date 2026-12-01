@@ -35,9 +35,7 @@ impl Generated {
     /// skipped.
     pub fn write(&self) -> Result<Vec<String>> {
         let out = cache_dir().context("Cannot determine cache directory")?;
-        let templates = dirs::config_dir()
-            .context("Cannot determine config directory")?
-            .join("wal/templates");
+        let templates = templates_dir().context("Cannot determine config directory")?;
         let warnings = write_outputs(&self.palette, &self.wallpaper, &out, &templates)?;
         write_terminals(
             Path::new("/dev/pts"),
@@ -52,6 +50,12 @@ impl Generated {
 /// live. This matches the wail CLI's default output directory.
 pub fn cache_dir() -> Option<PathBuf> {
     Some(dirs::cache_dir()?.join("wail"))
+}
+
+/// The template directory the `wail` stow package installs, which is also
+/// the wail CLI's default.
+fn templates_dir() -> Option<PathBuf> {
+    Some(dirs::config_dir()?.join("wail/templates"))
 }
 
 /// `colors.json` and `{wallpaper}` store the path as text, so it must be
@@ -266,7 +270,7 @@ mod tests {
     #[test]
     fn repo_templates_render_cleanly() {
         let out = TempDir::new().unwrap();
-        let tpl = Path::new(env!("CARGO_MANIFEST_DIR")).join("../wal/.config/wal/templates");
+        let tpl = Path::new(env!("CARGO_MANIFEST_DIR")).join("../wail/.config/wail/templates");
         let w = write_outputs(&sample(), Path::new(WP), out.path(), &tpl).unwrap();
         assert!(w.is_empty(), "{w:?}");
         for name in [
@@ -318,6 +322,14 @@ mod tests {
         assert_eq!(
             cache_dir().unwrap(),
             dirs::cache_dir().unwrap().join("wail")
+        );
+    }
+
+    #[test]
+    fn templates_dir_is_wails_own() {
+        assert_eq!(
+            templates_dir().unwrap(),
+            dirs::config_dir().unwrap().join("wail/templates")
         );
     }
 
