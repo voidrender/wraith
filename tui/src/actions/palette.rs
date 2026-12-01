@@ -47,15 +47,16 @@ impl Generated {
 }
 
 /// Where `colors.json`, `colors`, `sequences` and the rendered templates
-/// live. This matches the wail CLI's default output directory.
+/// live. It stays under $HOME even when XDG_CACHE_HOME is set, because the
+/// SwayNC stylesheet imports it by a path relative to ~/.config/swaync.
 pub fn cache_dir() -> Option<PathBuf> {
-    Some(dirs::cache_dir()?.join("wail"))
+    Some(dirs::home_dir()?.join(".cache/wail"))
 }
 
-/// The template directory the `wail` stow package installs, which is also
-/// the wail CLI's default.
+/// The template directory the `wail` stow package installs. install.sh
+/// stows into $HOME, so this ignores XDG_CONFIG_HOME.
 fn templates_dir() -> Option<PathBuf> {
-    Some(dirs::config_dir()?.join("wail/templates"))
+    Some(dirs::home_dir()?.join(".config/wail/templates"))
 }
 
 /// `colors.json` and `{wallpaper}` store the path as text, so it must be
@@ -317,20 +318,20 @@ mod tests {
         assert!(fs::read(dir.path().join("3")).unwrap().is_empty());
     }
 
+    /// install.sh stows into ~/.config and SwayNC imports ~/.cache/wail by a
+    /// relative path, so both dirs stay under $HOME whatever XDG says. One
+    /// test sets both variables so no other test sees them changed.
     #[test]
-    fn cache_dir_is_wails_own() {
-        assert_eq!(
-            cache_dir().unwrap(),
-            dirs::cache_dir().unwrap().join("wail")
-        );
-    }
-
-    #[test]
-    fn templates_dir_is_wails_own() {
-        assert_eq!(
-            templates_dir().unwrap(),
-            dirs::config_dir().unwrap().join("wail/templates")
-        );
+    fn dirs_ignore_xdg_overrides() {
+        std::env::set_var("XDG_CONFIG_HOME", "/xdg-elsewhere/config");
+        std::env::set_var("XDG_CACHE_HOME", "/xdg-elsewhere/cache");
+        let home = dirs::home_dir().unwrap();
+        let cache = cache_dir();
+        let templates = templates_dir();
+        std::env::remove_var("XDG_CONFIG_HOME");
+        std::env::remove_var("XDG_CACHE_HOME");
+        assert_eq!(cache.unwrap(), home.join(".cache/wail"));
+        assert_eq!(templates.unwrap(), home.join(".config/wail/templates"));
     }
 
     #[test]
