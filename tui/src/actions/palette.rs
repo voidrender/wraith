@@ -80,8 +80,10 @@ fn write_outputs(
     write_atomic(&out.join("colors"), &palette.colors_file())?;
     write_atomic(&out.join("sequences"), &palette.sequences())?;
 
-    let Ok(entries) = fs::read_dir(templates) else {
-        return Ok(Vec::new());
+    let entries = match fs::read_dir(templates) {
+        Ok(entries) => entries,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) => return Ok(vec![format!("{}: {e}", templates.display())]),
     };
     let mut paths: Vec<PathBuf> = entries.filter_map(|e| e.ok()).map(|e| e.path()).collect();
     paths.sort();
@@ -265,6 +267,18 @@ mod tests {
         )
         .unwrap();
         assert!(w.is_empty());
+        assert!(out.path().join("colors.json").exists());
+    }
+
+    #[test]
+    fn unreadable_template_dir_warns() {
+        let out = TempDir::new().unwrap();
+        let tpl = TempDir::new().unwrap();
+        let not_a_dir = tpl.path().join("templates");
+        fs::write(&not_a_dir, "").unwrap();
+        let w = write_outputs(&sample(), Path::new(WP), out.path(), &not_a_dir).unwrap();
+        assert_eq!(w.len(), 1, "{w:?}");
+        assert!(w[0].contains("templates"), "{w:?}");
         assert!(out.path().join("colors.json").exists());
     }
 
