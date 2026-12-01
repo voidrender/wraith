@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What is Wraith
 
-Wraith is a Hyprland theme manager that coordinates wallpaper selection, color palette generation, and application theming. Setting a wallpaper triggers: awww transition → wail palette generation → template deployment → app reload signals.
+Wraith is a Hyprland theme manager that coordinates wallpaper selection, color palette generation, and application theming. Setting a wallpaper triggers: wail palette generation → awww transition → template rendering and deployment → app reload signals. If wail can't decode the image, the pipeline stops before awww runs and the wallpaper doesn't change.
 
 ## Build and Test
 
@@ -53,8 +53,11 @@ The install script seeds all three from `hypr/.config/hypr/examples/`.
 
 ```
 Wallpaper image
-  → actions/palette.rs runs the wail crate in-process (PNG/JPEG only) and writes
-    colors.json, colors, sequences to ~/.cache/wail/, plus sequences to open terminals
+  → actions/palette.rs decodes it with the wail crate in-process (PNG/JPEG only) and
+    builds the palette. A decode error stops here, before the wallpaper changes
+  → awww sets the wallpaper
+  → palette.rs writes colors.json, colors, sequences to ~/.cache/wail/, plus sequences
+    to open terminals
   → templates in wail/.config/wail/templates/ (installed to ~/.config/wail/templates/) are rendered into ~/.cache/wail/
   → deploy_templates() copies rendered files from ~/.cache/wail/ to app configs:
       colors-hyprland.lua   →  ~/.config/hypr/colors.lua

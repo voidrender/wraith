@@ -168,13 +168,14 @@ Hyprland --verify-config -c ~/.config/hypr/hyprland.lua
 ## How theming works
 
 ```
-wallpaper ─▶ awww ─▶ wail ─▶ ~/.cache/wail/colors-* ─▶ app configs ─▶ reload
+wallpaper ─▶ wail ─▶ awww ─▶ ~/.cache/wail/colors-* ─▶ app configs ─▶ reload
 ```
 
-1. awww sets the wallpaper with the configured transition.
-2. Wraith builds a palette from the image with wail and renders each template in `wail/.config/wail/templates/` into `~/.cache/wail/`. Wallpapers must be PNG or JPEG.
-3. Wraith copies the rendered files into each app's config directory.
-4. Wraith signals each running app to reload.
+1. Wraith builds a palette from the image with wail. Wallpapers must be PNG or JPEG. If wail can't decode the image, wraith reports the error and stops, and the wallpaper doesn't change.
+2. awww sets the wallpaper with the configured transition.
+3. Wraith renders each template in `wail/.config/wail/templates/` into `~/.cache/wail/`.
+4. Wraith copies the rendered files into each app's config directory.
+5. Wraith signals each running app to reload.
 
 | App | Template | Written to | Reload |
 |---|---|---|---|
