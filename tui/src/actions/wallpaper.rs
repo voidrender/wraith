@@ -61,9 +61,7 @@ pub fn cycle_wallpaper(config: &Config, direction: CycleDirection) -> Result<Pat
 
     let next_idx = compute_cycle_index(current_idx, direction, wallpapers.len());
 
-    let path = &wallpapers[next_idx];
-    set_wallpaper(path, config)?;
-    Ok(path.clone())
+    Ok(wallpapers[next_idx].clone())
 }
 
 pub fn current_wallpaper() -> Option<PathBuf> {

@@ -84,11 +84,13 @@ fn main() -> Result<()> {
 }
 
 fn run_apply_pipeline(path: &Path, config: &Config) -> Result<()> {
+    println!("Generating colors...");
+    let generated = palette::Generated::build(path, config.light_mode)?;
+
     println!("Setting wallpaper: {}", path.display());
     wallpaper::set_wallpaper(path, config)?;
 
-    println!("Generating colors...");
-    for skipped in palette::generate_colors(path, config.light_mode)? {
+    for skipped in generated.write()? {
         println!("  skipped {}", skipped);
     }
 

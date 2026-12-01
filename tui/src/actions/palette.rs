@@ -9,31 +9,44 @@ const MAX_DIM: u32 = 256;
 const O_NONBLOCK: i32 = 0o4000;
 const O_NOCTTY: i32 = 0o400;
 
-/// Generates a palette from `wallpaper` and writes pywal's files to
-/// `~/.cache/wal`. Returns one warning per template that was skipped.
-pub fn generate_colors(wallpaper: &Path, light_mode: bool) -> Result<Vec<String>> {
-    let wallpaper = resolve_wallpaper(wallpaper)?;
-    let image = wail::decode_file(&wallpaper, MAX_DIM)
-        .map_err(|e| anyhow!("{}: {e}", wallpaper.display()))?;
-    let options = Options {
-        mode: if light_mode { Mode::Light } else { Mode::Dark },
-        order: SlotOrder::Wallpaper,
-    };
-    let palette = wail::generate(&image, &options);
+/// A palette generated from a wallpaper but not yet written. Callers build it
+/// before setting the wallpaper, so an image wail can't decode leaves the
+/// desktop unchanged.
+pub struct Generated {
+    wallpaper: PathBuf,
+    palette: Palette,
+}
 
-    let out = dirs::cache_dir()
-        .context("Cannot determine cache directory")?
-        .join("wal");
-    let templates = dirs::config_dir()
-        .context("Cannot determine config directory")?
-        .join("wal/templates");
-    let warnings = write_outputs(&palette, &wallpaper, &out, &templates)?;
-    write_terminals(
-        Path::new("/dev/pts"),
-        current_uid(),
-        palette.sequences().as_bytes(),
-    );
-    Ok(warnings)
+impl Generated {
+    pub fn build(wallpaper: &Path, light_mode: bool) -> Result<Self> {
+        let wallpaper = resolve_wallpaper(wallpaper)?;
+        let image = wail::decode_file(&wallpaper, MAX_DIM)
+            .map_err(|e| anyhow!("{}: {e}", wallpaper.display()))?;
+        let options = Options {
+            mode: if light_mode { Mode::Light } else { Mode::Dark },
+            order: SlotOrder::Wallpaper,
+        };
+        let palette = wail::generate(&image, &options);
+        Ok(Self { wallpaper, palette })
+    }
+
+    /// Writes pywal's files to `~/.cache/wal` and sends the escape sequences
+    /// to open terminals. Returns one warning per template that was skipped.
+    pub fn write(&self) -> Result<Vec<String>> {
+        let out = dirs::cache_dir()
+            .context("Cannot determine cache directory")?
+            .join("wal");
+        let templates = dirs::config_dir()
+            .context("Cannot determine config directory")?
+            .join("wal/templates");
+        let warnings = write_outputs(&self.palette, &self.wallpaper, &out, &templates)?;
+        write_terminals(
+            Path::new("/dev/pts"),
+            current_uid(),
+            self.palette.sequences().as_bytes(),
+        );
+        Ok(warnings)
+    }
 }
 
 /// `colors.json` and `{wallpaper}` store the path as text, so it must be
@@ -293,6 +306,14 @@ mod tests {
         fs::write(dir.path().join("3"), "").unwrap();
         write_terminals(dir.path(), current_uid().wrapping_add(1), b"seq");
         assert!(fs::read(dir.path().join("3")).unwrap().is_empty());
+    }
+
+    #[test]
+    fn build_rejects_webp_named_jpg() {
+        let dir = TempDir::new().unwrap();
+        let path = dir.path().join("fake.jpg");
+        fs::write(&path, b"RIFF\x24\0\0\0WEBPVP8 \x18\0\0\0").unwrap();
+        assert!(Generated::build(&path, false).is_err());
     }
 
     #[test]

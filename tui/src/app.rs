@@ -261,12 +261,20 @@ impl AppState {
             .map(|n| n.to_string_lossy().to_string())
             .unwrap_or_default();
 
+        let generated = match palette::Generated::build(&path, self.light_mode) {
+            Ok(g) => g,
+            Err(e) => {
+                self.status = format!("Color generation failed: {}", e);
+                return;
+            }
+        };
+
         if let Err(e) = wallpaper::set_wallpaper(&path, &self.config) {
             self.status = format!("awww failed: {}", e);
             return;
         }
 
-        let skipped = match palette::generate_colors(&path, self.light_mode) {
+        let skipped = match generated.write() {
             Ok(skipped) => skipped,
             Err(e) => {
                 self.status = format!("Color generation failed: {}", e);
@@ -405,7 +413,8 @@ impl AppState {
             }
             KeyCode::Char('r') => {
                 if let Some(current) = wallpaper::current_wallpaper() {
-                    let skipped = match palette::generate_colors(&current, self.light_mode) {
+                    let generated = palette::Generated::build(&current, self.light_mode);
+                    let skipped = match generated.and_then(|g| g.write()) {
                         Ok(skipped) => skipped,
                         Err(e) => {
                             self.status = format!("Regenerate failed: {}", e);
