@@ -41,9 +41,8 @@ pub struct PywalColorMap {
 
 impl PywalColors {
     pub fn cache_path() -> PathBuf {
-        dirs::cache_dir()
-            .unwrap_or_else(|| PathBuf::from("/tmp"))
-            .join("wal")
+        crate::actions::palette::cache_dir()
+            .unwrap_or_else(|| PathBuf::from("/tmp/wail"))
             .join("colors.json")
     }
 

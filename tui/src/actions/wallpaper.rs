@@ -78,7 +78,7 @@ pub fn cycle_wallpaper(config: &Config, direction: CycleDirection) -> Result<Pat
 }
 
 pub fn current_wallpaper() -> Option<PathBuf> {
-    let path = dirs::cache_dir()?.join("wal").join("colors.json");
+    let path = super::palette::cache_dir()?.join("colors.json");
     let contents = std::fs::read_to_string(path).ok()?;
     let json: serde_json::Value = serde_json::from_str(&contents).ok()?;
     json.get("wallpaper")?.as_str().map(PathBuf::from)

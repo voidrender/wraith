@@ -30,12 +30,11 @@ impl Generated {
         Ok(Self { wallpaper, palette })
     }
 
-    /// Writes pywal's files to `~/.cache/wal` and sends the escape sequences
-    /// to open terminals. Returns one warning per template that was skipped.
+    /// Writes the palette files to `~/.cache/wail` and sends the escape
+    /// sequences to open terminals. Returns one warning per template that was
+    /// skipped.
     pub fn write(&self) -> Result<Vec<String>> {
-        let out = dirs::cache_dir()
-            .context("Cannot determine cache directory")?
-            .join("wal");
+        let out = cache_dir().context("Cannot determine cache directory")?;
         let templates = dirs::config_dir()
             .context("Cannot determine config directory")?
             .join("wal/templates");
@@ -47,6 +46,12 @@ impl Generated {
         );
         Ok(warnings)
     }
+}
+
+/// Where `colors.json`, `colors`, `sequences` and the rendered templates
+/// live. This matches the wail CLI's default output directory.
+pub fn cache_dir() -> Option<PathBuf> {
+    Some(dirs::cache_dir()?.join("wail"))
 }
 
 /// `colors.json` and `{wallpaper}` store the path as text, so it must be
@@ -306,6 +311,14 @@ mod tests {
         fs::write(dir.path().join("3"), "").unwrap();
         write_terminals(dir.path(), current_uid().wrapping_add(1), b"seq");
         assert!(fs::read(dir.path().join("3")).unwrap().is_empty());
+    }
+
+    #[test]
+    fn cache_dir_is_wails_own() {
+        assert_eq!(
+            cache_dir().unwrap(),
+            dirs::cache_dir().unwrap().join("wail")
+        );
     }
 
     #[test]
