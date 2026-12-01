@@ -12,7 +12,7 @@
 
 Wraith is a Hyprland desktop that themes itself from your wallpaper.
 
-Pick a wallpaper and wraith sets it with an animated transition, pulls a color palette out of it with pywal, writes that palette into Hyprland, Waybar, Ghostty, Rofi, SwayNC, and GTK4, then tells each app to reload. One keypress recolors the whole desktop.
+Pick a wallpaper and wraith sets it with an animated transition, pulls a color palette out of it with [wail](https://github.com/voidrender/wail), writes that palette into Hyprland, Waybar, Ghostty, Rofi, SwayNC, and GTK4, then tells each app to reload. One keypress recolors the whole desktop.
 
 It ships as two pieces:
 
@@ -33,7 +33,7 @@ Wallpapers: [Green nebula with stars in deep space](https://unsplash.com/illustr
 - [Hyprland](https://hyprland.org) 0.57 or newer. The config is written in Lua.
 - `paru` or `yay` for the AUR packages. Without one, the installer prints the list for you to install by hand.
 
-The installer pulls in everything else, including pywal, awww, Waybar, Ghostty, Rofi, SwayNC, wlogout, PipeWire, fonts, and the Papirus and Bibata icon and cursor themes. See `PACMAN_DEPS` and `AUR_DEPS` in [`install.sh`](install.sh) for the full list.
+The installer pulls in everything else, including awww, Waybar, Ghostty, Rofi, SwayNC, wlogout, PipeWire, fonts, and the Papirus and Bibata icon and cursor themes. See `PACMAN_DEPS` and `AUR_DEPS` in [`install.sh`](install.sh) for the full list.
 
 ## Install
 
@@ -168,11 +168,11 @@ Hyprland --verify-config -c ~/.config/hypr/hyprland.lua
 ## How theming works
 
 ```
-wallpaper ─▶ awww ─▶ wal ─▶ ~/.cache/wal/colors-* ─▶ app configs ─▶ reload
+wallpaper ─▶ awww ─▶ wail ─▶ ~/.cache/wal/colors-* ─▶ app configs ─▶ reload
 ```
 
 1. awww sets the wallpaper with the configured transition.
-2. pywal runs on the image and renders each template in `wal/.config/wal/templates/` into `~/.cache/wal/`.
+2. Wraith builds a palette from the image with wail and renders each template in `wal/.config/wal/templates/` into `~/.cache/wal/`. Wallpapers must be PNG or JPEG.
 3. Wraith copies the rendered files into each app's config directory.
 4. Wraith signals each running app to reload.
 
@@ -185,7 +185,7 @@ wallpaper ─▶ awww ─▶ wal ─▶ ~/.cache/wal/colors-* ─▶ app configs
 | Rofi | `colors-rofi.rasi` | `~/.config/rofi/theme.rasi` | next launch |
 | GTK4 | `colors-gtk4.css` | `~/.config/gtk-4.0/gtk.css` | next launch |
 
-Templates use pywal's placeholders: `{color0}` through `{color15}`, `{background}`, `{foreground}`, and `{cursor}`, plus `.rgb` and `.strip` variants. Because pywal fills them with Python's `str.format`, any literal brace in a template has to be doubled (`{{` and `}}`). To theme another app, add a `colors-<app>.<ext>` template and a matching entry in `tui/src/actions/template.rs`.
+Templates use pywal's placeholder syntax, which wail implements: `{color0}` through `{color15}`, `{background}`, `{foreground}`, and `{cursor}`, plus `.rgb` and `.strip` variants. Any literal brace in a template has to be doubled (`{{` and `}}`). If a template uses a placeholder wail doesn't support, wraith skips that template and names it in the status line. To theme another app, add a `colors-<app>.<ext>` template and a matching entry in `tui/src/actions/template.rs`.
 
 ## Helper scripts
 
@@ -238,7 +238,7 @@ ghostty/      Ghostty config
 rofi/         Rofi config
 swaync/       SwayNC config
 wlogout/      Logout menu
-wal/          pywal templates
+wal/          color templates
 scripts/      wr-* helper scripts
 install.sh    Installer
 ```

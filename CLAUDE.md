@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What is Wraith
 
-Wraith is a Hyprland theme manager that coordinates wallpaper selection, pywal color generation, and application theming. Setting a wallpaper triggers: awww transition → pywal palette extraction → Jinja2 template deployment → app reload signals.
+Wraith is a Hyprland theme manager that coordinates wallpaper selection, color palette generation, and application theming. Setting a wallpaper triggers: awww transition → wail palette generation → template deployment → app reload signals.
 
 ## Build and Test
 
@@ -53,8 +53,9 @@ The install script seeds all three from `hypr/.config/hypr/examples/`.
 
 ```
 Wallpaper image
-  → wal -i <image> [-l] -n -q -e        (pywal generates ~/.cache/wal/)
-  → Jinja2 templates in wal/.config/wal/templates/ are rendered by pywal
+  → actions/palette.rs runs the wail crate in-process (PNG/JPEG only) and writes
+    colors.json, colors, sequences to ~/.cache/wal/, plus sequences to open terminals
+  → templates in wal/.config/wal/templates/ are rendered into ~/.cache/wal/
   → deploy_templates() copies rendered files from ~/.cache/wal/ to app configs:
       colors-hyprland.lua   →  ~/.config/hypr/colors.lua
       colors-waybar.css     →  ~/.config/waybar/theme.css
@@ -67,9 +68,9 @@ Wallpaper image
 
 ### Template Variable System
 
-Pywal templates use `{color0}`–`{color15}`, `{background}`, `{foreground}`, `{cursor}`, and `.rgb`/`.strip` variants. Each app's template maps these to its native format:
+Templates use pywal's placeholder syntax as implemented by wail: `{color0}` to `{color15}`, `{background}`, `{foreground}`, `{cursor}`, and the `.rgb`/`.strip` variants (wail also supports `.rgba`, `.xrgba`, `.alpha`). wraith skips a template wail can't render and names it in the status line. `palette::tests::repo_templates_render_cleanly` renders every repo template. Each app's template maps these to its native format:
 
-- **Hyprland** (`colors-hyprland.lua`): returns a Lua table, `color4 = "rgb({color4.strip})"`. Literal Lua braces are doubled (`{{`/`}}`) because pywal uses Python `str.format`
+- **Hyprland** (`colors-hyprland.lua`): returns a Lua table, `color4 = "rgb({color4.strip})"`. Literal Lua braces are doubled (`{{`/`}}`) because the syntax follows Python `str.format`
 - **Waybar/SwayNC/GTK4** (`colors-*.css`): `@define-color` with `rgba({background.rgb}, 0.8)` for transparency
 - **Ghostty** (`colors-ghostty.conf`): `palette = 4={color4}`
 - **Rofi** (`colors-rofi.rasi`): palette variables only, like `bg: {background}B3;` (hex + alpha suffix). `base.rasi` imports it and holds the shared panel styling, and `launcher.rasi` (the `config.rasi` theme), `clipboard.rasi`, and `emoji.rasi` import `base.rasi`
@@ -81,14 +82,14 @@ App stylesheets import the generated theme file (e.g., `@import "theme.css"`) th
 SwayNC (0.12+, GTK4) uses a modular CSS import chain:
 ```
 style.css
-  → @import "../../.cache/wal/colors-swaync.css"   (pywal color variables)
+  → @import "../../.cache/wal/colors-swaync.css"   (generated color variables)
   → @import "palette.css"                            (semantic colors, radii, base rules)
   → @import "notifications.css"                      (notification cards, popup + panel)
   → @import "control-center.css"                     (panel shell, notification groups)
   → @import "widgets.css"                            (toggles, sliders, mpris, headers)
 ```
 
-`palette.css` maps the pywal colors to semantic names (`@accent`, `@card`, `@stroke`, `@urgent`, etc.). The other stylesheets use only those names. Don't reintroduce `* { all: unset }`: under GTK4 it strips the layout swaync relies on and makes popups and collapsed groups overlap. Card spacing lives in `.notification-background` padding.
+`palette.css` maps the generated colors to semantic names (`@accent`, `@card`, `@stroke`, `@urgent`, etc.). The other stylesheets use only those names. Don't reintroduce `* { all: unset }`: under GTK4 it strips the layout swaync relies on and makes popups and collapsed groups overlap. Card spacing lives in `.notification-background` padding.
 
 In `config.json`, swaync runs every widget command as `/bin/sh -c "<cmd>"` through `g_shell_parse_argv`. Commands must not contain double quotes and don't need their own `sh -c` wrapper. The `slider` widget also needs an explicit `max_limit`, because a missing value is read as 0 and clamps the slider to 0.
 
@@ -98,12 +99,12 @@ In `config.json`, swaync runs every widget command as `/bin/sh -c "<cmd>"` throu
 - `app.rs` — `AppState` state machine with `Tab` enum (Wallpaper, Theme, Reload, Settings)
 - `config.rs` — `Config` struct, TOML serialization, loaded from `~/.config/wraith/config.toml`
 - `theme.rs` — Parses `~/.cache/wal/colors.json` into `TuiTheme` for ratatui rendering; falls back to Catppuccin
-- `actions/` — `wallpaper.rs` (awww), `pywal.rs` (wal), `template.rs` (deploy), `reload.rs` (signal apps), `cursor.rs` (XCursor theme detection + apply), `systemd.rs` (random-wallpaper timer)
+- `actions/` — `wallpaper.rs` (awww), `palette.rs` (wail palette + ~/.cache/wal outputs), `template.rs` (deploy), `reload.rs` (signal apps), `cursor.rs` (XCursor theme detection + apply), `systemd.rs` (random-wallpaper timer)
 - `ui/` — Tab renderers: `wallpaper_tab.rs`, `theme_tab.rs`, `reload_tab.rs`, `settings_tab.rs`, `layout.rs` (logo, tabs, status, footer)
 
 ### Cursor Theme Pipeline
 
-Independent of the pywal color pipeline. `actions/cursor.rs` scans `/usr/share/icons`, `/usr/local/share/icons`, `~/.local/share/icons`, and `~/.icons` for directories containing a `cursors/` subdirectory (this check is what separates XCursor themes from plain icon themes like Papirus). Applying a cursor writes:
+Independent of the color pipeline. `actions/cursor.rs` scans `/usr/share/icons`, `/usr/local/share/icons`, `~/.local/share/icons`, and `~/.icons` for directories containing a `cursors/` subdirectory (this check is what separates XCursor themes from plain icon themes like Papirus). Applying a cursor writes:
 
 ```
 ~/.config/hypr/cursor.lua         (hl.env XCURSOR_THEME / XCURSOR_SIZE, loaded by hyprland.lua)
@@ -135,7 +136,7 @@ Their repo paths stay in `.gitignore` because installs from before `--no-folding
 ## Conventions
 
 - Helper scripts use `wr-` prefix and live in `scripts/.local/bin/`
-- Pywal template filenames use `colors-<app>.<ext>` pattern
+- Template filenames use `colors-<app>.<ext>` pattern
 - CSS stylesheets import a `theme.css` (or `colors-swaync.css`) for color variables, then define layout/styling separately
 - Hyprland config is Lua (hyprlang `.conf` is deprecated and breaks in 0.57). `hyprland.lua` `require`s modules (monitors, animations, keybindings, windowrules) and exposes a global `wraith` table (`mainMod`, `apps`, `colors`) to them. Optional files (colors, cursor, user, user-vars) load through a `pcall(require, ...)` helper so a missing file isn't an error
 - Validate Hyprland config changes with `Hyprland --verify-config -c hypr/.config/hypr/hyprland.lua`. `hyprctl dispatch` now takes Lua (e.g. `hyprctl dispatch 'hl.dsp.exit()'`)
