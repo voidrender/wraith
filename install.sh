@@ -270,7 +270,6 @@ PACMAN_DEPS=(
 )
 
 AUR_DEPS=(
-    python-pywal
     wlogout
     bibata-cursor-theme-bin
 )
