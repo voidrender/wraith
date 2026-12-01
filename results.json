@@ -1,0 +1,7562 @@
+[
+ {
+  "image": "~/Pictures/wallpapers/anime-retro-girl-wallhaven-yq5pwd.jpg",
+  "name": "anime-retro-girl-wallhaven-yq5pwd.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/anime-retro-girl-wallhaven-yq5pwd.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0C1015",
+    "foreground": "#eedfca",
+    "cursor": "#eedfca"
+   },
+   "colors": {
+    "color0": "#0C1015",
+    "color1": "#4A4340",
+    "color2": "#926449",
+    "color3": "#3E925C",
+    "color4": "#B29957",
+    "color5": "#B4A591",
+    "color6": "#D4B99D",
+    "color7": "#eedfca",
+    "color8": "#a69c8d",
+    "color9": "#4A4340",
+    "color10": "#926449",
+    "color11": "#3E925C",
+    "color12": "#B29957",
+    "color13": "#B4A591",
+    "color14": "#D4B99D",
+    "color15": "#eedfca"
+   },
+   "seconds": 0.9454587130021537
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/anime-retro-girl-wallhaven-yq5pwd.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0c121b",
+    "foreground": "#d9eced",
+    "cursor": "#d9eced"
+   },
+   "colors": {
+    "color0": "#0c121b",
+    "color1": "#34888c",
+    "color2": "#fbd7a3",
+    "color3": "#d9bb9d",
+    "color4": "#729622",
+    "color5": "#b09c83",
+    "color6": "#847d5b",
+    "color7": "#d9eced",
+    "color8": "#59616d",
+    "color9": "#44a1a6",
+    "color10": "#fff6e9",
+    "color11": "#f6d4b3",
+    "color12": "#88b130",
+    "color13": "#cbb598",
+    "color14": "#9d956f",
+    "color15": "#e6fafa"
+   },
+   "seconds": 0.06202524699983769
+  },
+  "pywal_stats": {
+   "accent_min": 1.9699331904262887,
+   "accents_below_4_5": 2,
+   "bright_min": 1.9699331904262887,
+   "fg": 14.577212671899964,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.5138198357762676,
+   "accents_below_4_5": 0,
+   "bright_min": 6.16680309540711,
+   "fg": 15.35929744025697,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-beach-wallhaven-9mzm21.jpg",
+  "name": "berserk-beach-wallhaven-9mzm21.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-beach-wallhaven-9mzm21.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0f0a0d",
+    "foreground": "#ede6cb",
+    "cursor": "#ede6cb"
+   },
+   "colors": {
+    "color0": "#0f0a0d",
+    "color1": "#A98A72",
+    "color2": "#DD9F6E",
+    "color3": "#717E82",
+    "color4": "#6C9C9D",
+    "color5": "#9FA195",
+    "color6": "#BBBEA6",
+    "color7": "#ede6cb",
+    "color8": "#a5a18e",
+    "color9": "#A98A72",
+    "color10": "#DD9F6E",
+    "color11": "#717E82",
+    "color12": "#6C9C9D",
+    "color13": "#9FA195",
+    "color14": "#BBBEA6",
+    "color15": "#ede6cb"
+   },
+   "seconds": 1.0563798109978961
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-beach-wallhaven-9mzm21.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#1b1218",
+    "foreground": "#f2e5da",
+    "cursor": "#f2e5da"
+   },
+   "colors": {
+    "color0": "#1b1218",
+    "color1": "#dfb084",
+    "color2": "#907a70",
+    "color3": "#e8e5a7",
+    "color4": "#d18460",
+    "color5": "#90beb2",
+    "color6": "#bfd3bc",
+    "color7": "#f2e5da",
+    "color8": "#6a5f66",
+    "color9": "#fdc897",
+    "color10": "#ab9186",
+    "color11": "#fffee0",
+    "color12": "#f19a71",
+    "color13": "#a5d9cb",
+    "color14": "#d7eed4",
+    "color15": "#fff3e8"
+   },
+   "seconds": 0.04240119899986894
+  },
+  "pywal_stats": {
+   "accent_min": 4.683159116268573,
+   "accents_below_4_5": 0,
+   "bright_min": 4.683159116268573,
+   "fg": 15.690851470546278,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.5394546529842925,
+   "accents_below_4_5": 0,
+   "bright_min": 6.216436791440628,
+   "fg": 14.826268151185026,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-casca-wallhaven-6o5ly7.png",
+  "name": "berserk-casca-wallhaven-6o5ly7.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-casca-wallhaven-6o5ly7.png",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#f5f5f5",
+    "cursor": "#f5f5f5"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#999999",
+    "color2": "#A7A7A7",
+    "color3": "#B7B7B7",
+    "color4": "#CFCFCF",
+    "color5": "#E7E7E7",
+    "color6": "#F4F4F4",
+    "color7": "#f5f5f5",
+    "color8": "#ababab",
+    "color9": "#999999",
+    "color10": "#A7A7A7",
+    "color11": "#B7B7B7",
+    "color12": "#CFCFCF",
+    "color13": "#E7E7E7",
+    "color14": "#F4F4F4",
+    "color15": "#f5f5f5"
+   },
+   "seconds": 4.0542023929992865
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-casca-wallhaven-6o5ly7.png",
+   "alpha": "100",
+   "special": {
+    "background": "#151515",
+    "foreground": "#e8e8e8",
+    "cursor": "#e8e8e8"
+   },
+   "colors": {
+    "color0": "#151515",
+    "color1": "#7e7f7e",
+    "color2": "#919191",
+    "color3": "#a4a4a4",
+    "color4": "#b7b7b7",
+    "color5": "#cacaca",
+    "color6": "#dedede",
+    "color7": "#e8e8e8",
+    "color8": "#636363",
+    "color9": "#979797",
+    "color10": "#a9a9a9",
+    "color11": "#bdbdbd",
+    "color12": "#d0d0d0",
+    "color13": "#e4e4e4",
+    "color14": "#f8f8f8",
+    "color15": "#f5f5f5"
+   },
+   "seconds": 0.050309026999457274
+  },
+  "pywal_stats": {
+   "accent_min": 7.3709355625018365,
+   "accents_below_4_5": 0,
+   "bright_min": 7.3709355625018365,
+   "fg": 19.261973035868383,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.542810705466012,
+   "accents_below_4_5": 0,
+   "bright_min": 6.251738682266334,
+   "fg": 14.903768415179904,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-guts-bw-wallhaven-pow9e3.png",
+  "name": "berserk-guts-bw-wallhaven-pow9e3.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-guts-bw-wallhaven-pow9e3.png",
+   "alpha": "100",
+   "special": {
+    "background": "#121619",
+    "foreground": "#dad5c8",
+    "cursor": "#dad5c8"
+   },
+   "colors": {
+    "color0": "#121619",
+    "color1": "#7F8074",
+    "color2": "#8A887A",
+    "color3": "#999585",
+    "color4": "#A5A08D",
+    "color5": "#B3AB96",
+    "color6": "#C1B79E",
+    "color7": "#dad5c8",
+    "color8": "#98958c",
+    "color9": "#7F8074",
+    "color10": "#8A887A",
+    "color11": "#999585",
+    "color12": "#A5A08D",
+    "color13": "#B3AB96",
+    "color14": "#C1B79E",
+    "color15": "#dad5c8"
+   },
+   "seconds": 7.87450417600121
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-guts-bw-wallhaven-pow9e3.png",
+   "alpha": "100",
+   "special": {
+    "background": "#10171a",
+    "foreground": "#e8e9e0",
+    "cursor": "#e8e9e0"
+   },
+   "colors": {
+    "color0": "#10171a",
+    "color1": "#7f8078",
+    "color2": "#91928a",
+    "color3": "#a4a49c",
+    "color4": "#b6b7af",
+    "color5": "#cacac2",
+    "color6": "#ddded5",
+    "color7": "#e8e9e0",
+    "color8": "#5c6568",
+    "color9": "#97988f",
+    "color10": "#aaaaa1",
+    "color11": "#bdbdb4",
+    "color12": "#d0d1c7",
+    "color13": "#e4e4db",
+    "color14": "#f8f8ee",
+    "color15": "#f5f6ed"
+   },
+   "seconds": 0.32979280399740674
+  },
+  "pywal_stats": {
+   "accent_min": 4.540641014517308,
+   "accents_below_4_5": 0,
+   "bright_min": 4.540641014517308,
+   "fg": 12.414510820372616,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.537522452315091,
+   "accents_below_4_5": 0,
+   "bright_min": 6.212807079281457,
+   "fg": 14.802063999495251,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-guts-schierke-wallhaven-vpg798.jpg",
+  "name": "berserk-guts-schierke-wallhaven-vpg798.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-guts-schierke-wallhaven-vpg798.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0d0d14",
+    "foreground": "#eae3de",
+    "cursor": "#eae3de"
+   },
+   "colors": {
+    "color0": "#0d0d14",
+    "color1": "#7F7E86",
+    "color2": "#A7A19C",
+    "color3": "#C8B7AD",
+    "color4": "#D3C9B7",
+    "color5": "#B9BDC2",
+    "color6": "#D5D0C8",
+    "color7": "#eae3de",
+    "color8": "#a39e9b",
+    "color9": "#7F7E86",
+    "color10": "#A7A19C",
+    "color11": "#C8B7AD",
+    "color12": "#D3C9B7",
+    "color13": "#B9BDC2",
+    "color14": "#D5D0C8",
+    "color15": "#eae3de"
+   },
+   "seconds": 1.0957024169983924
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-guts-schierke-wallhaven-vpg798.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#17141d",
+    "foreground": "#ede6e2",
+    "cursor": "#ede6e2"
+   },
+   "colors": {
+    "color0": "#17141d",
+    "color1": "#847d7a",
+    "color2": "#968f8c",
+    "color3": "#a8a29e",
+    "color4": "#bbb5b1",
+    "color5": "#cfc8c4",
+    "color6": "#e3dcd8",
+    "color7": "#ede6e2",
+    "color8": "#64616c",
+    "color9": "#9c9591",
+    "color10": "#afa8a4",
+    "color11": "#c2bab6",
+    "color12": "#d5ceca",
+    "color13": "#e9e2dd",
+    "color14": "#fef6f2",
+    "color15": "#fbf3f0"
+   },
+   "seconds": 0.05994106299840496
+  },
+  "pywal_stats": {
+   "accent_min": 4.822151658697259,
+   "accents_below_4_5": 0,
+   "bright_min": 4.822151658697259,
+   "fg": 15.248108399221664,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.501317234381371,
+   "accents_below_4_5": 0,
+   "bright_min": 6.169822253909796,
+   "fg": 14.743806664304062,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-schierke-wallhaven-lqdqoq.jpg",
+  "name": "berserk-schierke-wallhaven-lqdqoq.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-schierke-wallhaven-lqdqoq.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#020202",
+    "foreground": "#e7e7e6",
+    "cursor": "#e7e7e6"
+   },
+   "colors": {
+    "color0": "#020202",
+    "color1": "#7F8080",
+    "color2": "#8F8F8F",
+    "color3": "#9FA09F",
+    "color4": "#AFB0AF",
+    "color5": "#BFC0BF",
+    "color6": "#CFCFCF",
+    "color7": "#e7e7e6",
+    "color8": "#a1a1a1",
+    "color9": "#7F8080",
+    "color10": "#8F8F8F",
+    "color11": "#9FA09F",
+    "color12": "#AFB0AF",
+    "color13": "#BFC0BF",
+    "color14": "#CFCFCF",
+    "color15": "#e7e7e6"
+   },
+   "seconds": 1.145038194998051
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-schierke-wallhaven-lqdqoq.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#e8e8e8",
+    "cursor": "#e8e8e8"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#747574",
+    "color2": "#878787",
+    "color3": "#999999",
+    "color4": "#acacab",
+    "color5": "#bfbfbf",
+    "color6": "#d2d2d2",
+    "color7": "#e8e8e8",
+    "color8": "#5a5a5a",
+    "color9": "#8c8c8c",
+    "color10": "#9f9f9f",
+    "color11": "#b2b2b2",
+    "color12": "#c5c5c5",
+    "color13": "#d9d9d9",
+    "color14": "#ecedec",
+    "color15": "#f5f5f5"
+   },
+   "seconds": 0.07218060599916498
+  },
+  "pywal_stats": {
+   "accent_min": 5.238179187199094,
+   "accents_below_4_5": 0,
+   "bright_min": 5.238179187199094,
+   "fg": 16.76721257422858,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.539307513452043,
+   "accents_below_4_5": 0,
+   "bright_min": 6.245013150593924,
+   "fg": 17.13904515338503,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-schierke-wallhaven-n6zy9l.jpg",
+  "name": "berserk-schierke-wallhaven-n6zy9l.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-schierke-wallhaven-n6zy9l.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#010101",
+    "foreground": "#e6e7e6",
+    "cursor": "#e6e7e6"
+   },
+   "colors": {
+    "color0": "#010101",
+    "color1": "#7F8081",
+    "color2": "#8F9090",
+    "color3": "#9FA0A0",
+    "color4": "#AEAEAE",
+    "color5": "#BFC0BF",
+    "color6": "#CFD0CF",
+    "color7": "#e6e7e6",
+    "color8": "#a1a1a1",
+    "color9": "#7F8081",
+    "color10": "#8F9090",
+    "color11": "#9FA0A0",
+    "color12": "#AEAEAE",
+    "color13": "#BFC0BF",
+    "color14": "#CFD0CF",
+    "color15": "#e6e7e6"
+   },
+   "seconds": 1.3761456690008345
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-schierke-wallhaven-n6zy9l.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#e8e8e8",
+    "cursor": "#e8e8e8"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#747574",
+    "color2": "#878787",
+    "color3": "#999999",
+    "color4": "#abacab",
+    "color5": "#bfbfbf",
+    "color6": "#d2d2d2",
+    "color7": "#e8e8e8",
+    "color8": "#5a5a5a",
+    "color9": "#8c8c8c",
+    "color10": "#9f9f9f",
+    "color11": "#b2b2b2",
+    "color12": "#c5c5c5",
+    "color13": "#d8d8d8",
+    "color14": "#ecedec",
+    "color15": "#f5f5f5"
+   },
+   "seconds": 0.09126972000012756
+  },
+  "pywal_stats": {
+   "accent_min": 5.275047223128564,
+   "accents_below_4_5": 0,
+   "bright_min": 5.275047223128564,
+   "fg": 16.83539867714644,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.539307513452043,
+   "accents_below_4_5": 0,
+   "bright_min": 6.245013150593924,
+   "fg": 17.13904515338503,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-wallhaven-l3zyd2.jpg",
+  "name": "berserk-wallhaven-l3zyd2.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-wallhaven-l3zyd2.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0A1770",
+    "foreground": "#cfdde7",
+    "cursor": "#cfdde7"
+   },
+   "colors": {
+    "color0": "#0A1770",
+    "color1": "#2D53A8",
+    "color2": "#3159A6",
+    "color3": "#4A4A99",
+    "color4": "#515BA4",
+    "color5": "#89669C",
+    "color6": "#64A3D2",
+    "color7": "#cfdde7",
+    "color8": "#909aa1",
+    "color9": "#2D53A8",
+    "color10": "#3159A6",
+    "color11": "#4A4A99",
+    "color12": "#515BA4",
+    "color13": "#89669C",
+    "color14": "#64A3D2",
+    "color15": "#cfdde7"
+   },
+   "seconds": 1.5089738759998
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-wallhaven-l3zyd2.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0e1528",
+    "foreground": "#e2e8f6",
+    "cursor": "#e2e8f6"
+   },
+   "colors": {
+    "color0": "#0e1528",
+    "color1": "#577bd9",
+    "color2": "#9dd0e3",
+    "color3": "#70a6d1",
+    "color4": "#dce2e7",
+    "color5": "#b260b3",
+    "color6": "#ce5a51",
+    "color7": "#e2e8f6",
+    "color8": "#59637a",
+    "color9": "#6992fd",
+    "color10": "#b5ebff",
+    "color11": "#83c0f0",
+    "color12": "#f9fcff",
+    "color13": "#d074d2",
+    "color14": "#f06d63",
+    "color15": "#f1f5ff"
+   },
+   "seconds": 0.05053575200145133
+  },
+  "pywal_stats": {
+   "accent_min": 1.9940068401680031,
+   "accents_below_4_5": 5,
+   "bright_min": 1.9940068401680031,
+   "fg": 11.062639783309205,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.500898863661846,
+   "accents_below_4_5": 0,
+   "bright_min": 6.115172671647665,
+   "fg": 14.791174832603904,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-wallhaven-vppv3l.png",
+  "name": "berserk-wallhaven-vppv3l.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-wallhaven-vppv3l.png",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#bcafa5",
+    "cursor": "#bcafa5"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#52453B",
+    "color2": "#7A4731",
+    "color3": "#433D40",
+    "color4": "#5D524B",
+    "color5": "#823D29",
+    "color6": "#844A33",
+    "color7": "#bcafa5",
+    "color8": "#837a73",
+    "color9": "#52453B",
+    "color10": "#7A4731",
+    "color11": "#433D40",
+    "color12": "#5D524B",
+    "color13": "#823D29",
+    "color14": "#844A33",
+    "color15": "#bcafa5"
+   },
+   "seconds": 1.9690825680008857
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-wallhaven-vppv3l.png",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#e8e7e7",
+    "cursor": "#e8e7e7"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#757474",
+    "color2": "#878685",
+    "color3": "#999898",
+    "color4": "#ababaa",
+    "color5": "#bebebd",
+    "color6": "#d2d1d1",
+    "color7": "#e8e7e7",
+    "color8": "#5a5a5a",
+    "color9": "#8c8b8b",
+    "color10": "#9f9e9e",
+    "color11": "#b2b1b1",
+    "color12": "#c5c4c4",
+    "color13": "#d8d7d7",
+    "color14": "#ecebeb",
+    "color15": "#f6f5f4"
+   },
+   "seconds": 0.09112291400015238
+  },
+  "pywal_stats": {
+   "accent_min": 1.980188832545751,
+   "accents_below_4_5": 6,
+   "bright_min": 1.980188832545751,
+   "fg": 9.813584588718669,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.506728857530544,
+   "accents_below_4_5": 0,
+   "bright_min": 6.180953363625559,
+   "fg": 17.01543091786057,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-witch-tree-wallhaven-1qdk61.jpg",
+  "name": "berserk-witch-tree-wallhaven-1qdk61.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-witch-tree-wallhaven-1qdk61.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0e1316",
+    "foreground": "#e9e1d2",
+    "cursor": "#e9e1d2"
+   },
+   "colors": {
+    "color0": "#0e1316",
+    "color1": "#979585",
+    "color2": "#AEA995",
+    "color3": "#B1AB97",
+    "color4": "#C1B79E",
+    "color5": "#C5BCA4",
+    "color6": "#D4C6AB",
+    "color7": "#e9e1d2",
+    "color8": "#a39d93",
+    "color9": "#979585",
+    "color10": "#AEA995",
+    "color11": "#B1AB97",
+    "color12": "#C1B79E",
+    "color13": "#C5BCA4",
+    "color14": "#D4C6AB",
+    "color15": "#e9e1d2"
+   },
+   "seconds": 2.7602124470031413
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-witch-tree-wallhaven-1qdk61.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#18160d",
+    "foreground": "#ece8d9",
+    "cursor": "#ece8d9"
+   },
+   "colors": {
+    "color0": "#18160d",
+    "color1": "#837f71",
+    "color2": "#959183",
+    "color3": "#a8a396",
+    "color4": "#bab6a8",
+    "color5": "#cec9bb",
+    "color6": "#e1ddce",
+    "color7": "#ece8d9",
+    "color8": "#656358",
+    "color9": "#9b9788",
+    "color10": "#aea99a",
+    "color11": "#c1bcad",
+    "color12": "#d5d0c0",
+    "color13": "#e8e3d3",
+    "color14": "#fcf7e7",
+    "color15": "#faf5e6"
+   },
+   "seconds": 0.10793436799940537
+  },
+  "pywal_stats": {
+   "accent_min": 6.189682164144636,
+   "accents_below_4_5": 0,
+   "bright_min": 6.189682164144636,
+   "fg": 14.389659249683536,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.518887102251738,
+   "accents_below_4_5": 0,
+   "bright_min": 6.189224896332316,
+   "fg": 14.758470454261793,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/bloodborne-doll-and-hunter-wallhaven-4dmvlm.jpg",
+  "name": "bloodborne-doll-and-hunter-wallhaven-4dmvlm.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-doll-and-hunter-wallhaven-4dmvlm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0d0d0c",
+    "foreground": "#bfc9cb",
+    "cursor": "#bfc9cb"
+   },
+   "colors": {
+    "color0": "#0d0d0c",
+    "color1": "#4A5251",
+    "color2": "#58686D",
+    "color3": "#636966",
+    "color4": "#938968",
+    "color5": "#677A84",
+    "color6": "#758990",
+    "color7": "#bfc9cb",
+    "color8": "#858c8e",
+    "color9": "#4A5251",
+    "color10": "#58686D",
+    "color11": "#636966",
+    "color12": "#938968",
+    "color13": "#677A84",
+    "color14": "#758990",
+    "color15": "#bfc9cb"
+   },
+   "seconds": 1.033430005001719
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-doll-and-hunter-wallhaven-4dmvlm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#151414",
+    "foreground": "#e3eae7",
+    "cursor": "#e3eae7"
+   },
+   "colors": {
+    "color0": "#151414",
+    "color1": "#797f7d",
+    "color2": "#8b918f",
+    "color3": "#9da4a2",
+    "color4": "#b0b7b5",
+    "color5": "#c3cac8",
+    "color6": "#d7dedc",
+    "color7": "#e3eae7",
+    "color8": "#636261",
+    "color9": "#909795",
+    "color10": "#a2aaa8",
+    "color11": "#b6bdbb",
+    "color12": "#c9d0ce",
+    "color13": "#dde4e2",
+    "color14": "#f1f8f6",
+    "color15": "#f0f7f5"
+   },
+   "seconds": 0.014913568000338273
+  },
+  "pywal_stats": {
+   "accent_min": 2.4230771031443283,
+   "accents_below_4_5": 4,
+   "bright_min": 2.4230771031443283,
+   "fg": 11.511470187326438,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.504946183552004,
+   "accents_below_4_5": 0,
+   "bright_min": 6.170035955969948,
+   "fg": 15.051194277658674,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/bloodborne-eileen-wallhaven-kwerp6.jpg",
+  "name": "bloodborne-eileen-wallhaven-kwerp6.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-eileen-wallhaven-kwerp6.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0b100f",
+    "foreground": "#bbd1cf",
+    "cursor": "#bbd1cf"
+   },
+   "colors": {
+    "color0": "#0b100f",
+    "color1": "#A15458",
+    "color2": "#3E827A",
+    "color3": "#54827C",
+    "color4": "#428C85",
+    "color5": "#69938E",
+    "color6": "#679792",
+    "color7": "#bbd1cf",
+    "color8": "#829290",
+    "color9": "#A15458",
+    "color10": "#3E827A",
+    "color11": "#54827C",
+    "color12": "#428C85",
+    "color13": "#69938E",
+    "color14": "#679792",
+    "color15": "#bbd1cf"
+   },
+   "seconds": 0.9816489939985331
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-eileen-wallhaven-kwerp6.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0d1816",
+    "foreground": "#daecea",
+    "cursor": "#daecea"
+   },
+   "colors": {
+    "color0": "#0d1816",
+    "color1": "#5a8781",
+    "color2": "#78a5a1",
+    "color3": "#9cc4c2",
+    "color4": "#cee4e3",
+    "color5": "#af6d70",
+    "color6": "#66829b",
+    "color7": "#daecea",
+    "color8": "#596663",
+    "color9": "#6da09a",
+    "color10": "#8cbfbb",
+    "color11": "#b2dfdd",
+    "color12": "#e8fffe",
+    "color13": "#ce8285",
+    "color14": "#7b9ab7",
+    "color15": "#e7faf7"
+   },
+   "seconds": 0.024250239999673795
+  },
+  "pywal_stats": {
+   "accent_min": 3.5831830571555137,
+   "accents_below_4_5": 3,
+   "bright_min": 3.5831830571555137,
+   "fg": 11.99198161777422,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.500200218069079,
+   "accents_below_4_5": 0,
+   "bright_min": 6.163082558394647,
+   "fg": 14.807725800703341,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/bloodborne-wallhaven-g8o7ze.jpg",
+  "name": "bloodborne-wallhaven-g8o7ze.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-wallhaven-g8o7ze.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0c0b0b",
+    "foreground": "#b2aeaa",
+    "cursor": "#b2aeaa"
+   },
+   "colors": {
+    "color0": "#0c0b0b",
+    "color1": "#46423D",
+    "color2": "#64493D",
+    "color3": "#534E49",
+    "color4": "#645C54",
+    "color5": "#5F605B",
+    "color6": "#6C645B",
+    "color7": "#b2aeaa",
+    "color8": "#7c7976",
+    "color9": "#46423D",
+    "color10": "#64493D",
+    "color11": "#534E49",
+    "color12": "#645C54",
+    "color13": "#5F605B",
+    "color14": "#6C645B",
+    "color15": "#b2aeaa"
+   },
+   "seconds": 1.258831539998937
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-wallhaven-g8o7ze.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0f0c0d",
+    "foreground": "#ebe7e4",
+    "cursor": "#ebe7e4"
+   },
+   "colors": {
+    "color0": "#0f0c0d",
+    "color1": "#7c7977",
+    "color2": "#8e8b88",
+    "color3": "#a19d9b",
+    "color4": "#b3b0ad",
+    "color5": "#c6c3c0",
+    "color6": "#dad6d4",
+    "color7": "#ebe7e4",
+    "color8": "#615d5f",
+    "color9": "#94908e",
+    "color10": "#a7a3a0",
+    "color11": "#bab6b3",
+    "color12": "#cdc9c6",
+    "color13": "#e1ddda",
+    "color14": "#f5f0ee",
+    "color15": "#f8f4f2"
+   },
+   "seconds": 0.036436051999771735
+  },
+  "pywal_stats": {
+   "accent_min": 1.9723129339618892,
+   "accents_below_4_5": 6,
+   "bright_min": 1.9723129339618892,
+   "fg": 8.918441550527424,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.503841331488414,
+   "accents_below_4_5": 0,
+   "bright_min": 6.154638052957253,
+   "fg": 15.836558265769215,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/cosmic-blue-2.png",
+  "name": "cosmic-blue-2.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/cosmic-blue-2.png",
+   "alpha": "100",
+   "special": {
+    "background": "#091D2F",
+    "foreground": "#8fbde2",
+    "cursor": "#8fbde2"
+   },
+   "colors": {
+    "color0": "#091D2F",
+    "color1": "#2B4377",
+    "color2": "#18548E",
+    "color3": "#2C5191",
+    "color4": "#2365A6",
+    "color5": "#2B6AB1",
+    "color6": "#3179C6",
+    "color7": "#8fbde2",
+    "color8": "#64849e",
+    "color9": "#2B4377",
+    "color10": "#18548E",
+    "color11": "#2C5191",
+    "color12": "#2365A6",
+    "color13": "#2B6AB1",
+    "color14": "#3179C6",
+    "color15": "#8fbde2"
+   },
+   "seconds": 4.80756246799865
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/cosmic-blue-2.png",
+   "alpha": "100",
+   "special": {
+    "background": "#051725",
+    "foreground": "#e0e9f6",
+    "cursor": "#e0e9f6"
+   },
+   "colors": {
+    "color0": "#051725",
+    "color1": "#6d809c",
+    "color2": "#4081c9",
+    "color3": "#3da9f1",
+    "color4": "#8e7794",
+    "color5": "#9c7574",
+    "color6": "#988466",
+    "color7": "#e0e9f6",
+    "color8": "#506577",
+    "color9": "#8298b9",
+    "color10": "#509aeb",
+    "color11": "#70c2ff",
+    "color12": "#a78eaf",
+    "color13": "#b88b8b",
+    "color14": "#b39c7a",
+    "color15": "#eff6ff"
+   },
+   "seconds": 0.27813682299893117
+  },
+  "pywal_stats": {
+   "accent_min": 1.7681105796156713,
+   "accents_below_4_5": 6,
+   "bright_min": 1.7681105796156713,
+   "fg": 8.584411227721064,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.500643549441909,
+   "accents_below_4_5": 0,
+   "bright_min": 6.146728894034967,
+   "fg": 14.844168667122949,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/cosmic-blue-4.png",
+  "name": "cosmic-blue-4.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/cosmic-blue-4.png",
+   "alpha": "100",
+   "special": {
+    "background": "#03111E",
+    "foreground": "#9fdde9",
+    "cursor": "#9fdde9"
+   },
+   "colors": {
+    "color0": "#03111E",
+    "color1": "#125987",
+    "color2": "#176896",
+    "color3": "#1A78A6",
+    "color4": "#2379A2",
+    "color5": "#228BB5",
+    "color6": "#2FA6CA",
+    "color7": "#9fdde9",
+    "color8": "#6f9aa3",
+    "color9": "#125987",
+    "color10": "#176896",
+    "color11": "#1A78A6",
+    "color12": "#2379A2",
+    "color13": "#228BB5",
+    "color14": "#2FA6CA",
+    "color15": "#9fdde9"
+   },
+   "seconds": 2.3631743250007275
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/cosmic-blue-4.png",
+   "alpha": "100",
+   "special": {
+    "background": "#041524",
+    "foreground": "#dee9f5",
+    "cursor": "#dee9f5"
+   },
+   "colors": {
+    "color0": "#041524",
+    "color1": "#65809d",
+    "color2": "#299bc1",
+    "color3": "#45c1de",
+    "color4": "#6ce3f6",
+    "color5": "#8a7698",
+    "color6": "#9e7277",
+    "color7": "#dee9f5",
+    "color8": "#4f6476",
+    "color9": "#7998ba",
+    "color10": "#37b5e1",
+    "color11": "#51ddfd",
+    "color12": "#bcf5ff",
+    "color13": "#a38db3",
+    "color14": "#ba888e",
+    "color15": "#eef6ff"
+   },
+   "seconds": 0.18994046399893705
+  },
+  "pywal_stats": {
+   "accent_min": 2.54309758089785,
+   "accents_below_4_5": 4,
+   "bright_min": 2.54309758089785,
+   "fg": 12.68899143367706,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.504272682895988,
+   "accents_below_4_5": 0,
+   "bright_min": 6.151737028708372,
+   "fg": 15.01005888051138,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/dandadan-wallhaven-yxd17l.png",
+  "name": "dandadan-wallhaven-yxd17l.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/dandadan-wallhaven-yxd17l.png",
+   "alpha": "100",
+   "special": {
+    "background": "#1e0b0c",
+    "foreground": "#f4eae3",
+    "cursor": "#f4eae3"
+   },
+   "colors": {
+    "color0": "#1e0b0c",
+    "color1": "#EB3B9B",
+    "color2": "#E9609F",
+    "color3": "#6DBEE5",
+    "color4": "#E79DA1",
+    "color5": "#D6C4B6",
+    "color6": "#F7C6C9",
+    "color7": "#f4eae3",
+    "color8": "#aaa39e",
+    "color9": "#EB3B9B",
+    "color10": "#E9609F",
+    "color11": "#6DBEE5",
+    "color12": "#E79DA1",
+    "color13": "#D6C4B6",
+    "color14": "#F7C6C9",
+    "color15": "#f4eae3"
+   },
+   "seconds": 1.458922502999485
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/dandadan-wallhaven-yxd17l.png",
+   "alpha": "100",
+   "special": {
+    "background": "#240e11",
+    "foreground": "#f5e3e1",
+    "cursor": "#f5e3e1"
+   },
+   "colors": {
+    "color0": "#240e11",
+    "color1": "#ef322f",
+    "color2": "#f73f8f",
+    "color3": "#f1ddce",
+    "color4": "#e4929d",
+    "color5": "#e86669",
+    "color6": "#b16a72",
+    "color7": "#f5e3e1",
+    "color8": "#775b5d",
+    "color9": "#ff6458",
+    "color10": "#ff77a9",
+    "color11": "#fffbf8",
+    "color12": "#ffabb6",
+    "color13": "#ff8484",
+    "color14": "#cf7f88",
+    "color15": "#fff2f0"
+   },
+   "seconds": 0.27765647699925466
+  },
+  "pywal_stats": {
+   "accent_min": 5.0806789481394965,
+   "accents_below_4_5": 0,
+   "bright_min": 5.0806789481394965,
+   "fg": 15.991746306732365,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.5094065631441165,
+   "accents_below_4_5": 0,
+   "bright_min": 6.147309446906062,
+   "fg": 14.798008756074553,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/dark-souls-1-widescreen-v2.jpg",
+  "name": "dark-souls-1-widescreen-v2.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-1-widescreen-v2.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#121922",
+    "foreground": "#a9c8c8",
+    "cursor": "#a9c8c8"
+   },
+   "colors": {
+    "color0": "#121922",
+    "color1": "#3F6163",
+    "color2": "#466469",
+    "color3": "#57636A",
+    "color4": "#7A8C6C",
+    "color5": "#A4996D",
+    "color6": "#667686",
+    "color7": "#a9c8c8",
+    "color8": "#768c8c",
+    "color9": "#3F6163",
+    "color10": "#466469",
+    "color11": "#57636A",
+    "color12": "#7A8C6C",
+    "color13": "#A4996D",
+    "color14": "#667686",
+    "color15": "#a9c8c8"
+   },
+   "seconds": 0.6991926730006526
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-1-widescreen-v2.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0a1723",
+    "foreground": "#d9ecef",
+    "cursor": "#d9ecef"
+   },
+   "colors": {
+    "color0": "#0a1723",
+    "color1": "#668489",
+    "color2": "#9cc998",
+    "color3": "#94a88b",
+    "color4": "#d5b280",
+    "color5": "#e08e51",
+    "color6": "#828aa1",
+    "color7": "#d9ecef",
+    "color8": "#556573",
+    "color9": "#7a9da3",
+    "color10": "#b2e5ad",
+    "color11": "#abc2a1",
+    "color12": "#f3ca93",
+    "color13": "#ffa563",
+    "color14": "#99a3bd",
+    "color15": "#e7f9fc"
+   },
+   "seconds": 0.05088928600162035
+  },
+  "pywal_stats": {
+   "accent_min": 2.6108909118830845,
+   "accents_below_4_5": 4,
+   "bright_min": 2.6108909118830845,
+   "fg": 9.919211935502219,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.506799859347755,
+   "accents_below_4_5": 0,
+   "bright_min": 6.190359459611724,
+   "fg": 14.82660554694175,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/dark-souls-1-widescreen.jpg",
+  "name": "dark-souls-1-widescreen.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-1-widescreen.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#242a26",
+    "foreground": "#d1d9db",
+    "cursor": "#d1d9db"
+   },
+   "colors": {
+    "color0": "#242a26",
+    "color1": "#6E7B83",
+    "color2": "#738D91",
+    "color3": "#60C7BB",
+    "color4": "#919B9C",
+    "color5": "#ABB2B5",
+    "color6": "#B6C3AE",
+    "color7": "#d1d9db",
+    "color8": "#929799",
+    "color9": "#6E7B83",
+    "color10": "#738D91",
+    "color11": "#60C7BB",
+    "color12": "#919B9C",
+    "color13": "#ABB2B5",
+    "color14": "#B6C3AE",
+    "color15": "#d1d9db"
+   },
+   "seconds": 0.7889739159982128
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-1-widescreen.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0a181e",
+    "foreground": "#dcebee",
+    "cursor": "#dcebee"
+   },
+   "colors": {
+    "color0": "#0a181e",
+    "color1": "#748284",
+    "color2": "#869496",
+    "color3": "#99a6a9",
+    "color4": "#abb9bc",
+    "color5": "#becccf",
+    "color6": "#d1e0e3",
+    "color7": "#dcebee",
+    "color8": "#55666d",
+    "color9": "#8b9a9d",
+    "color10": "#9eadb0",
+    "color11": "#b0c0c3",
+    "color12": "#c3d3d6",
+    "color13": "#d7e7ea",
+    "color14": "#eafafe",
+    "color15": "#eaf8fb"
+   },
+   "seconds": 0.029728420999163063
+  },
+  "pywal_stats": {
+   "accent_min": 3.363522338987247,
+   "accents_below_4_5": 2,
+   "bright_min": 3.363522338987247,
+   "fg": 10.22118692253829,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.533089711027843,
+   "accents_below_4_5": 0,
+   "bright_min": 6.200511530278941,
+   "fg": 14.764661824888186,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/dark-souls-artorias-wallhaven-8ge2wo.jpg",
+  "name": "dark-souls-artorias-wallhaven-8ge2wo.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-artorias-wallhaven-8ge2wo.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0a0a0d",
+    "foreground": "#afbfe2",
+    "cursor": "#afbfe2"
+   },
+   "colors": {
+    "color0": "#0a0a0d",
+    "color1": "#4C556C",
+    "color2": "#505667",
+    "color3": "#65708E",
+    "color4": "#526AAF",
+    "color5": "#857D89",
+    "color6": "#7786A6",
+    "color7": "#afbfe2",
+    "color8": "#7a859e",
+    "color9": "#4C556C",
+    "color10": "#505667",
+    "color11": "#65708E",
+    "color12": "#526AAF",
+    "color13": "#857D89",
+    "color14": "#7786A6",
+    "color15": "#afbfe2"
+   },
+   "seconds": 0.4455064489993674
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-artorias-wallhaven-8ge2wo.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#13141a",
+    "foreground": "#e2e8f6",
+    "cursor": "#e2e8f6"
+   },
+   "colors": {
+    "color0": "#13141a",
+    "color1": "#797e8a",
+    "color2": "#8b909d",
+    "color3": "#9da2b0",
+    "color4": "#b0b5c2",
+    "color5": "#c3c8d6",
+    "color6": "#d6dcea",
+    "color7": "#e2e8f6",
+    "color8": "#606269",
+    "color9": "#9095a4",
+    "color10": "#a3a8b7",
+    "color11": "#b6bbca",
+    "color12": "#c8cede",
+    "color13": "#dce2f2",
+    "color14": "#f2f6ff",
+    "color15": "#f1f5ff"
+   },
+   "seconds": 0.025056783997570165
+  },
+  "pywal_stats": {
+   "accent_min": 2.6580838775549864,
+   "accents_below_4_5": 4,
+   "bright_min": 2.6580838775549864,
+   "fg": 10.707978803874678,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.519533995135139,
+   "accents_below_4_5": 0,
+   "bright_min": 6.144307813066268,
+   "fg": 14.971242006706476,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/elden-ring-journey.jpg",
+  "name": "elden-ring-journey.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/elden-ring-journey.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0c0609",
+    "foreground": "#dde3d9",
+    "cursor": "#dde3d9"
+   },
+   "colors": {
+    "color0": "#0c0609",
+    "color1": "#A09069",
+    "color2": "#DDC363",
+    "color3": "#798085",
+    "color4": "#ABADA0",
+    "color5": "#DCD9A9",
+    "color6": "#F6F0B2",
+    "color7": "#dde3d9",
+    "color8": "#9a9e97",
+    "color9": "#A09069",
+    "color10": "#DDC363",
+    "color11": "#798085",
+    "color12": "#ABADA0",
+    "color13": "#DCD9A9",
+    "color14": "#F6F0B2",
+    "color15": "#dde3d9"
+   },
+   "seconds": 0.9863938819980831
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/elden-ring-journey.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#150b10",
+    "foreground": "#eae9da",
+    "cursor": "#eae9da"
+   },
+   "colors": {
+    "color0": "#150b10",
+    "color1": "#eae4a6",
+    "color2": "#8a7674",
+    "color3": "#bda664",
+    "color4": "#dbc472",
+    "color5": "#b0f2d2",
+    "color6": "#b5ebff",
+    "color7": "#eae9da",
+    "color8": "#695b61",
+    "color9": "#fffde6",
+    "color10": "#a48d8b",
+    "color11": "#d9bf74",
+    "color12": "#f8de82",
+    "color13": "#f3fff9",
+    "color14": "#f7fdff",
+    "color15": "#f7f6e7"
+   },
+   "seconds": 0.07172697399801109
+  },
+  "pywal_stats": {
+   "accent_min": 5.010724627915286,
+   "accents_below_4_5": 0,
+   "bright_min": 5.010724627915286,
+   "fg": 15.363044891048881,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.529113359486167,
+   "accents_below_4_5": 0,
+   "bright_min": 6.218763904353589,
+   "fg": 15.789054294836466,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/elden-ring-love.jpg",
+  "name": "elden-ring-love.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/elden-ring-love.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#24211d",
+    "foreground": "#dec7a5",
+    "cursor": "#dec7a5"
+   },
+   "colors": {
+    "color0": "#24211d",
+    "color1": "#926937",
+    "color2": "#96734A",
+    "color3": "#758370",
+    "color4": "#BC883C",
+    "color5": "#C88A34",
+    "color6": "#B08C58",
+    "color7": "#dec7a5",
+    "color8": "#9b8b73",
+    "color9": "#926937",
+    "color10": "#96734A",
+    "color11": "#758370",
+    "color12": "#BC883C",
+    "color13": "#C88A34",
+    "color14": "#B08C58",
+    "color15": "#dec7a5"
+   },
+   "seconds": 0.3708140419985284
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/elden-ring-love.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#1f1309",
+    "foreground": "#f0e6da",
+    "cursor": "#f0e6da"
+   },
+   "colors": {
+    "color0": "#1f1309",
+    "color1": "#be8b47",
+    "color2": "#987957",
+    "color3": "#d1bb8d",
+    "color4": "#ede1b9",
+    "color5": "#7ea45f",
+    "color6": "#2daaa7",
+    "color7": "#f0e6da",
+    "color8": "#6f6054",
+    "color9": "#dca256",
+    "color10": "#b3906a",
+    "color11": "#edd5a0",
+    "color12": "#fffcf1",
+    "color13": "#93be70",
+    "color14": "#3bc6c2",
+    "color15": "#fef3e7"
+   },
+   "seconds": 0.029202173001976917
+  },
+  "pywal_stats": {
+   "accent_min": 3.280166876210606,
+   "accents_below_4_5": 3,
+   "bright_min": 3.280166876210606,
+   "fg": 9.782974869180157,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.507405585277014,
+   "accents_below_4_5": 0,
+   "bright_min": 6.157559527154933,
+   "fg": 14.745400516121634,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-fern-wallhaven-e8y51o.jpg",
+  "name": "frieren-fern-wallhaven-e8y51o.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-fern-wallhaven-e8y51o.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#11111f",
+    "foreground": "#dfe9f3",
+    "cursor": "#dfe9f3"
+   },
+   "colors": {
+    "color0": "#11111f",
+    "color1": "#4994F7",
+    "color2": "#5AA5F6",
+    "color3": "#6CAEFB",
+    "color4": "#C7A6B1",
+    "color5": "#97ABD5",
+    "color6": "#A5D1FB",
+    "color7": "#dfe9f3",
+    "color8": "#9ca3aa",
+    "color9": "#4994F7",
+    "color10": "#5AA5F6",
+    "color11": "#6CAEFB",
+    "color12": "#C7A6B1",
+    "color13": "#97ABD5",
+    "color14": "#A5D1FB",
+    "color15": "#dfe9f3"
+   },
+   "seconds": 1.0719814269978087
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-fern-wallhaven-e8y51o.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0a1627",
+    "foreground": "#e0e9f6",
+    "cursor": "#e0e9f6"
+   },
+   "colors": {
+    "color0": "#0a1627",
+    "color1": "#438df3",
+    "color2": "#63a9fb",
+    "color3": "#9dc8f7",
+    "color4": "#cae1f9",
+    "color5": "#c6569f",
+    "color6": "#95a2c5",
+    "color7": "#e0e9f6",
+    "color8": "#556479",
+    "color9": "#6aa8ff",
+    "color10": "#91c3ff",
+    "color11": "#c5e1ff",
+    "color12": "#f3f9ff",
+    "color13": "#e768ba",
+    "color14": "#acbae3",
+    "color15": "#eff6ff"
+   },
+   "seconds": 0.10680157000024337
+  },
+  "pywal_stats": {
+   "accent_min": 6.106370105619432,
+   "accents_below_4_5": 0,
+   "bright_min": 6.106370105619432,
+   "fg": 15.205002368406584,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.522957073104204,
+   "accents_below_4_5": 0,
+   "bright_min": 6.1254542404073895,
+   "fg": 14.828251016092374,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-field-wide-wallhaven-gpxo17.jpg",
+  "name": "frieren-field-wide-wallhaven-gpxo17.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-field-wide-wallhaven-gpxo17.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#393934",
+    "foreground": "#f5eddd",
+    "cursor": "#f5eddd"
+   },
+   "colors": {
+    "color0": "#393934",
+    "color1": "#D7B8A2",
+    "color2": "#BEC1B2",
+    "color3": "#D0C9B6",
+    "color4": "#EDD3A2",
+    "color5": "#EED5B9",
+    "color6": "#F0DBC3",
+    "color7": "#f5eddd",
+    "color8": "#aba59a",
+    "color9": "#D7B8A2",
+    "color10": "#BEC1B2",
+    "color11": "#D0C9B6",
+    "color12": "#EDD3A2",
+    "color13": "#EED5B9",
+    "color14": "#F0DBC3",
+    "color15": "#f5eddd"
+   },
+   "seconds": 0.8387295129978156
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-field-wide-wallhaven-gpxo17.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#16160c",
+    "foreground": "#efe7d9",
+    "cursor": "#efe7d9"
+   },
+   "colors": {
+    "color0": "#16160c",
+    "color1": "#f1debf",
+    "color2": "#c9bea5",
+    "color3": "#db9e78",
+    "color4": "#91826f",
+    "color5": "#c8e0c3",
+    "color6": "#beebee",
+    "color7": "#efe7d9",
+    "color8": "#636457",
+    "color9": "#fffbf4",
+    "color10": "#e4d7bb",
+    "color11": "#fab58a",
+    "color12": "#ab9a84",
+    "color13": "#e0fbdb",
+    "color14": "#f3feff",
+    "color15": "#fcf4e6"
+   },
+   "seconds": 0.060639473998890026
+  },
+  "pywal_stats": {
+   "accent_min": 6.22914691589959,
+   "accents_below_4_5": 0,
+   "bright_min": 6.22914691589959,
+   "fg": 9.973557755811541,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.874894097975307,
+   "accents_below_4_5": 0,
+   "bright_min": 6.660110396685377,
+   "fg": 14.81775242663622,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-grave-wallhaven-7pmgv9.jpg",
+  "name": "frieren-grave-wallhaven-7pmgv9.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-grave-wallhaven-7pmgv9.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#1d1b22",
+    "foreground": "#e3e1e7",
+    "cursor": "#e3e1e7"
+   },
+   "colors": {
+    "color0": "#1d1b22",
+    "color1": "#458FC7",
+    "color2": "#6299D2",
+    "color3": "#9A94AD",
+    "color4": "#D0B4BD",
+    "color5": "#9AAED5",
+    "color6": "#B0CEEA",
+    "color7": "#e3e1e7",
+    "color8": "#9e9da1",
+    "color9": "#458FC7",
+    "color10": "#6299D2",
+    "color11": "#9A94AD",
+    "color12": "#D0B4BD",
+    "color13": "#9AAED5",
+    "color14": "#B0CEEA",
+    "color15": "#e3e1e7"
+   },
+   "seconds": 1.2538653270021314
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-grave-wallhaven-7pmgv9.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0f1427",
+    "foreground": "#dee9f5",
+    "cursor": "#dee9f5"
+   },
+   "colors": {
+    "color0": "#0f1427",
+    "color1": "#3682cb",
+    "color2": "#5c9cd5",
+    "color3": "#92aed7",
+    "color4": "#737e9f",
+    "color5": "#d8d7e2",
+    "color6": "#cab7c2",
+    "color7": "#dee9f5",
+    "color8": "#5a6279",
+    "color9": "#469aed",
+    "color10": "#6eb6f6",
+    "color11": "#a8c8f6",
+    "color12": "#8995bb",
+    "color13": "#f2f1fe",
+    "color14": "#e5d0dd",
+    "color15": "#eef6ff"
+   },
+   "seconds": 0.2692815439986589
+  },
+  "pywal_stats": {
+   "accent_min": 4.875141751345626,
+   "accents_below_4_5": 0,
+   "bright_min": 4.875141751345626,
+   "fg": 13.140154850183471,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.533703699204563,
+   "accents_below_4_5": 0,
+   "bright_min": 6.158479193358384,
+   "fg": 14.856427846363566,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-green-wallhaven-6dxq67.png",
+  "name": "frieren-green-wallhaven-6dxq67.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-green-wallhaven-6dxq67.png",
+   "alpha": "100",
+   "special": {
+    "background": "#081618",
+    "foreground": "#c4cbc1",
+    "cursor": "#c4cbc1"
+   },
+   "colors": {
+    "color0": "#081618",
+    "color1": "#526E5D",
+    "color2": "#7D7870",
+    "color3": "#72853C",
+    "color4": "#6B8A6D",
+    "color5": "#8D9C70",
+    "color6": "#6F9D88",
+    "color7": "#c4cbc1",
+    "color8": "#898e87",
+    "color9": "#526E5D",
+    "color10": "#7D7870",
+    "color11": "#72853C",
+    "color12": "#6B8A6D",
+    "color13": "#8D9C70",
+    "color14": "#6F9D88",
+    "color15": "#c4cbc1"
+   },
+   "seconds": 3.0803518059983617
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-green-wallhaven-6dxq67.png",
+   "alpha": "100",
+   "special": {
+    "background": "#09181a",
+    "foreground": "#dbece6",
+    "cursor": "#dbece6"
+   },
+   "colors": {
+    "color0": "#09181a",
+    "color1": "#4e8a78",
+    "color2": "#869e79",
+    "color3": "#adb5a8",
+    "color4": "#cbcdcc",
+    "color5": "#52859f",
+    "color6": "#8179a6",
+    "color7": "#dbece6",
+    "color8": "#546668",
+    "color9": "#60a38f",
+    "color10": "#9db88e",
+    "color11": "#c5cec0",
+    "color12": "#e4e7e7",
+    "color13": "#649ebc",
+    "color14": "#9990c3",
+    "color15": "#e8faf4"
+   },
+   "seconds": 0.6974955020014022
+  },
+  "pywal_stats": {
+   "accent_min": 3.2919920670956913,
+   "accents_below_4_5": 2,
+   "bright_min": 3.2919920670956913,
+   "fg": 11.121691534253738,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.506123814673373,
+   "accents_below_4_5": 0,
+   "bright_min": 6.1630502199658,
+   "fg": 14.82289001511095,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-purple-wallhaven-gpl8d3.jpg",
+  "name": "frieren-purple-wallhaven-gpl8d3.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-purple-wallhaven-gpl8d3.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#040407",
+    "foreground": "#ddcde4",
+    "cursor": "#ddcde4"
+   },
+   "colors": {
+    "color0": "#040407",
+    "color1": "#5E5BA2",
+    "color2": "#716CCB",
+    "color3": "#9373BB",
+    "color4": "#7984D0",
+    "color5": "#C3A1B2",
+    "color6": "#A197DD",
+    "color7": "#ddcde4",
+    "color8": "#9a8f9f",
+    "color9": "#5E5BA2",
+    "color10": "#716CCB",
+    "color11": "#9373BB",
+    "color12": "#7984D0",
+    "color13": "#C3A1B2",
+    "color14": "#A197DD",
+    "color15": "#ddcde4"
+   },
+   "seconds": 1.9049129119994177
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-purple-wallhaven-gpl8d3.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#e6e6f5",
+    "cursor": "#e6e6f5"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#7571c5",
+    "color2": "#af9ade",
+    "color3": "#727389",
+    "color4": "#d48f8d",
+    "color5": "#e7c3c5",
+    "color6": "#c6d8fb",
+    "color7": "#e6e6f5",
+    "color8": "#5a5a5a",
+    "color9": "#8b88e7",
+    "color10": "#cab1fe",
+    "color11": "#8a8aa3",
+    "color12": "#f3a5a3",
+    "color13": "#ffdee0",
+    "color14": "#ebf2ff",
+    "color15": "#f3f4ff"
+   },
+   "seconds": 0.09014821299933828
+  },
+  "pywal_stats": {
+   "accent_min": 3.406891531068759,
+   "accents_below_4_5": 1,
+   "bright_min": 3.406891531068759,
+   "fg": 13.579647586707773,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.529003557638911,
+   "accents_below_4_5": 0,
+   "bright_min": 6.244915010447545,
+   "fg": 17.001839034001982,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-snow.png",
+  "name": "frieren-snow.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-snow.png",
+   "alpha": "100",
+   "special": {
+    "background": "#101319",
+    "foreground": "#e2e3ea",
+    "cursor": "#e2e3ea"
+   },
+   "colors": {
+    "color0": "#101319",
+    "color1": "#5F6E99",
+    "color2": "#7478C0",
+    "color3": "#748AB4",
+    "color4": "#9792A3",
+    "color5": "#9FA9D6",
+    "color6": "#C0C0D7",
+    "color7": "#e2e3ea",
+    "color8": "#9e9ea3",
+    "color9": "#5F6E99",
+    "color10": "#7478C0",
+    "color11": "#748AB4",
+    "color12": "#9792A3",
+    "color13": "#9FA9D6",
+    "color14": "#C0C0D7",
+    "color15": "#e2e3ea"
+   },
+   "seconds": 1.1320712209999328
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-snow.png",
+   "alpha": "100",
+   "special": {
+    "background": "#101620",
+    "foreground": "#dfe9f5",
+    "cursor": "#dfe9f5"
+   },
+   "colors": {
+    "color0": "#101620",
+    "color1": "#6381a5",
+    "color2": "#98a3d0",
+    "color3": "#e0e1e4",
+    "color4": "#907a76",
+    "color5": "#c3b5b7",
+    "color6": "#90759c",
+    "color7": "#dfe9f5",
+    "color8": "#5c6370",
+    "color9": "#7899c3",
+    "color10": "#afbcee",
+    "color11": "#fafcff",
+    "color12": "#aa918d",
+    "color13": "#deced1",
+    "color14": "#aa8cb8",
+    "color15": "#eff6ff"
+   },
+   "seconds": 0.11884249200011254
+  },
+  "pywal_stats": {
+   "accent_min": 3.698959968895839,
+   "accents_below_4_5": 1,
+   "bright_min": 3.698959968895839,
+   "fg": 14.531723742615686,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.500862267984872,
+   "accents_below_4_5": 0,
+   "bright_min": 6.170360566206612,
+   "fg": 14.781357358583634,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-stars-wallhaven-9deo51.jpg",
+  "name": "frieren-stars-wallhaven-9deo51.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-stars-wallhaven-9deo51.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0c0d19",
+    "foreground": "#e0e3ea",
+    "cursor": "#e0e3ea"
+   },
+   "colors": {
+    "color0": "#0c0d19",
+    "color1": "#7789A2",
+    "color2": "#739BC7",
+    "color3": "#8B98AE",
+    "color4": "#A0A1B0",
+    "color5": "#A6B0CA",
+    "color6": "#BAC1D3",
+    "color7": "#e0e3ea",
+    "color8": "#9c9ea3",
+    "color9": "#7789A2",
+    "color10": "#739BC7",
+    "color11": "#8B98AE",
+    "color12": "#A0A1B0",
+    "color13": "#A6B0CA",
+    "color14": "#BAC1D3",
+    "color15": "#e0e3ea"
+   },
+   "seconds": 3.9063560949980456
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-stars-wallhaven-9deo51.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0f1426",
+    "foreground": "#dfe9f5",
+    "cursor": "#dfe9f5"
+   },
+   "colors": {
+    "color0": "#0f1426",
+    "color1": "#6f8095",
+    "color2": "#979fb4",
+    "color3": "#bbc2d4",
+    "color4": "#dbe1ec",
+    "color5": "#a77071",
+    "color6": "#918298",
+    "color7": "#dfe9f5",
+    "color8": "#5a6278",
+    "color9": "#8598b0",
+    "color10": "#afb8d0",
+    "color11": "#d4dcf0",
+    "color12": "#f9fbff",
+    "color13": "#c58587",
+    "color14": "#aa99b3",
+    "color15": "#eff6ff"
+   },
+   "seconds": 0.09691420499802916
+  },
+  "pywal_stats": {
+   "accent_min": 5.412219456534018,
+   "accents_below_4_5": 0,
+   "bright_min": 5.412219456534018,
+   "fg": 15.033665858163799,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.526059664945908,
+   "accents_below_4_5": 0,
+   "bright_min": 6.164370028574557,
+   "fg": 14.90094033707242,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-sunset.jpg",
+  "name": "frieren-sunset.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-sunset.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#1f150d",
+    "foreground": "#e9dec6",
+    "cursor": "#e9dec6"
+   },
+   "colors": {
+    "color0": "#1f150d",
+    "color1": "#D29E42",
+    "color2": "#E2B067",
+    "color3": "#F4CF6F",
+    "color4": "#CA7D81",
+    "color5": "#CDB68E",
+    "color6": "#DCBA90",
+    "color7": "#e9dec6",
+    "color8": "#a39b8a",
+    "color9": "#D29E42",
+    "color10": "#E2B067",
+    "color11": "#F4CF6F",
+    "color12": "#CA7D81",
+    "color13": "#CDB68E",
+    "color14": "#DCBA90",
+    "color15": "#e9dec6"
+   },
+   "seconds": 4.281932300997141
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-sunset.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#241006",
+    "foreground": "#eee7d9",
+    "cursor": "#eee7d9"
+   },
+   "colors": {
+    "color0": "#241006",
+    "color1": "#edc473",
+    "color2": "#a77256",
+    "color3": "#f6e36e",
+    "color4": "#d29c57",
+    "color5": "#a0dd9b",
+    "color6": "#64dfe9",
+    "color7": "#eee7d9",
+    "color8": "#775d51",
+    "color9": "#ffe0a6",
+    "color10": "#c48868",
+    "color11": "#fffce9",
+    "color12": "#f0b467",
+    "color13": "#b4f9af",
+    "color14": "#96f7ff",
+    "color15": "#fcf4e6"
+   },
+   "seconds": 0.17775632600023528
+  },
+  "pywal_stats": {
+   "accent_min": 5.772669394321263,
+   "accents_below_4_5": 0,
+   "bright_min": 5.772669394321263,
+   "fg": 13.427948770294996,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.50128643217309,
+   "accents_below_4_5": 0,
+   "bright_min": 6.137314164410564,
+   "fg": 14.818841136175184,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-field-wallhaven-96l5xd.png",
+  "name": "ghibli-field-wallhaven-96l5xd.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-field-wallhaven-96l5xd.png",
+   "alpha": "100",
+   "special": {
+    "background": "#0f150f",
+    "foreground": "#c5d3a0",
+    "cursor": "#c5d3a0"
+   },
+   "colors": {
+    "color0": "#0f150f",
+    "color1": "#2E4F4A",
+    "color2": "#326557",
+    "color3": "#4B6E4F",
+    "color4": "#4F6057",
+    "color5": "#609342",
+    "color6": "#609659",
+    "color7": "#c5d3a0",
+    "color8": "#899370",
+    "color9": "#2E4F4A",
+    "color10": "#326557",
+    "color11": "#4B6E4F",
+    "color12": "#4F6057",
+    "color13": "#609342",
+    "color14": "#609659",
+    "color15": "#c5d3a0"
+   },
+   "seconds": 1.6746622579994437
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-field-wallhaven-96l5xd.png",
+   "alpha": "100",
+   "special": {
+    "background": "#0f1718",
+    "foreground": "#dcece5",
+    "cursor": "#dcece5"
+   },
+   "colors": {
+    "color0": "#0f1718",
+    "color1": "#6c847a",
+    "color2": "#639954",
+    "color3": "#95bb57",
+    "color4": "#a7a67b",
+    "color5": "#ccd297",
+    "color6": "#778e99",
+    "color7": "#dcece5",
+    "color8": "#5b6566",
+    "color9": "#829c91",
+    "color10": "#77b366",
+    "color11": "#abd666",
+    "color12": "#c1c08f",
+    "color13": "#e6ecaa",
+    "color14": "#8da7b3",
+    "color15": "#e9faf2"
+   },
+   "seconds": 0.3039006649996736
+  },
+  "pywal_stats": {
+   "accent_min": 2.0568477829188487,
+   "accents_below_4_5": 4,
+   "bright_min": 2.0568477829188487,
+   "fg": 11.634786769593719,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.514613758303271,
+   "accents_below_4_5": 0,
+   "bright_min": 6.153158961873367,
+   "fg": 14.854543459586932,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-9dz1e8.jpg",
+  "name": "ghibli-kiki-wallhaven-9dz1e8.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-9dz1e8.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#111912",
+    "foreground": "#c2cecb",
+    "cursor": "#c2cecb"
+   },
+   "colors": {
+    "color0": "#111912",
+    "color1": "#5F9967",
+    "color2": "#075D88",
+    "color3": "#08668C",
+    "color4": "#2C7391",
+    "color5": "#4F798D",
+    "color6": "#6CAD8C",
+    "color7": "#c2cecb",
+    "color8": "#87908e",
+    "color9": "#5F9967",
+    "color10": "#075D88",
+    "color11": "#08668C",
+    "color12": "#2C7391",
+    "color13": "#4F798D",
+    "color14": "#6CAD8C",
+    "color15": "#c2cecb"
+   },
+   "seconds": 2.112414234001335
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-9dz1e8.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#061a0d",
+    "foreground": "#dceaf4",
+    "cursor": "#dceaf4"
+   },
+   "colors": {
+    "color0": "#061a0d",
+    "color1": "#3a87b0",
+    "color2": "#518c5e",
+    "color3": "#8ca7a2",
+    "color4": "#d2565c",
+    "color5": "#c3c8bd",
+    "color6": "#887d73",
+    "color7": "#dceaf4",
+    "color8": "#526958",
+    "color9": "#4aa0cf",
+    "color10": "#64a672",
+    "color11": "#a3c1bb",
+    "color12": "#f5696e",
+    "color13": "#dce2d6",
+    "color14": "#a19489",
+    "color15": "#ebf7ff"
+   },
+   "seconds": 0.08783634000064922
+  },
+  "pywal_stats": {
+   "accent_min": 2.501055693265052,
+   "accents_below_4_5": 4,
+   "bright_min": 2.501055693265052,
+   "fg": 11.082721789113954,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.5000650997776335,
+   "accents_below_4_5": 0,
+   "bright_min": 6.12462224366946,
+   "fg": 14.74071679262724,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-werlmq.png",
+  "name": "ghibli-kiki-wallhaven-werlmq.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-werlmq.png",
+   "alpha": "100",
+   "special": {
+    "background": "#0b0c05",
+    "foreground": "#d4ccc9",
+    "cursor": "#d4ccc9"
+   },
+   "colors": {
+    "color0": "#0b0c05",
+    "color1": "#6D6558",
+    "color2": "#A93017",
+    "color3": "#985754",
+    "color4": "#84876E",
+    "color5": "#96958E",
+    "color6": "#B09C95",
+    "color7": "#d4ccc9",
+    "color8": "#948e8c",
+    "color9": "#6D6558",
+    "color10": "#A93017",
+    "color11": "#985754",
+    "color12": "#84876E",
+    "color13": "#96958E",
+    "color14": "#B09C95",
+    "color15": "#d4ccc9"
+   },
+   "seconds": 1.8322864420006226
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-werlmq.png",
+   "alpha": "100",
+   "special": {
+    "background": "#16170b",
+    "foreground": "#e7eadb",
+    "cursor": "#e7eadb"
+   },
+   "colors": {
+    "color0": "#16170b",
+    "color1": "#7d826a",
+    "color2": "#baa8a1",
+    "color3": "#d4573f",
+    "color4": "#749189",
+    "color5": "#6b8291",
+    "color6": "#8d879f",
+    "color7": "#e7eadb",
+    "color8": "#636456",
+    "color9": "#959a7f",
+    "color10": "#d5c1b9",
+    "color11": "#f76a4f",
+    "color12": "#89aaa1",
+    "color13": "#809aab",
+    "color14": "#a69fba",
+    "color15": "#f4f7e8"
+   },
+   "seconds": 0.3080065289977938
+  },
+  "pywal_stats": {
+   "accent_min": 2.9206064144540704,
+   "accents_below_4_5": 3,
+   "bright_min": 2.9206064144540704,
+   "fg": 12.422679857349706,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.500262371579557,
+   "accents_below_4_5": 0,
+   "bright_min": 6.136978498677817,
+   "fg": 14.799591693558991,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-1p2ojg.jpg",
+  "name": "ghibli-spirited-away-wallhaven-1p2ojg.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-1p2ojg.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0c0d10",
+    "foreground": "#a4bbcd",
+    "cursor": "#a4bbcd"
+   },
+   "colors": {
+    "color0": "#0c0d10",
+    "color1": "#2A4D76",
+    "color2": "#4F5665",
+    "color3": "#95806A",
+    "color4": "#385B83",
+    "color5": "#2D638B",
+    "color6": "#536C92",
+    "color7": "#a4bbcd",
+    "color8": "#72828f",
+    "color9": "#2A4D76",
+    "color10": "#4F5665",
+    "color11": "#95806A",
+    "color12": "#385B83",
+    "color13": "#2D638B",
+    "color14": "#536C92",
+    "color15": "#a4bbcd"
+   },
+   "seconds": 2.9907460280010127
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-1p2ojg.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#13151b",
+    "foreground": "#dee9f5",
+    "cursor": "#dee9f5"
+   },
+   "colors": {
+    "color0": "#13151b",
+    "color1": "#6d8195",
+    "color2": "#988f89",
+    "color3": "#b1aea5",
+    "color4": "#90829a",
+    "color5": "#b59498",
+    "color6": "#8e7c66",
+    "color7": "#dee9f5",
+    "color8": "#60626a",
+    "color9": "#8399b0",
+    "color10": "#b1a7a1",
+    "color11": "#cbc8bd",
+    "color12": "#a99ab5",
+    "color13": "#d0acb0",
+    "color14": "#a8937b",
+    "color15": "#eef6ff"
+   },
+   "seconds": 0.06822896300218417
+  },
+  "pywal_stats": {
+   "accent_min": 2.2408028429352926,
+   "accents_below_4_5": 5,
+   "bright_min": 2.2408028429352926,
+   "fg": 9.779164034925182,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.539808817044686,
+   "accents_below_4_5": 0,
+   "bright_min": 6.190977977068893,
+   "fg": 14.842081104373749,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-4xlm7v.jpg",
+  "name": "ghibli-spirited-away-wallhaven-4xlm7v.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-4xlm7v.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#1b1c1e",
+    "foreground": "#cad3da",
+    "cursor": "#cad3da"
+   },
+   "colors": {
+    "color0": "#1b1c1e",
+    "color1": "#086286",
+    "color2": "#2E6985",
+    "color3": "#737984",
+    "color4": "#6A8C91",
+    "color5": "#A7ABA2",
+    "color6": "#9CB4C3",
+    "color7": "#cad3da",
+    "color8": "#8d9398",
+    "color9": "#086286",
+    "color10": "#2E6985",
+    "color11": "#737984",
+    "color12": "#6A8C91",
+    "color13": "#A7ABA2",
+    "color14": "#9CB4C3",
+    "color15": "#cad3da"
+   },
+   "seconds": 1.3904269119993842
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-4xlm7v.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#061727",
+    "foreground": "#dceaf4",
+    "cursor": "#dceaf4"
+   },
+   "colors": {
+    "color0": "#061727",
+    "color1": "#3d86ae",
+    "color2": "#598c80",
+    "color3": "#a7b9c3",
+    "color4": "#949ea1",
+    "color5": "#cbdce2",
+    "color6": "#c87845",
+    "color7": "#dceaf4",
+    "color8": "#516578",
+    "color9": "#4da0cc",
+    "color10": "#6ca698",
+    "color11": "#bed3df",
+    "color12": "#acb7bb",
+    "color13": "#e3f7fd",
+    "color14": "#e98d55",
+    "color15": "#ebf7ff"
+   },
+   "seconds": 0.03283696099970257
+  },
+  "pywal_stats": {
+   "accent_min": 2.5186896821535516,
+   "accents_below_4_5": 3,
+   "bright_min": 2.5186896821535516,
+   "fg": 11.239914932414285,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.501261689916001,
+   "accents_below_4_5": 0,
+   "bright_min": 6.222674154328121,
+   "fg": 14.762509154692909,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-exl918.jpg",
+  "name": "ghibli-totoro-wallhaven-exl918.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-exl918.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0D1313",
+    "foreground": "#cdc7b9",
+    "cursor": "#cdc7b9"
+   },
+   "colors": {
+    "color0": "#0D1313",
+    "color1": "#59524C",
+    "color2": "#625A53",
+    "color3": "#62626B",
+    "color4": "#956863",
+    "color5": "#A99676",
+    "color6": "#A99E83",
+    "color7": "#cdc7b9",
+    "color8": "#8f8b81",
+    "color9": "#59524C",
+    "color10": "#625A53",
+    "color11": "#62626B",
+    "color12": "#956863",
+    "color13": "#A99676",
+    "color14": "#A99E83",
+    "color15": "#cdc7b9"
+   },
+   "seconds": 1.3410384760027227
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-exl918.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0c1011",
+    "foreground": "#e4e9e5",
+    "cursor": "#e4e9e5"
+   },
+   "colors": {
+    "color0": "#0c1011",
+    "color1": "#787c78",
+    "color2": "#898e8a",
+    "color3": "#9ba09c",
+    "color4": "#aeb3ae",
+    "color5": "#c1c6c2",
+    "color6": "#d5dad5",
+    "color7": "#e4e9e5",
+    "color8": "#5b6062",
+    "color9": "#8f9490",
+    "color10": "#a1a7a2",
+    "color11": "#b4b9b5",
+    "color12": "#c7ccc8",
+    "color13": "#dae0db",
+    "color14": "#eff4ef",
+    "color15": "#f1f7f2"
+   },
+   "seconds": 0.038161615000717575
+  },
+  "pywal_stats": {
+   "accent_min": 2.443629162953577,
+   "accents_below_4_5": 4,
+   "bright_min": 2.443629162953577,
+   "fg": 11.133461924682535,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.511471384373204,
+   "accents_below_4_5": 0,
+   "bright_min": 6.199987059703165,
+   "fg": 15.563052555948637,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-ogg3zp.jpg",
+  "name": "ghibli-totoro-wallhaven-ogg3zp.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-ogg3zp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#242c1f",
+    "foreground": "#dce0e2",
+    "cursor": "#dce0e2"
+   },
+   "colors": {
+    "color0": "#242c1f",
+    "color1": "#5286B9",
+    "color2": "#699CC9",
+    "color3": "#A3A9A2",
+    "color4": "#9CB9CE",
+    "color5": "#A8CBDE",
+    "color6": "#B5C7D1",
+    "color7": "#dce0e2",
+    "color8": "#9a9c9e",
+    "color9": "#5286B9",
+    "color10": "#699CC9",
+    "color11": "#A3A9A2",
+    "color12": "#9CB9CE",
+    "color13": "#A8CBDE",
+    "color14": "#B5C7D1",
+    "color15": "#dce0e2"
+   },
+   "seconds": 3.0414397549975547
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-ogg3zp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#121805",
+    "foreground": "#dfe9f5",
+    "cursor": "#dfe9f5"
+   },
+   "colors": {
+    "color0": "#121805",
+    "color1": "#4982be",
+    "color2": "#b2c4d0",
+    "color3": "#84aecf",
+    "color4": "#99a34a",
+    "color5": "#798549",
+    "color6": "#e1e1e0",
+    "color7": "#dfe9f5",
+    "color8": "#5d664f",
+    "color9": "#5a9adf",
+    "color10": "#cadeeb",
+    "color11": "#98c8ed",
+    "color12": "#b2bd59",
+    "color13": "#909d5a",
+    "color14": "#fbfcfa",
+    "color15": "#eef6ff"
+   },
+   "seconds": 0.1397489709997899
+  },
+  "pywal_stats": {
+   "accent_min": 3.758825792952029,
+   "accents_below_4_5": 1,
+   "bright_min": 3.758825792952029,
+   "fg": 10.861033248976376,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.50547768130253,
+   "accents_below_4_5": 0,
+   "bright_min": 6.14770592839422,
+   "fg": 14.769719116815223,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-wallhaven-x621xo.png",
+  "name": "ghibli-wallhaven-x621xo.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-wallhaven-x621xo.png",
+   "alpha": "100",
+   "special": {
+    "background": "#2d2d1e",
+    "foreground": "#d8cfc9",
+    "cursor": "#d8cfc9"
+   },
+   "colors": {
+    "color0": "#2d2d1e",
+    "color1": "#3D85AC",
+    "color2": "#4989B1",
+    "color3": "#7091A9",
+    "color4": "#7BA0C0",
+    "color5": "#8F8989",
+    "color6": "#A59A95",
+    "color7": "#d8cfc9",
+    "color8": "#97908c",
+    "color9": "#3D85AC",
+    "color10": "#4989B1",
+    "color11": "#7091A9",
+    "color12": "#7BA0C0",
+    "color13": "#8F8989",
+    "color14": "#A59A95",
+    "color15": "#d8cfc9"
+   },
+   "seconds": 1.349306419997447
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-wallhaven-x621xo.png",
+   "alpha": "100",
+   "special": {
+    "background": "#0f1622",
+    "foreground": "#dceaf4",
+    "cursor": "#dceaf4"
+   },
+   "colors": {
+    "color0": "#0f1622",
+    "color1": "#4386ae",
+    "color2": "#eacab4",
+    "color3": "#938b88",
+    "color4": "#b2a550",
+    "color5": "#9fa8b4",
+    "color6": "#8b8147",
+    "color7": "#dceaf4",
+    "color8": "#5b6373",
+    "color9": "#54a0cd",
+    "color10": "#ffe6d5",
+    "color11": "#ada39f",
+    "color12": "#cdbe5f",
+    "color13": "#b8c1cf",
+    "color14": "#a49958",
+    "color15": "#ebf7ff"
+   },
+   "seconds": 0.22162605400080793
+  },
+  "pywal_stats": {
+   "accent_min": 3.4198131970060803,
+   "accents_below_4_5": 4,
+   "bright_min": 3.4198131970060803,
+   "fg": 9.091127033715205,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.541541877497321,
+   "accents_below_4_5": 0,
+   "bright_min": 6.2822268687444165,
+   "fg": 14.7806692586753,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/gothic-greenery-knight-wallhaven-vpz668.jpg",
+  "name": "gothic-greenery-knight-wallhaven-vpz668.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/gothic-greenery-knight-wallhaven-vpz668.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0a0a09",
+    "foreground": "#cecfa7",
+    "cursor": "#cecfa7"
+   },
+   "colors": {
+    "color0": "#0a0a09",
+    "color1": "#5D6938",
+    "color2": "#403D40",
+    "color3": "#4E5347",
+    "color4": "#696C55",
+    "color5": "#807E60",
+    "color6": "#97936B",
+    "color7": "#cecfa7",
+    "color8": "#909074",
+    "color9": "#5D6938",
+    "color10": "#403D40",
+    "color11": "#4E5347",
+    "color12": "#696C55",
+    "color13": "#807E60",
+    "color14": "#97936B",
+    "color15": "#cecfa7"
+   },
+   "seconds": 1.0995554580003954
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/gothic-greenery-knight-wallhaven-vpz668.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0d0e0c",
+    "foreground": "#e6e9de",
+    "cursor": "#e6e9de"
+   },
+   "colors": {
+    "color0": "#0d0e0c",
+    "color1": "#797b71",
+    "color2": "#8a8d83",
+    "color3": "#9c9f95",
+    "color4": "#afb2a7",
+    "color5": "#c2c5ba",
+    "color6": "#d6d9ce",
+    "color7": "#e6e9de",
+    "color8": "#5d5f5c",
+    "color9": "#909388",
+    "color10": "#a2a69a",
+    "color11": "#b5b8ad",
+    "color12": "#c8cbbf",
+    "color13": "#dcdfd3",
+    "color14": "#f0f3e7",
+    "color15": "#f4f7ec"
+   },
+   "seconds": 0.06195059799938463
+  },
+  "pywal_stats": {
+   "accent_min": 1.848145833195249,
+   "accents_below_4_5": 4,
+   "bright_min": 1.848145833195249,
+   "fg": 12.362446973987323,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.500973768509669,
+   "accents_below_4_5": 0,
+   "bright_min": 6.187459059699091,
+   "fg": 15.733841546820283,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/lotr-bag-end-wallhaven-8gkg3k.png",
+  "name": "lotr-bag-end-wallhaven-8gkg3k.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/lotr-bag-end-wallhaven-8gkg3k.png",
+   "alpha": "100",
+   "special": {
+    "background": "#0A0906",
+    "foreground": "#eacfa0",
+    "cursor": "#eacfa0"
+   },
+   "colors": {
+    "color0": "#0A0906",
+    "color1": "#615145",
+    "color2": "#92340E",
+    "color3": "#9D5519",
+    "color4": "#DB6914",
+    "color5": "#AA6845",
+    "color6": "#EF961F",
+    "color7": "#eacfa0",
+    "color8": "#a39070",
+    "color9": "#615145",
+    "color10": "#92340E",
+    "color11": "#9D5519",
+    "color12": "#DB6914",
+    "color13": "#AA6845",
+    "color14": "#EF961F",
+    "color15": "#eacfa0"
+   },
+   "seconds": 1.1855726029971265
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/lotr-bag-end-wallhaven-8gkg3k.png",
+   "alpha": "100",
+   "special": {
+    "background": "#030302",
+    "foreground": "#f1e6da",
+    "cursor": "#f1e6da"
+   },
+   "colors": {
+    "color0": "#030302",
+    "color1": "#7e7469",
+    "color2": "#90867b",
+    "color3": "#a3988d",
+    "color4": "#b6aba0",
+    "color5": "#c9beb3",
+    "color6": "#ddd1c6",
+    "color7": "#f1e6da",
+    "color8": "#5a5b57",
+    "color9": "#978b7f",
+    "color10": "#aa9e92",
+    "color11": "#bdb0a4",
+    "color12": "#d0c4b7",
+    "color13": "#e4d7cb",
+    "color14": "#f8ebdf",
+    "color15": "#fff3e7"
+   },
+   "seconds": 0.25730237099924125
+  },
+  "pywal_stats": {
+   "accent_min": 2.5789010139761364,
+   "accents_below_4_5": 3,
+   "bright_min": 2.5789010139761364,
+   "fg": 13.209831074826544,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.5091225213875745,
+   "accents_below_4_5": 0,
+   "bright_min": 6.205085592324069,
+   "fg": 16.773156522299743,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/minimal-wave-wallhaven-w51g66.png",
+  "name": "minimal-wave-wallhaven-w51g66.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/minimal-wave-wallhaven-w51g66.png",
+   "alpha": "100",
+   "special": {
+    "background": "#181b22",
+    "foreground": "#c3d7dd",
+    "cursor": "#c3d7dd"
+   },
+   "colors": {
+    "color0": "#181b22",
+    "color1": "#60748C",
+    "color2": "#AA778A",
+    "color3": "#7096AD",
+    "color4": "#B88FA8",
+    "color5": "#A497A0",
+    "color6": "#C79FA0",
+    "color7": "#c3d7dd",
+    "color8": "#88969a",
+    "color9": "#60748C",
+    "color10": "#AA778A",
+    "color11": "#7096AD",
+    "color12": "#B88FA8",
+    "color13": "#A497A0",
+    "color14": "#C79FA0",
+    "color15": "#c3d7dd"
+   },
+   "seconds": 0.8437888959997508
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/minimal-wave-wallhaven-w51g66.png",
+   "alpha": "100",
+   "special": {
+    "background": "#101520",
+    "foreground": "#e3e8f6",
+    "cursor": "#e3e8f6"
+   },
+   "colors": {
+    "color0": "#101520",
+    "color1": "#7a7e8b",
+    "color2": "#8c909d",
+    "color3": "#9ea2b0",
+    "color4": "#b0b5c3",
+    "color5": "#c3c8d6",
+    "color6": "#d7dbea",
+    "color7": "#e3e8f6",
+    "color8": "#5c6370",
+    "color9": "#9196a4",
+    "color10": "#a4a9b7",
+    "color11": "#b6bccb",
+    "color12": "#c9cede",
+    "color13": "#dde2f2",
+    "color14": "#f3f6ff",
+    "color15": "#f1f5ff"
+   },
+   "seconds": 0.09801724700082559
+  },
+  "pywal_stats": {
+   "accent_min": 3.58921009054351,
+   "accents_below_4_5": 1,
+   "bright_min": 3.58921009054351,
+   "fg": 11.557047399598227,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.507804091946606,
+   "accents_below_4_5": 0,
+   "bright_min": 6.175302438746874,
+   "fg": 14.901982651993153,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-ensemble-wallhaven-l8jwxp.jpg",
+  "name": "persona-5-ensemble-wallhaven-l8jwxp.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-ensemble-wallhaven-l8jwxp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#010101",
+    "foreground": "#d7d6cc",
+    "cursor": "#d7d6cc"
+   },
+   "colors": {
+    "color0": "#010101",
+    "color1": "#916A2E",
+    "color2": "#B0775C",
+    "color3": "#7D816C",
+    "color4": "#B49235",
+    "color5": "#D7AB29",
+    "color6": "#F6E317",
+    "color7": "#d7d6cc",
+    "color8": "#96958e",
+    "color9": "#916A2E",
+    "color10": "#B0775C",
+    "color11": "#7D816C",
+    "color12": "#B49235",
+    "color13": "#D7AB29",
+    "color14": "#F6E317",
+    "color15": "#d7d6cc"
+   },
+   "seconds": 0.6983273730002111
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-ensemble-wallhaven-l8jwxp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#f5e3e1",
+    "cursor": "#f5e3e1"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#ed1f25",
+    "color2": "#f7e615",
+    "color3": "#8e703b",
+    "color4": "#e4c122",
+    "color5": "#a7872b",
+    "color6": "#af5d4f",
+    "color7": "#f5e3e1",
+    "color8": "#5a5a5a",
+    "color9": "#ff574e",
+    "color10": "#fffee4",
+    "color11": "#a9874b",
+    "color12": "#ffdb44",
+    "color13": "#c39f39",
+    "color14": "#ce7262",
+    "color15": "#fff2f0"
+   },
+   "seconds": 0.04733419799958938
+  },
+  "pywal_stats": {
+   "accent_min": 4.2790373927425716,
+   "accents_below_4_5": 1,
+   "bright_min": 4.2790373927425716,
+   "fg": 14.293200733233457,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.501434939661813,
+   "accents_below_4_5": 0,
+   "bright_min": 6.207656190821238,
+   "fg": 16.957378038678616,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-leblanc-chibi-wallhaven-poozkp.jpg",
+  "name": "persona-5-leblanc-chibi-wallhaven-poozkp.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-leblanc-chibi-wallhaven-poozkp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0a0906",
+    "foreground": "#ebddcc",
+    "cursor": "#ebddcc"
+   },
+   "colors": {
+    "color0": "#0a0906",
+    "color1": "#C7532A",
+    "color2": "#9E714E",
+    "color3": "#BD9E48",
+    "color4": "#D79A5E",
+    "color5": "#478796",
+    "color6": "#BBA89E",
+    "color7": "#ebddcc",
+    "color8": "#a49a8e",
+    "color9": "#C7532A",
+    "color10": "#9E714E",
+    "color11": "#BD9E48",
+    "color12": "#D79A5E",
+    "color13": "#478796",
+    "color14": "#BBA89E",
+    "color15": "#ebddcc"
+   },
+   "seconds": 0.8444638939981814
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-leblanc-chibi-wallhaven-poozkp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#1c140b",
+    "foreground": "#f3e5db",
+    "cursor": "#f3e5db"
+   },
+   "colors": {
+    "color0": "#1c140b",
+    "color1": "#a67450",
+    "color2": "#cb9155",
+    "color3": "#d25932",
+    "color4": "#ead3b4",
+    "color5": "#ddb961",
+    "color6": "#b4a299",
+    "color7": "#f3e5db",
+    "color8": "#6b6156",
+    "color9": "#c38a62",
+    "color10": "#eaa965",
+    "color11": "#f46c41",
+    "color12": "#ffefd9",
+    "color13": "#fad26f",
+    "color14": "#cfbbb0",
+    "color15": "#fff2ea"
+   },
+   "seconds": 0.056112750000465894
+  },
+  "pywal_stats": {
+   "accent_min": 4.455823748164921,
+   "accents_below_4_5": 1,
+   "bright_min": 4.455823748164921,
+   "fg": 14.931521769770777,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.518298869879934,
+   "accents_below_4_5": 0,
+   "bright_min": 6.12332890142998,
+   "fg": 14.763925526452816,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-royal-ensemble-colors.jpeg",
+  "name": "persona-5-royal-ensemble-colors.jpeg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-royal-ensemble-colors.jpeg",
+   "alpha": "100",
+   "special": {
+    "background": "#080505",
+    "foreground": "#f2e5ca",
+    "cursor": "#f2e5ca"
+   },
+   "colors": {
+    "color0": "#080505",
+    "color1": "#971F21",
+    "color2": "#BE422A",
+    "color3": "#966B5C",
+    "color4": "#C79F63",
+    "color5": "#5C818A",
+    "color6": "#C5A69C",
+    "color7": "#f2e5ca",
+    "color8": "#a9a08d",
+    "color9": "#971F21",
+    "color10": "#BE422A",
+    "color11": "#966B5C",
+    "color12": "#C79F63",
+    "color13": "#5C818A",
+    "color14": "#C5A69C",
+    "color15": "#f2e5ca"
+   },
+   "seconds": 0.9436044130015944
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-royal-ensemble-colors.jpeg",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#f5e3e0",
+    "cursor": "#f5e3e0"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#d33e34",
+    "color2": "#80716e",
+    "color3": "#c29882",
+    "color4": "#edbf81",
+    "color5": "#efe492",
+    "color6": "#edded2",
+    "color7": "#f5e3e0",
+    "color8": "#5a5a5a",
+    "color9": "#f74f44",
+    "color10": "#998885",
+    "color11": "#dfb096",
+    "color12": "#ffdbad",
+    "color13": "#fffde9",
+    "color14": "#fffbf7",
+    "color15": "#fff2f0"
+   },
+   "seconds": 0.04085812099947361
+  },
+  "pywal_stats": {
+   "accent_min": 2.4499686273048793,
+   "accents_below_4_5": 3,
+   "bright_min": 2.4499686273048793,
+   "fg": 16.27889056949543,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.505047570230256,
+   "accents_below_4_5": 0,
+   "bright_min": 6.156695292509587,
+   "fg": 16.94649315623028,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-royal-wallpaper-2-dark.jpg",
+  "name": "persona-5-royal-wallpaper-2-dark.jpg",
+  "mode": "dark",
+  "pywal": {
+   "error": "t command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"",
+   "seconds": 13.425555689002067
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-royal-wallpaper-2-dark.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#111217",
+    "foreground": "#e6e7ee",
+    "cursor": "#e6e7ee"
+   },
+   "colors": {
+    "color0": "#111217",
+    "color1": "#7b7d82",
+    "color2": "#8d8f95",
+    "color3": "#a0a1a7",
+    "color4": "#b2b4ba",
+    "color5": "#c5c7cd",
+    "color6": "#d9dae1",
+    "color7": "#e6e7ee",
+    "color8": "#5f6167",
+    "color9": "#93949b",
+    "color10": "#a6a7ae",
+    "color11": "#b9bac1",
+    "color12": "#cccdd4",
+    "color13": "#dfe1e8",
+    "color14": "#f3f5fc",
+    "color15": "#f3f5fb"
+   },
+   "seconds": 0.06041524600004777
+  },
+  "pywal_stats": null,
+  "wail_stats": {
+   "accent_min": 4.540702283981871,
+   "accents_below_4_5": 0,
+   "bright_min": 6.190168922442126,
+   "fg": 15.168017963274648,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-royal-wallpaper-dark.jpg",
+  "name": "persona-5-royal-wallpaper-dark.jpg",
+  "mode": "dark",
+  "pywal": {
+   "error": "t command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"",
+   "seconds": 12.291042908000236
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-royal-wallpaper-dark.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#101115",
+    "foreground": "#e6e7ed",
+    "cursor": "#e6e7ed"
+   },
+   "colors": {
+    "color0": "#101115",
+    "color1": "#7a7c81",
+    "color2": "#8c8e93",
+    "color3": "#9fa0a6",
+    "color4": "#b1b3b8",
+    "color5": "#c4c6cc",
+    "color6": "#d8d9df",
+    "color7": "#e6e7ed",
+    "color8": "#5f6065",
+    "color9": "#929399",
+    "color10": "#a5a6ac",
+    "color11": "#b7b9bf",
+    "color12": "#cbccd3",
+    "color13": "#dee0e6",
+    "color14": "#f2f4fa",
+    "color15": "#f3f5fb"
+   },
+   "seconds": 0.03598211200005608
+  },
+  "pywal_stats": null,
+  "wail_stats": {
+   "accent_min": 4.516973158189655,
+   "accents_below_4_5": 0,
+   "bright_min": 6.159408266366672,
+   "fg": 15.289522727221659,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-tokyo-wallhaven-vm69rm.jpg",
+  "name": "persona-5-tokyo-wallhaven-vm69rm.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-tokyo-wallhaven-vm69rm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0B0B0C",
+    "foreground": "#dfdfdf",
+    "cursor": "#dfdfdf"
+   },
+   "colors": {
+    "color0": "#0B0B0C",
+    "color1": "#6F6F6F",
+    "color2": "#7F8080",
+    "color3": "#8D8E8E",
+    "color4": "#9FA09F",
+    "color5": "#ABADAC",
+    "color6": "#BEC0BF",
+    "color7": "#dfdfdf",
+    "color8": "#9c9c9c",
+    "color9": "#6F6F6F",
+    "color10": "#7F8080",
+    "color11": "#8D8E8E",
+    "color12": "#9FA09F",
+    "color13": "#ABADAC",
+    "color14": "#BEC0BF",
+    "color15": "#dfdfdf"
+   },
+   "seconds": 1.0213463289983338
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-tokyo-wallhaven-vm69rm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#e7e8ea",
+    "cursor": "#e7e8ea"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#747476",
+    "color2": "#858688",
+    "color3": "#98989a",
+    "color4": "#aaabad",
+    "color5": "#bdbec0",
+    "color6": "#d1d1d3",
+    "color7": "#e7e8ea",
+    "color8": "#5a5a5a",
+    "color9": "#8b8b8e",
+    "color10": "#9e9ea0",
+    "color11": "#b0b1b3",
+    "color12": "#c3c4c6",
+    "color13": "#d7d7da",
+    "color14": "#ebebee",
+    "color15": "#f4f5f7"
+   },
+   "seconds": 0.02484776200071792
+  },
+  "pywal_stats": {
+   "accent_min": 3.9152974833633336,
+   "accents_below_4_5": 1,
+   "bright_min": 3.9152974833633336,
+   "fg": 14.763070982583251,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.502358390929834,
+   "accents_below_4_5": 0,
+   "bright_min": 6.181439829035998,
+   "fg": 17.128532565086473,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-wallhaven-d65mmm.jpg",
+  "name": "persona-5-wallhaven-d65mmm.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-wallhaven-d65mmm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0E0608",
+    "foreground": "#dfcfcc",
+    "cursor": "#dfcfcc"
+   },
+   "colors": {
+    "color0": "#0E0608",
+    "color1": "#DD1A21",
+    "color2": "#9E6263",
+    "color3": "#C65652",
+    "color4": "#CD926B",
+    "color5": "#8B6999",
+    "color6": "#DDA39C",
+    "color7": "#dfcfcc",
+    "color8": "#9c908e",
+    "color9": "#DD1A21",
+    "color10": "#9E6263",
+    "color11": "#C65652",
+    "color12": "#CD926B",
+    "color13": "#8B6999",
+    "color14": "#DDA39C",
+    "color15": "#dfcfcc"
+   },
+   "seconds": 0.8807023480003409
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-wallhaven-d65mmm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#f5e3e1",
+    "cursor": "#f5e3e1"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#e51c20",
+    "color2": "#b15b58",
+    "color3": "#866f70",
+    "color4": "#c88c8b",
+    "color5": "#dba9a3",
+    "color6": "#e9c8bc",
+    "color7": "#f5e3e1",
+    "color8": "#5a5a5a",
+    "color9": "#ff4840",
+    "color10": "#d06f6b",
+    "color11": "#a08587",
+    "color12": "#e7a3a1",
+    "color13": "#f9c1ba",
+    "color14": "#ffe3da",
+    "color15": "#fff2f0"
+   },
+   "seconds": 0.05878866800048854
+  },
+  "pywal_stats": {
+   "accent_min": 4.048877380900878,
+   "accents_below_4_5": 3,
+   "bright_min": 4.048877380900878,
+   "fg": 13.29352246785426,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.50677262088359,
+   "accents_below_4_5": 0,
+   "bright_min": 6.168062501277176,
+   "fg": 16.957378038678616,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-wallpaper-dark.jpg",
+  "name": "persona-5-wallpaper-dark.jpg",
+  "mode": "dark",
+  "pywal": {
+   "error": "t command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"",
+   "seconds": 13.286019702998601
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-wallpaper-dark.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0f1015",
+    "foreground": "#e6e7ee",
+    "cursor": "#e6e7ee"
+   },
+   "colors": {
+    "color0": "#0f1015",
+    "color1": "#7a7b81",
+    "color2": "#8c8d93",
+    "color3": "#9e9fa6",
+    "color4": "#b0b2b8",
+    "color5": "#c3c5cc",
+    "color6": "#d7d8df",
+    "color7": "#e6e7ee",
+    "color8": "#5e6066",
+    "color9": "#91939a",
+    "color10": "#a4a5ad",
+    "color11": "#b7b8c0",
+    "color12": "#cacbd3",
+    "color13": "#dddfe6",
+    "color14": "#f1f3fa",
+    "color15": "#f3f5fc"
+   },
+   "seconds": 0.035870363000867656
+  },
+  "pywal_stats": null,
+  "wail_stats": {
+   "accent_min": 4.503654888045098,
+   "accents_below_4_5": 0,
+   "bright_min": 6.192276498035357,
+   "fg": 15.407800661620639,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/samurai-horse-wallhaven-d8kgz3.jpg",
+  "name": "samurai-horse-wallhaven-d8kgz3.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/samurai-horse-wallhaven-d8kgz3.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0d0e0d",
+    "foreground": "#f1bf8b",
+    "cursor": "#f1bf8b"
+   },
+   "colors": {
+    "color0": "#0d0e0d",
+    "color1": "#584A30",
+    "color2": "#626353",
+    "color3": "#AC6B34",
+    "color4": "#DC7833",
+    "color5": "#967550",
+    "color6": "#7B806B",
+    "color7": "#f1bf8b",
+    "color8": "#a88561",
+    "color9": "#584A30",
+    "color10": "#626353",
+    "color11": "#AC6B34",
+    "color12": "#DC7833",
+    "color13": "#967550",
+    "color14": "#7B806B",
+    "color15": "#f1bf8b"
+   },
+   "seconds": 0.8283509640023112
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/samurai-horse-wallhaven-d8kgz3.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#141615",
+    "foreground": "#f3e5db",
+    "cursor": "#f3e5db"
+   },
+   "colors": {
+    "color0": "#141615",
+    "color1": "#f98e2d",
+    "color2": "#cd7a3c",
+    "color3": "#7a8178",
+    "color4": "#a7b91d",
+    "color5": "#00c9ab",
+    "color6": "#30baff",
+    "color7": "#f3e5db",
+    "color8": "#616362",
+    "color9": "#ffb37b",
+    "color10": "#ed904a",
+    "color11": "#91998f",
+    "color12": "#c0d426",
+    "color13": "#0be6c4",
+    "color14": "#85d1ff",
+    "color15": "#fff2ea"
+   },
+   "seconds": 0.07958824399975128
+  },
+  "pywal_stats": {
+   "accent_min": 2.244674845226039,
+   "accents_below_4_5": 2,
+   "bright_min": 2.244674845226039,
+   "fg": 11.573020648735485,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.534461981134082,
+   "accents_below_4_5": 0,
+   "bright_min": 6.194795627179357,
+   "fg": 14.75029265375985,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/tales-of-the-valiant-dark.jpg",
+  "name": "tales-of-the-valiant-dark.jpg",
+  "mode": "dark",
+  "pywal": {
+   "error": "t command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"",
+   "seconds": 10.595066279998719
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/tales-of-the-valiant-dark.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0f1015",
+    "foreground": "#e4e7f2",
+    "cursor": "#e4e7f2"
+   },
+   "colors": {
+    "color0": "#0f1015",
+    "color1": "#797b85",
+    "color2": "#8a8d97",
+    "color3": "#9c9fa9",
+    "color4": "#afb2bc",
+    "color5": "#c2c5d0",
+    "color6": "#d6d9e4",
+    "color7": "#e4e7f2",
+    "color8": "#5e6066",
+    "color9": "#90939e",
+    "color10": "#a2a6b1",
+    "color11": "#b5b8c4",
+    "color12": "#c8cbd7",
+    "color13": "#dbdfeb",
+    "color14": "#f0f3ff",
+    "color15": "#f2f5ff"
+   },
+   "seconds": 0.03133055299986154
+  },
+  "pywal_stats": null,
+  "wail_stats": {
+   "accent_min": 4.510141841442184,
+   "accents_below_4_5": 0,
+   "bright_min": 6.200433517331473,
+   "fg": 15.391287651399837,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/tales-of-the-valiant.jpg",
+  "name": "tales-of-the-valiant.jpg",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/tales-of-the-valiant.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0c100f",
+    "foreground": "#e6ddc6",
+    "cursor": "#e6ddc6"
+   },
+   "colors": {
+    "color0": "#0c100f",
+    "color1": "#8A754F",
+    "color2": "#A2764E",
+    "color3": "#698A7F",
+    "color4": "#A79561",
+    "color5": "#CCAE6A",
+    "color6": "#DBB969",
+    "color7": "#e6ddc6",
+    "color8": "#a19a8a",
+    "color9": "#8A754F",
+    "color10": "#A2764E",
+    "color11": "#698A7F",
+    "color12": "#A79561",
+    "color13": "#CCAE6A",
+    "color14": "#DBB969",
+    "color15": "#e6ddc6"
+   },
+   "seconds": 0.7207832960011729
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/tales-of-the-valiant.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#0e1614",
+    "foreground": "#eee7d9",
+    "cursor": "#eee7d9"
+   },
+   "colors": {
+    "color0": "#0e1614",
+    "color1": "#8d7c57",
+    "color2": "#d5c38a",
+    "color3": "#ab9360",
+    "color4": "#f6dcc0",
+    "color5": "#ddafe6",
+    "color6": "#c189af",
+    "color7": "#eee7d9",
+    "color8": "#5a6462",
+    "color9": "#a7946a",
+    "color10": "#f2dd9d",
+    "color11": "#c6ac72",
+    "color12": "#fffbf6",
+    "color13": "#f6caff",
+    "color14": "#df9fca",
+    "color15": "#fbf5e6"
+   },
+   "seconds": 0.11826254300103756
+  },
+  "pywal_stats": {
+   "accent_min": 4.320509621251268,
+   "accents_below_4_5": 1,
+   "bright_min": 4.320509621251268,
+   "fg": 14.15462315250254,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.506392229424812,
+   "accents_below_4_5": 0,
+   "bright_min": 6.197593926571088,
+   "fg": 14.925391091740417,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/undertale-wallhaven-eylook.png",
+  "name": "undertale-wallhaven-eylook.png",
+  "mode": "dark",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/undertale-wallhaven-eylook.png",
+   "alpha": "100",
+   "special": {
+    "background": "#020102",
+    "foreground": "#ebe6e1",
+    "cursor": "#ebe6e1"
+   },
+   "colors": {
+    "color0": "#020102",
+    "color1": "#9D6741",
+    "color2": "#C8AD5C",
+    "color3": "#365587",
+    "color4": "#646791",
+    "color5": "#7881A6",
+    "color6": "#AEA9AF",
+    "color7": "#ebe6e1",
+    "color8": "#a4a19d",
+    "color9": "#9D6741",
+    "color10": "#C8AD5C",
+    "color11": "#365587",
+    "color12": "#646791",
+    "color13": "#7881A6",
+    "color14": "#AEA9AF",
+    "color15": "#ebe6e1"
+   },
+   "seconds": 1.0436153990012826
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/undertale-wallhaven-eylook.png",
+   "alpha": "100",
+   "special": {
+    "background": "#000000",
+    "foreground": "#ece6e8",
+    "cursor": "#ece6e8"
+   },
+   "colors": {
+    "color0": "#000000",
+    "color1": "#787374",
+    "color2": "#8b8586",
+    "color3": "#9d9799",
+    "color4": "#b0aaab",
+    "color5": "#c3bdbf",
+    "color6": "#d7d0d2",
+    "color7": "#ece6e8",
+    "color8": "#5a5a5a",
+    "color9": "#908a8c",
+    "color10": "#a39d9f",
+    "color11": "#b6b0b2",
+    "color12": "#c9c3c5",
+    "color13": "#ddd6d8",
+    "color14": "#f1eaec",
+    "color15": "#faf3f5"
+   },
+   "seconds": 0.2696593459986616
+  },
+  "pywal_stats": {
+   "accent_min": 2.7843910593096868,
+   "accents_below_4_5": 3,
+   "bright_min": 2.7843910593096868,
+   "fg": 16.807320307959785,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.503098279583441,
+   "accents_below_4_5": 0,
+   "bright_min": 6.199939915084425,
+   "fg": 17.05053819651397,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/anime-retro-girl-wallhaven-yq5pwd.jpg",
+  "name": "anime-retro-girl-wallhaven-yq5pwd.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/anime-retro-girl-wallhaven-yq5pwd.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdf8f1",
+    "foreground": "#0C1015",
+    "cursor": "#0C1015"
+   },
+   "colors": {
+    "color0": "#fdf8f1",
+    "color1": "#4A4340",
+    "color2": "#926449",
+    "color3": "#3E925C",
+    "color4": "#B29957",
+    "color5": "#B4A591",
+    "color6": "#D4B99D",
+    "color7": "#0C1015",
+    "color8": "#927f64",
+    "color9": "#4A4340",
+    "color10": "#926449",
+    "color11": "#3E925C",
+    "color12": "#B29957",
+    "color13": "#B4A591",
+    "color14": "#D4B99D",
+    "color15": "#0C1015"
+   },
+   "seconds": 0.4781943259986292
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/anime-retro-girl-wallhaven-yq5pwd.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#feecd3",
+    "foreground": "#0a191a",
+    "cursor": "#0a191a"
+   },
+   "colors": {
+    "color0": "#feecd3",
+    "color1": "#197277",
+    "color2": "#876737",
+    "color3": "#1c4551",
+    "color4": "#1c2f2a",
+    "color5": "#285125",
+    "color6": "#577600",
+    "color7": "#0a191a",
+    "color8": "#988771",
+    "color9": "#005a5e",
+    "color10": "#725015",
+    "color11": "#00303d",
+    "color12": "#071c17",
+    "color13": "#0c3c0a",
+    "color14": "#445e00",
+    "color15": "#031011"
+   },
+   "seconds": 0.04221364799741423
+  },
+  "pywal_stats": {
+   "accent_min": 1.7703469486367926,
+   "accents_below_4_5": 4,
+   "bright_min": 1.7703469486367926,
+   "fg": 18.05748733339139,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.509557141759119,
+   "accents_below_4_5": 0,
+   "bright_min": 6.316771737839493,
+   "fg": 15.556922824677946,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-beach-wallhaven-9mzm21.jpg",
+  "name": "berserk-beach-wallhaven-9mzm21.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-beach-wallhaven-9mzm21.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fafbf6",
+    "foreground": "#191217",
+    "cursor": "#191217"
+   },
+   "colors": {
+    "color0": "#fafbf6",
+    "color1": "#A98A72",
+    "color2": "#DD9F6E",
+    "color3": "#717E82",
+    "color4": "#6C9C9D",
+    "color5": "#9FA195",
+    "color6": "#BBBEA6",
+    "color7": "#191217",
+    "color8": "#888b78",
+    "color9": "#A98A72",
+    "color10": "#DD9F6E",
+    "color11": "#717E82",
+    "color12": "#6C9C9D",
+    "color13": "#9FA195",
+    "color14": "#BBBEA6",
+    "color15": "#191217"
+   },
+   "seconds": 1.0075237240016577
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-beach-wallhaven-9mzm21.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#ffeae2",
+    "foreground": "#1c1318",
+    "cursor": "#1c1318"
+   },
+   "colors": {
+    "color0": "#ffeae2",
+    "color1": "#21181d",
+    "color2": "#8e633a",
+    "color3": "#68554f",
+    "color4": "#4c403f",
+    "color5": "#49746a",
+    "color6": "#302622",
+    "color7": "#1c1318",
+    "color8": "#98857e",
+    "color9": "#0f060b",
+    "color10": "#794b1a",
+    "color11": "#523f39",
+    "color12": "#372b2a",
+    "color13": "#2d5e53",
+    "color14": "#1d130f",
+    "color15": "#130a0f"
+   },
+   "seconds": 0.05956697099827579
+  },
+  "pywal_stats": {
+   "accent_min": 1.83103442514424,
+   "accents_below_4_5": 6,
+   "bright_min": 1.83103442514424,
+   "fg": 17.71085122911386,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.53437650518279,
+   "accents_below_4_5": 0,
+   "bright_min": 6.385517078255585,
+   "fg": 15.678038031745018,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-casca-wallhaven-6o5ly7.png",
+  "name": "berserk-casca-wallhaven-6o5ly7.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-casca-wallhaven-6o5ly7.png",
+   "alpha": "100",
+   "special": {
+    "background": "#ffffff",
+    "foreground": "#000000",
+    "cursor": "#000000"
+   },
+   "colors": {
+    "color0": "#ffffff",
+    "color1": "#999999",
+    "color2": "#A7A7A7",
+    "color3": "#B7B7B7",
+    "color4": "#CFCFCF",
+    "color5": "#E7E7E7",
+    "color6": "#F4F4F4",
+    "color7": "#000000",
+    "color8": "#999999",
+    "color9": "#999999",
+    "color10": "#A7A7A7",
+    "color11": "#B7B7B7",
+    "color12": "#CFCFCF",
+    "color13": "#E7E7E7",
+    "color14": "#F4F4F4",
+    "color15": "#000000"
+   },
+   "seconds": 3.294523159998789
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-casca-wallhaven-6o5ly7.png",
+   "alpha": "100",
+   "special": {
+    "background": "#ffffff",
+    "foreground": "#161616",
+    "cursor": "#161616"
+   },
+   "colors": {
+    "color0": "#ffffff",
+    "color1": "#767676",
+    "color2": "#656565",
+    "color3": "#545454",
+    "color4": "#444444",
+    "color5": "#343434",
+    "color6": "#252525",
+    "color7": "#161616",
+    "color8": "#949494",
+    "color9": "#606060",
+    "color10": "#4f4f4f",
+    "color11": "#3f3f3f",
+    "color12": "#2f2f2f",
+    "color13": "#212121",
+    "color14": "#131313",
+    "color15": "#0d0d0d"
+   },
+   "seconds": 0.04891675199905876
+  },
+  "pywal_stats": {
+   "accent_min": 1.099866662818517,
+   "accents_below_4_5": 6,
+   "bright_min": 1.099866662818517,
+   "fg": 21.0,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.542224959605253,
+   "accents_below_4_5": 0,
+   "bright_min": 6.288529680665899,
+   "fg": 18.096211979655724,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-guts-bw-wallhaven-pow9e3.png",
+  "name": "berserk-guts-bw-wallhaven-pow9e3.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-guts-bw-wallhaven-pow9e3.png",
+   "alpha": "100",
+   "special": {
+    "background": "#f8f6f2",
+    "foreground": "#1F262B",
+    "cursor": "#1F262B"
+   },
+   "colors": {
+    "color0": "#f8f6f2",
+    "color1": "#7F8074",
+    "color2": "#8A887A",
+    "color3": "#999585",
+    "color4": "#A5A08D",
+    "color5": "#B3AB96",
+    "color6": "#C1B79E",
+    "color7": "#1F262B",
+    "color8": "#7e7666",
+    "color9": "#7F8074",
+    "color10": "#8A887A",
+    "color11": "#999585",
+    "color12": "#A5A08D",
+    "color13": "#B3AB96",
+    "color14": "#C1B79E",
+    "color15": "#1F262B"
+   },
+   "seconds": 7.666757040002267
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-guts-bw-wallhaven-pow9e3.png",
+   "alpha": "100",
+   "special": {
+    "background": "#faeed3",
+    "foreground": "#161710",
+    "cursor": "#161710"
+   },
+   "colors": {
+    "color0": "#faeed3",
+    "color1": "#6d6d66",
+    "color2": "#5c5c55",
+    "color3": "#4b4c44",
+    "color4": "#3c3c35",
+    "color5": "#2d2d26",
+    "color6": "#1e1f18",
+    "color7": "#161710",
+    "color8": "#948971",
+    "color9": "#57574f",
+    "color10": "#46463f",
+    "color11": "#36372f",
+    "color12": "#272821",
+    "color13": "#191a13",
+    "color14": "#0c0d07",
+    "color15": "#0e0e08"
+   },
+   "seconds": 0.2208730270031083
+  },
+  "pywal_stats": {
+   "accent_min": 1.8468419015905857,
+   "accents_below_4_5": 6,
+   "bright_min": 1.8468419015905857,
+   "fg": 14.197241052089014,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.525368729953933,
+   "accents_below_4_5": 0,
+   "bright_min": 6.328543618543441,
+   "fg": 15.663927606071434,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-guts-schierke-wallhaven-vpg798.jpg",
+  "name": "berserk-guts-schierke-wallhaven-vpg798.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-guts-schierke-wallhaven-vpg798.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fcfbf9",
+    "foreground": "#171722",
+    "cursor": "#171722"
+   },
+   "colors": {
+    "color0": "#fcfbf9",
+    "color1": "#7F7E86",
+    "color2": "#A7A19C",
+    "color3": "#C8B7AD",
+    "color4": "#D3C9B7",
+    "color5": "#B9BDC2",
+    "color6": "#D5D0C8",
+    "color7": "#171722",
+    "color8": "#8e8a84",
+    "color9": "#7F7E86",
+    "color10": "#A7A19C",
+    "color11": "#C8B7AD",
+    "color12": "#D3C9B7",
+    "color13": "#B9BDC2",
+    "color14": "#D5D0C8",
+    "color15": "#171722"
+   },
+   "seconds": 1.0559901099986746
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-guts-schierke-wallhaven-vpg798.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f6ede2",
+    "foreground": "#1a1512",
+    "cursor": "#1a1512"
+   },
+   "colors": {
+    "color0": "#f6ede2",
+    "color1": "#726b68",
+    "color2": "#605a57",
+    "color3": "#4f4a46",
+    "color4": "#3f3a37",
+    "color5": "#302b28",
+    "color6": "#211d1a",
+    "color7": "#1a1512",
+    "color8": "#91887f",
+    "color9": "#5b5551",
+    "color10": "#4b4441",
+    "color11": "#3a3531",
+    "color12": "#2b2623",
+    "color13": "#1d1815",
+    "color14": "#0f0b08",
+    "color15": "#110c0a"
+   },
+   "seconds": 0.05188481799996225
+  },
+  "pywal_stats": {
+   "accent_min": 1.4837396689260534,
+   "accents_below_4_5": 6,
+   "bright_min": 1.4837396689260534,
+   "fg": 17.17795848677201,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.511793516747614,
+   "accents_below_4_5": 0,
+   "bright_min": 6.332571051234455,
+   "fg": 15.630724575208617,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-schierke-wallhaven-lqdqoq.jpg",
+  "name": "berserk-schierke-wallhaven-lqdqoq.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-schierke-wallhaven-lqdqoq.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdfdfd",
+    "foreground": "#020202",
+    "cursor": "#020202"
+   },
+   "colors": {
+    "color0": "#fdfdfd",
+    "color1": "#7F8080",
+    "color2": "#8F8F8F",
+    "color3": "#9FA09F",
+    "color4": "#AFB0AF",
+    "color5": "#BFC0BF",
+    "color6": "#CFCFCF",
+    "color7": "#020202",
+    "color8": "#949494",
+    "color9": "#7F8080",
+    "color10": "#8F8F8F",
+    "color11": "#9FA09F",
+    "color12": "#AFB0AF",
+    "color13": "#BFC0BF",
+    "color14": "#CFCFCF",
+    "color15": "#020202"
+   },
+   "seconds": 1.1585702510019473
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-schierke-wallhaven-lqdqoq.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#efefef",
+    "foreground": "#161616",
+    "cursor": "#161616"
+   },
+   "colors": {
+    "color0": "#efefef",
+    "color1": "#6d6d6c",
+    "color2": "#5c5c5c",
+    "color3": "#4b4c4b",
+    "color4": "#3c3c3c",
+    "color5": "#2d2d2d",
+    "color6": "#1e1f1e",
+    "color7": "#161616",
+    "color8": "#8a8a8a",
+    "color9": "#565656",
+    "color10": "#464646",
+    "color11": "#363736",
+    "color12": "#282828",
+    "color13": "#1a1a1a",
+    "color14": "#0d0d0d",
+    "color15": "#0d0d0d"
+   },
+   "seconds": 0.05844706700008828
+  },
+  "pywal_stats": {
+   "accent_min": 1.5316190136449097,
+   "accents_below_4_5": 6,
+   "bright_min": 1.5316190136449097,
+   "fg": 20.3973649800725,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.504702734108114,
+   "accents_below_4_5": 0,
+   "bright_min": 6.38308285816883,
+   "fg": 15.737796671825873,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-schierke-wallhaven-n6zy9l.jpg",
+  "name": "berserk-schierke-wallhaven-n6zy9l.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-schierke-wallhaven-n6zy9l.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdfdfd",
+    "foreground": "#010101",
+    "cursor": "#010101"
+   },
+   "colors": {
+    "color0": "#fdfdfd",
+    "color1": "#7F8081",
+    "color2": "#8F9090",
+    "color3": "#9FA0A0",
+    "color4": "#AEAEAE",
+    "color5": "#BFC0BF",
+    "color6": "#CFD0CF",
+    "color7": "#010101",
+    "color8": "#949494",
+    "color9": "#7F8081",
+    "color10": "#8F9090",
+    "color11": "#9FA0A0",
+    "color12": "#AEAEAE",
+    "color13": "#BFC0BF",
+    "color14": "#CFD0CF",
+    "color15": "#010101"
+   },
+   "seconds": 1.1556345459976
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-schierke-wallhaven-n6zy9l.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fcfcfc",
+    "foreground": "#161616",
+    "cursor": "#161616"
+   },
+   "colors": {
+    "color0": "#fcfcfc",
+    "color1": "#747575",
+    "color2": "#636463",
+    "color3": "#535353",
+    "color4": "#434343",
+    "color5": "#333333",
+    "color6": "#242424",
+    "color7": "#161616",
+    "color8": "#929393",
+    "color9": "#5e5e5e",
+    "color10": "#4d4d4d",
+    "color11": "#3d3e3d",
+    "color12": "#2e2e2e",
+    "color13": "#202020",
+    "color14": "#121212",
+    "color15": "#0d0d0d"
+   },
+   "seconds": 0.07910812299815007
+  },
+  "pywal_stats": {
+   "accent_min": 1.5206511088967205,
+   "accents_below_4_5": 6,
+   "bright_min": 1.5206511088967205,
+   "fg": 20.520440856377768,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.5046131066962225,
+   "accents_below_4_5": 0,
+   "bright_min": 6.320199752882121,
+   "fg": 17.638555166314273,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-wallhaven-l3zyd2.jpg",
+  "name": "berserk-wallhaven-l3zyd2.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-wallhaven-l3zyd2.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f0f8fb",
+    "foreground": "#0A1770",
+    "cursor": "#0A1770"
+   },
+   "colors": {
+    "color0": "#f0f8fb",
+    "color1": "#2D53A8",
+    "color2": "#3159A6",
+    "color3": "#4A4A99",
+    "color4": "#515BA4",
+    "color5": "#89669C",
+    "color6": "#64A3D2",
+    "color7": "#0A1770",
+    "color8": "#607e89",
+    "color9": "#2D53A8",
+    "color10": "#3159A6",
+    "color11": "#4A4A99",
+    "color12": "#515BA4",
+    "color13": "#89669C",
+    "color14": "#64A3D2",
+    "color15": "#0A1770"
+   },
+   "seconds": 1.3066072840010747
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-wallhaven-l3zyd2.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#e6efff",
+    "foreground": "#12161f",
+    "cursor": "#12161f"
+   },
+   "colors": {
+    "color0": "#e6efff",
+    "color1": "#0b1d75",
+    "color2": "#1e4aa0",
+    "color3": "#3d6db2",
+    "color4": "#437380",
+    "color5": "#4c004f",
+    "color6": "#5a0005",
+    "color7": "#12161f",
+    "color8": "#828a99",
+    "color9": "#04005a",
+    "color10": "#002f8e",
+    "color11": "#20549f",
+    "color12": "#255d6b",
+    "color13": "#2e0030",
+    "color14": "#380002",
+    "color15": "#090d16"
+   },
+   "seconds": 0.03266901599999983
+  },
+  "pywal_stats": {
+   "accent_min": 2.5319779174568873,
+   "accents_below_4_5": 2,
+   "bright_min": 2.5319779174568873,
+   "fg": 14.257721370979136,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.506414389726796,
+   "accents_below_4_5": 0,
+   "bright_min": 6.355281314749486,
+   "fg": 15.647402903251816,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-wallhaven-vppv3l.png",
+  "name": "berserk-wallhaven-vppv3l.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-wallhaven-vppv3l.png",
+   "alpha": "100",
+   "special": {
+    "background": "#edeae7",
+    "foreground": "#000000",
+    "cursor": "#000000"
+   },
+   "colors": {
+    "color0": "#edeae7",
+    "color1": "#52453B",
+    "color2": "#7A4731",
+    "color3": "#433D40",
+    "color4": "#5D524B",
+    "color5": "#823D29",
+    "color6": "#844A33",
+    "color7": "#000000",
+    "color8": "#54453a",
+    "color9": "#52453B",
+    "color10": "#7A4731",
+    "color11": "#433D40",
+    "color12": "#5D524B",
+    "color13": "#823D29",
+    "color14": "#844A33",
+    "color15": "#000000"
+   },
+   "seconds": 1.8119371550019423
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-wallhaven-vppv3l.png",
+   "alpha": "100",
+   "special": {
+    "background": "#efefef",
+    "foreground": "#161616",
+    "cursor": "#161616"
+   },
+   "colors": {
+    "color0": "#efefef",
+    "color1": "#6d6d6c",
+    "color2": "#5c5c5b",
+    "color3": "#4c4b4b",
+    "color4": "#3c3b3b",
+    "color5": "#2d2c2c",
+    "color6": "#1e1e1d",
+    "color7": "#161616",
+    "color8": "#8a8a8a",
+    "color9": "#575656",
+    "color10": "#474646",
+    "color11": "#373636",
+    "color12": "#282727",
+    "color13": "#191919",
+    "color14": "#0c0c0c",
+    "color15": "#0e0d0d"
+   },
+   "seconds": 0.08891563900033361
+  },
+  "pywal_stats": {
+   "accent_min": 5.824960211722439,
+   "accents_below_4_5": 0,
+   "bright_min": 5.824960211722439,
+   "fg": 17.523936764957163,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.504702734108114,
+   "accents_below_4_5": 0,
+   "bright_min": 6.361824803680519,
+   "fg": 15.737796671825873,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/berserk-witch-tree-wallhaven-1qdk61.jpg",
+  "name": "berserk-witch-tree-wallhaven-1qdk61.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-witch-tree-wallhaven-1qdk61.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fcfaf6",
+    "foreground": "#182025",
+    "cursor": "#182025"
+   },
+   "colors": {
+    "color0": "#fcfaf6",
+    "color1": "#979585",
+    "color2": "#AEA995",
+    "color3": "#B1AB97",
+    "color4": "#C1B79E",
+    "color5": "#C5BCA4",
+    "color6": "#D4C6AB",
+    "color7": "#182025",
+    "color8": "#908775",
+    "color9": "#979585",
+    "color10": "#AEA995",
+    "color11": "#B1AB97",
+    "color12": "#C1B79E",
+    "color13": "#C5BCA4",
+    "color14": "#D4C6AB",
+    "color15": "#182025"
+   },
+   "seconds": 2.3587633179995464
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/berserk-witch-tree-wallhaven-1qdk61.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fceed2",
+    "foreground": "#19160b",
+    "cursor": "#19160b"
+   },
+   "colors": {
+    "color0": "#fceed2",
+    "color1": "#716d61",
+    "color2": "#605c50",
+    "color3": "#4f4c40",
+    "color4": "#403c30",
+    "color5": "#302d22",
+    "color6": "#221e14",
+    "color7": "#19160b",
+    "color8": "#95896f",
+    "color9": "#5b5749",
+    "color10": "#4a4639",
+    "color11": "#3b362a",
+    "color12": "#2c281b",
+    "color13": "#1d1a0e",
+    "color14": "#100c03",
+    "color15": "#100d04"
+   },
+   "seconds": 0.1027869199970155
+  },
+  "pywal_stats": {
+   "accent_min": 1.6160399600542565,
+   "accents_below_4_5": 6,
+   "bright_min": 1.6160399600542565,
+   "fg": 15.834598437259102,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.504820437576442,
+   "accents_below_4_5": 0,
+   "bright_min": 6.300808062078994,
+   "fg": 15.762811044115171,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/bloodborne-doll-and-hunter-wallhaven-4dmvlm.jpg",
+  "name": "bloodborne-doll-and-hunter-wallhaven-4dmvlm.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-doll-and-hunter-wallhaven-4dmvlm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f5f8f7",
+    "foreground": "#171615",
+    "cursor": "#171615"
+   },
+   "colors": {
+    "color0": "#f5f8f7",
+    "color1": "#4A5251",
+    "color2": "#58686D",
+    "color3": "#636966",
+    "color4": "#938968",
+    "color5": "#677A84",
+    "color6": "#758990",
+    "color7": "#171615",
+    "color8": "#737e7b",
+    "color9": "#4A5251",
+    "color10": "#58686D",
+    "color11": "#636966",
+    "color12": "#938968",
+    "color13": "#677A84",
+    "color14": "#758990",
+    "color15": "#171615"
+   },
+   "seconds": 0.7011854789998324
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-doll-and-hunter-wallhaven-4dmvlm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#e2f3f6",
+    "foreground": "#121716",
+    "cursor": "#121716"
+   },
+   "colors": {
+    "color0": "#e2f3f6",
+    "color1": "#686f6d",
+    "color2": "#585e5c",
+    "color3": "#484d4c",
+    "color4": "#383d3c",
+    "color5": "#292e2c",
+    "color6": "#1a1f1e",
+    "color7": "#121716",
+    "color8": "#7e8d90",
+    "color9": "#525856",
+    "color10": "#424846",
+    "color11": "#323837",
+    "color12": "#232927",
+    "color13": "#151b19",
+    "color14": "#080e0c",
+    "color15": "#0a0e0d"
+   },
+   "seconds": 0.015386256000056164
+  },
+  "pywal_stats": {
+   "accent_min": 3.2652090402300624,
+   "accents_below_4_5": 3,
+   "bright_min": 3.2652090402300624,
+   "fg": 16.912332091520632,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.50252143047245,
+   "accents_below_4_5": 0,
+   "bright_min": 6.363632240218566,
+   "fg": 15.85078733761521,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/bloodborne-eileen-wallhaven-kwerp6.jpg",
+  "name": "bloodborne-eileen-wallhaven-kwerp6.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-eileen-wallhaven-kwerp6.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f3f8f8",
+    "foreground": "#131B19",
+    "cursor": "#131B19"
+   },
+   "colors": {
+    "color0": "#f3f8f8",
+    "color1": "#A15458",
+    "color2": "#3E827A",
+    "color3": "#54827C",
+    "color4": "#428C85",
+    "color5": "#69938E",
+    "color6": "#679792",
+    "color7": "#131B19",
+    "color8": "#6b7f7e",
+    "color9": "#A15458",
+    "color10": "#3E827A",
+    "color11": "#54827C",
+    "color12": "#428C85",
+    "color13": "#69938E",
+    "color14": "#679792",
+    "color15": "#131B19"
+   },
+   "seconds": 0.7162959779998346
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-eileen-wallhaven-kwerp6.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#d3f8f4",
+    "foreground": "#0b1917",
+    "cursor": "#0b1917"
+   },
+   "colors": {
+    "color0": "#d3f8f4",
+    "color1": "#497670",
+    "color2": "#1f2f2d",
+    "color3": "#395551",
+    "color4": "#84464a",
+    "color5": "#b64950",
+    "color6": "#567089",
+    "color7": "#0b1917",
+    "color8": "#6f918e",
+    "color9": "#2d5f5a",
+    "color10": "#0a1c1a",
+    "color11": "#20403c",
+    "color12": "#6f2d33",
+    "color13": "#a02836",
+    "color14": "#3d5a74",
+    "color15": "#04100f"
+   },
+   "seconds": 0.02662883900120505
+  },
+  "pywal_stats": {
+   "accent_min": 3.0526760812953184,
+   "accents_below_4_5": 5,
+   "bright_min": 3.0526760812953184,
+   "fg": 16.34823496913213,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.503456255275774,
+   "accents_below_4_5": 0,
+   "bright_min": 6.351727412798967,
+   "fg": 15.873549103800663,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/bloodborne-wallhaven-g8o7ze.jpg",
+  "name": "bloodborne-wallhaven-g8o7ze.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-wallhaven-g8o7ze.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f0eeed",
+    "foreground": "#151313",
+    "cursor": "#151313"
+   },
+   "colors": {
+    "color0": "#f0eeed",
+    "color1": "#46423D",
+    "color2": "#64493D",
+    "color3": "#534E49",
+    "color4": "#645C54",
+    "color5": "#5F605B",
+    "color6": "#6C645B",
+    "color7": "#151313",
+    "color8": "#5e5852",
+    "color9": "#46423D",
+    "color10": "#64493D",
+    "color11": "#534E49",
+    "color12": "#645C54",
+    "color13": "#5F605B",
+    "color14": "#6C645B",
+    "color15": "#151313"
+   },
+   "seconds": 0.9931775359982566
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/bloodborne-wallhaven-g8o7ze.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f6ede4",
+    "foreground": "#181514",
+    "cursor": "#181514"
+   },
+   "colors": {
+    "color0": "#f6ede4",
+    "color1": "#6f6c6a",
+    "color2": "#5e5b59",
+    "color3": "#4d4a48",
+    "color4": "#3d3a38",
+    "color5": "#2e2b29",
+    "color6": "#1f1d1b",
+    "color7": "#181514",
+    "color8": "#918880",
+    "color9": "#595653",
+    "color10": "#484543",
+    "color11": "#383533",
+    "color12": "#292624",
+    "color13": "#1b1816",
+    "color14": "#0d0b09",
+    "color15": "#0f0d0b"
+   },
+   "seconds": 0.06879411499903654
+  },
+  "pywal_stats": {
+   "accent_min": 5.0276703272388605,
+   "accents_below_4_5": 0,
+   "bright_min": 5.0276703272388605,
+   "fg": 16.005940881058464,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.505413901356976,
+   "accents_below_4_5": 0,
+   "bright_min": 6.301229458969621,
+   "fg": 15.700087350211659,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/cosmic-blue-2.png",
+  "name": "cosmic-blue-2.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/cosmic-blue-2.png",
+   "alpha": "100",
+   "special": {
+    "background": "#e2f3fd",
+    "foreground": "#091D2F",
+    "cursor": "#091D2F"
+   },
+   "colors": {
+    "color0": "#e2f3fd",
+    "color1": "#2B4377",
+    "color2": "#18548E",
+    "color3": "#2C5191",
+    "color4": "#2365A6",
+    "color5": "#2B6AB1",
+    "color6": "#3179C6",
+    "color7": "#091D2F",
+    "color8": "#276b91",
+    "color9": "#2B4377",
+    "color10": "#18548E",
+    "color11": "#2C5191",
+    "color12": "#2365A6",
+    "color13": "#2B6AB1",
+    "color14": "#3179C6",
+    "color15": "#091D2F"
+   },
+   "seconds": 4.8129560419984045
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/cosmic-blue-2.png",
+   "alpha": "100",
+   "special": {
+    "background": "#e6f0ff",
+    "foreground": "#10161f",
+    "cursor": "#10161f"
+   },
+   "colors": {
+    "color0": "#e6f0ff",
+    "color1": "#14233b",
+    "color2": "#203f6d",
+    "color3": "#2962a5",
+    "color4": "#301d35",
+    "color5": "#371819",
+    "color6": "#322205",
+    "color7": "#10161f",
+    "color8": "#818b98",
+    "color9": "#021028",
+    "color10": "#06295a",
+    "color11": "#004a92",
+    "color12": "#1d0922",
+    "color13": "#240407",
+    "color14": "#1c1000",
+    "color15": "#080d16"
+   },
+   "seconds": 0.23867460900146398
+  },
+  "pywal_stats": {
+   "accent_min": 3.9462535079871066,
+   "accents_below_4_5": 1,
+   "bright_min": 3.9462535079871066,
+   "fg": 15.037633492899014,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 5.3986315576386374,
+   "accents_below_4_5": 0,
+   "bright_min": 7.630842262310724,
+   "fg": 15.798831451667198,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/cosmic-blue-4.png",
+  "name": "cosmic-blue-4.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/cosmic-blue-4.png",
+   "alpha": "100",
+   "special": {
+    "background": "#edfbfd",
+    "foreground": "#03111E",
+    "cursor": "#03111E"
+   },
+   "colors": {
+    "color0": "#edfbfd",
+    "color1": "#125987",
+    "color2": "#176896",
+    "color3": "#1A78A6",
+    "color4": "#2379A2",
+    "color5": "#228BB5",
+    "color6": "#2FA6CA",
+    "color7": "#03111E",
+    "color8": "#518a92",
+    "color9": "#125987",
+    "color10": "#176896",
+    "color11": "#1A78A6",
+    "color12": "#2379A2",
+    "color13": "#228BB5",
+    "color14": "#2FA6CA",
+    "color15": "#03111E"
+   },
+   "seconds": 1.8201829530007672
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/cosmic-blue-4.png",
+   "alpha": "100",
+   "special": {
+    "background": "#e0f2ff",
+    "foreground": "#0f171f",
+    "cursor": "#0f171f"
+   },
+   "colors": {
+    "color0": "#e0f2ff",
+    "color1": "#041d34",
+    "color2": "#0a3b63",
+    "color3": "#186a98",
+    "color4": "#24132e",
+    "color5": "#310f15",
+    "color6": "#2a1700",
+    "color7": "#0f171f",
+    "color8": "#7c8c98",
+    "color9": "#000a1b",
+    "color10": "#002746",
+    "color11": "#00537c",
+    "color12": "#12021c",
+    "color13": "#1c0005",
+    "color14": "#120700",
+    "color15": "#070e16"
+   },
+   "seconds": 0.2373110060034378
+  },
+  "pywal_stats": {
+   "accent_min": 2.6679578458660504,
+   "accents_below_4_5": 2,
+   "bright_min": 2.6679578458660504,
+   "fg": 17.97077279437812,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 5.1533699883682065,
+   "accents_below_4_5": 0,
+   "bright_min": 7.24358262902967,
+   "fg": 15.752133753029632,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/dandadan-wallhaven-yxd17l.png",
+  "name": "dandadan-wallhaven-yxd17l.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/dandadan-wallhaven-yxd17l.png",
+   "alpha": "100",
+   "special": {
+    "background": "#fefdfd",
+    "foreground": "#331315",
+    "cursor": "#331315"
+   },
+   "colors": {
+    "color0": "#fefdfd",
+    "color1": "#EB3B9B",
+    "color2": "#E9609F",
+    "color3": "#6DBEE5",
+    "color4": "#E79DA1",
+    "color5": "#D6C4B6",
+    "color6": "#F7C6C9",
+    "color7": "#331315",
+    "color8": "#959392",
+    "color9": "#EB3B9B",
+    "color10": "#E9609F",
+    "color11": "#6DBEE5",
+    "color12": "#E79DA1",
+    "color13": "#D6C4B6",
+    "color14": "#F7C6C9",
+    "color15": "#331315"
+   },
+   "seconds": 1.3631621710010222
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/dandadan-wallhaven-yxd17l.png",
+   "alpha": "100",
+   "special": {
+    "background": "#feebdb",
+    "foreground": "#1e1311",
+    "cursor": "#1e1311"
+   },
+   "colors": {
+    "color0": "#feebdb",
+    "color1": "#d90d19",
+    "color2": "#a2121a",
+    "color3": "#d20472",
+    "color4": "#8f6061",
+    "color5": "#6a2b34",
+    "color6": "#44191c",
+    "color7": "#1e1311",
+    "color8": "#988678",
+    "color9": "#b2000e",
+    "color10": "#7f000c",
+    "color11": "#ac005b",
+    "color12": "#7a484a",
+    "color13": "#55101f",
+    "color14": "#2f0309",
+    "color15": "#150a09"
+   },
+   "seconds": 0.2019039340011659
+  },
+  "pywal_stats": {
+   "accent_min": 1.4905473924839727,
+   "accents_below_4_5": 6,
+   "bright_min": 1.4905473924839727,
+   "fg": 16.616051646666893,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.505375334410425,
+   "accents_below_4_5": 0,
+   "bright_min": 6.237232997717342,
+   "fg": 15.669021826513246,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/dark-souls-1-widescreen-v2.jpg",
+  "name": "dark-souls-1-widescreen-v2.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-1-widescreen-v2.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f1f5f2",
+    "foreground": "#1E2B3A",
+    "cursor": "#1E2B3A"
+   },
+   "colors": {
+    "color0": "#f1f5f2",
+    "color1": "#3F6163",
+    "color2": "#466469",
+    "color3": "#57636A",
+    "color4": "#7A8C6C",
+    "color5": "#A4996D",
+    "color6": "#667686",
+    "color7": "#1E2B3A",
+    "color8": "#637166",
+    "color9": "#3F6163",
+    "color10": "#466469",
+    "color11": "#57636A",
+    "color12": "#7A8C6C",
+    "color13": "#A4996D",
+    "color14": "#667686",
+    "color15": "#1E2B3A"
+   },
+   "seconds": 0.7793874420021893
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-1-widescreen-v2.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#d4f6fb",
+    "foreground": "#0e171f",
+    "cursor": "#0e171f"
+   },
+   "colors": {
+    "color0": "#d4f6fb",
+    "color1": "#273542",
+    "color2": "#4e774a",
+    "color3": "#5f6b77",
+    "color4": "#886738",
+    "color5": "#423a4b",
+    "color6": "#412d31",
+    "color7": "#0e171f",
+    "color8": "#709095",
+    "color9": "#12212f",
+    "color10": "#346130",
+    "color11": "#485561",
+    "color12": "#735017",
+    "color13": "#2d2537",
+    "color14": "#2d191d",
+    "color15": "#060e15"
+   },
+   "seconds": 0.04982497699893429
+  },
+  "pywal_stats": {
+   "accent_min": 2.5943097693877535,
+   "accents_below_4_5": 3,
+   "bright_min": 2.5943097693877535,
+   "fg": 13.054176857529807,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.524063419418008,
+   "accents_below_4_5": 0,
+   "bright_min": 6.339236149085042,
+   "fg": 15.82640777029689,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/dark-souls-1-widescreen.jpg",
+  "name": "dark-souls-1-widescreen.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-1-widescreen.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f6f6f7",
+    "foreground": "#3D4640",
+    "cursor": "#3D4640"
+   },
+   "colors": {
+    "color0": "#f6f6f7",
+    "color1": "#6E7B83",
+    "color2": "#738D91",
+    "color3": "#60C7BB",
+    "color4": "#919B9C",
+    "color5": "#ABB2B5",
+    "color6": "#B6C3AE",
+    "color7": "#3D4640",
+    "color8": "#75787a",
+    "color9": "#6E7B83",
+    "color10": "#738D91",
+    "color11": "#60C7BB",
+    "color12": "#919B9C",
+    "color13": "#ABB2B5",
+    "color14": "#B6C3AE",
+    "color15": "#3D4640"
+   },
+   "seconds": 0.7252034949997324
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-1-widescreen.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#e9f0f3",
+    "foreground": "#0d181a",
+    "cursor": "#0d181a"
+   },
+   "colors": {
+    "color0": "#e9f0f3",
+    "color1": "#636f72",
+    "color2": "#525e61",
+    "color3": "#414e50",
+    "color4": "#323e40",
+    "color5": "#232e31",
+    "color6": "#141f21",
+    "color7": "#0d181a",
+    "color8": "#848b8e",
+    "color9": "#4b595c",
+    "color10": "#3b484b",
+    "color11": "#2c393b",
+    "color12": "#1d2a2c",
+    "color13": "#0f1b1e",
+    "color14": "#040d10",
+    "color15": "#050f11"
+   },
+   "seconds": 0.0470329119998496
+  },
+  "pywal_stats": {
+   "accent_min": 1.704674149457392,
+   "accents_below_4_5": 6,
+   "bright_min": 1.704674149457392,
+   "fg": 9.049943091810071,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.502516820428712,
+   "accents_below_4_5": 0,
+   "bright_min": 6.321574938653499,
+   "fg": 15.673211729619073,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/dark-souls-artorias-wallhaven-8ge2wo.jpg",
+  "name": "dark-souls-artorias-wallhaven-8ge2wo.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-artorias-wallhaven-8ge2wo.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f0f3f7",
+    "foreground": "#111216",
+    "cursor": "#111216"
+   },
+   "colors": {
+    "color0": "#f0f3f7",
+    "color1": "#4C556C",
+    "color2": "#505667",
+    "color3": "#65708E",
+    "color4": "#526AAF",
+    "color5": "#857D89",
+    "color6": "#7786A6",
+    "color7": "#111216",
+    "color8": "#606a7b",
+    "color9": "#4C556C",
+    "color10": "#505667",
+    "color11": "#65708E",
+    "color12": "#526AAF",
+    "color13": "#857D89",
+    "color14": "#7786A6",
+    "color15": "#111216"
+   },
+   "seconds": 0.45383393399970373
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/dark-souls-artorias-wallhaven-8ge2wo.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#e8efff",
+    "foreground": "#12161f",
+    "cursor": "#12161f"
+   },
+   "colors": {
+    "color0": "#e8efff",
+    "color1": "#686c79",
+    "color2": "#575b67",
+    "color3": "#464b56",
+    "color4": "#373b46",
+    "color5": "#282c36",
+    "color6": "#1a1d27",
+    "color7": "#12161f",
+    "color8": "#848a98",
+    "color9": "#515663",
+    "color10": "#414552",
+    "color11": "#313642",
+    "color12": "#222732",
+    "color13": "#151923",
+    "color14": "#080b15",
+    "color15": "#0a0d16"
+   },
+   "seconds": 0.044247980000363896
+  },
+  "pywal_stats": {
+   "accent_min": 3.2842764955048764,
+   "accents_below_4_5": 3,
+   "bright_min": 3.2842764955048764,
+   "fg": 16.81759647596151,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.544384763206282,
+   "accents_below_4_5": 0,
+   "bright_min": 6.368680136285769,
+   "fg": 15.704770760131332,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/elden-ring-journey.jpg",
+  "name": "elden-ring-journey.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/elden-ring-journey.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdfdf7",
+    "foreground": "#140A0F",
+    "cursor": "#140A0F"
+   },
+   "colors": {
+    "color0": "#fdfdf7",
+    "color1": "#A09069",
+    "color2": "#DDC363",
+    "color3": "#798085",
+    "color4": "#ABADA0",
+    "color5": "#DCD9A9",
+    "color6": "#F6F0B2",
+    "color7": "#140A0F",
+    "color8": "#91917a",
+    "color9": "#A09069",
+    "color10": "#DDC363",
+    "color11": "#798085",
+    "color12": "#ABADA0",
+    "color13": "#DCD9A9",
+    "color14": "#F6F0B2",
+    "color15": "#140A0F"
+   },
+   "seconds": 0.9850625530016259
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/elden-ring-journey.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f6f4d7",
+    "foreground": "#1d1218",
+    "cursor": "#1d1218"
+   },
+   "colors": {
+    "color0": "#f6f4d7",
+    "color1": "#22171c",
+    "color2": "#777036",
+    "color3": "#3b2a29",
+    "color4": "#6d462b",
+    "color5": "#463a34",
+    "color6": "#25251a",
+    "color7": "#1d1218",
+    "color8": "#8f8d73",
+    "color9": "#10060b",
+    "color10": "#615a13",
+    "color11": "#281616",
+    "color12": "#582f10",
+    "color13": "#322620",
+    "color14": "#131207",
+    "color15": "#140a0f"
+   },
+   "seconds": 0.09131130999958259
+  },
+  "pywal_stats": {
+   "accent_min": 1.1411474529900612,
+   "accents_below_4_5": 6,
+   "bright_min": 1.1411474529900612,
+   "fg": 19.044999492667042,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.533966007231062,
+   "accents_below_4_5": 0,
+   "bright_min": 6.3218697985874135,
+   "fg": 16.35490214399869,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/elden-ring-love.jpg",
+  "name": "elden-ring-love.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/elden-ring-love.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f7f5ef",
+    "foreground": "#3C3831",
+    "cursor": "#3C3831"
+   },
+   "colors": {
+    "color0": "#f7f5ef",
+    "color1": "#926937",
+    "color2": "#96734A",
+    "color3": "#758370",
+    "color4": "#BC883C",
+    "color5": "#C88A34",
+    "color6": "#B08C58",
+    "color7": "#3C3831",
+    "color8": "#7c725a",
+    "color9": "#926937",
+    "color10": "#96734A",
+    "color11": "#758370",
+    "color12": "#BC883C",
+    "color13": "#C88A34",
+    "color14": "#B08C58",
+    "color15": "#3C3831"
+   },
+   "seconds": 0.6304064879986981
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/elden-ring-love.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#feecd3",
+    "foreground": "#1c150c",
+    "cursor": "#1c150c"
+   },
+   "colors": {
+    "color0": "#feecd3",
+    "color1": "#936219",
+    "color2": "#574737",
+    "color3": "#813521",
+    "color4": "#537633",
+    "color5": "#007977",
+    "color6": "#3c6fa8",
+    "color7": "#1c150c",
+    "color8": "#988771",
+    "color9": "#784d00",
+    "color10": "#433221",
+    "color11": "#6b1900",
+    "color12": "#3a600e",
+    "color13": "#00605e",
+    "color14": "#1c5894",
+    "color15": "#130c05"
+   },
+   "seconds": 0.03725496200058842
+  },
+  "pywal_stats": {
+   "accent_min": 2.6974649754796642,
+   "accents_below_4_5": 6,
+   "bright_min": 2.6974649754796642,
+   "fg": 10.688444120715676,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.502965540082536,
+   "accents_below_4_5": 0,
+   "bright_min": 6.318719961807789,
+   "fg": 15.622851477818923,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-fern-wallhaven-e8y51o.jpg",
+  "name": "frieren-fern-wallhaven-e8y51o.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-fern-wallhaven-e8y51o.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdfdfe",
+    "foreground": "#1D1D34",
+    "cursor": "#1D1D34"
+   },
+   "colors": {
+    "color0": "#fdfdfe",
+    "color1": "#4994F7",
+    "color2": "#5AA5F6",
+    "color3": "#6CAEFB",
+    "color4": "#C7A6B1",
+    "color5": "#97ABD5",
+    "color6": "#A5D1FB",
+    "color7": "#1D1D34",
+    "color8": "#929497",
+    "color9": "#4994F7",
+    "color10": "#5AA5F6",
+    "color11": "#6CAEFB",
+    "color12": "#C7A6B1",
+    "color13": "#97ABD5",
+    "color14": "#A5D1FB",
+    "color15": "#1D1D34"
+   },
+   "seconds": 1.160862035001628
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-fern-wallhaven-e8y51o.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f3f8fc",
+    "foreground": "#10161f",
+    "cursor": "#10161f"
+   },
+   "colors": {
+    "color0": "#f3f8fc",
+    "color1": "#2670d5",
+    "color2": "#4d759f",
+    "color3": "#b2438d",
+    "color4": "#c44657",
+    "color5": "#1f1f3c",
+    "color6": "#83324e",
+    "color7": "#10161f",
+    "color8": "#8c9094",
+    "color9": "#0058bb",
+    "color10": "#325e8b",
+    "color11": "#9d1e77",
+    "color12": "#af1f3e",
+    "color13": "#0d0b29",
+    "color14": "#6d1338",
+    "color15": "#080e16"
+   },
+   "seconds": 0.10415640300197992
+  },
+  "pywal_stats": {
+   "accent_min": 1.5753602851378818,
+   "accents_below_4_5": 6,
+   "bright_min": 1.5753602851378818,
+   "fg": 16.169537238402768,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.504470942751292,
+   "accents_below_4_5": 0,
+   "bright_min": 6.309234355295536,
+   "fg": 16.984151283629995,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-field-wide-wallhaven-gpxo17.jpg",
+  "name": "frieren-field-wide-wallhaven-gpxo17.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-field-wide-wallhaven-gpxo17.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fcfaf9",
+    "foreground": "#5F5F57",
+    "cursor": "#5F5F57"
+   },
+   "colors": {
+    "color0": "#fcfaf9",
+    "color1": "#D7B8A2",
+    "color2": "#BEC1B2",
+    "color3": "#D0C9B6",
+    "color4": "#EDD3A2",
+    "color5": "#EED5B9",
+    "color6": "#F0DBC3",
+    "color7": "#5F5F57",
+    "color8": "#8e8881",
+    "color9": "#D7B8A2",
+    "color10": "#BEC1B2",
+    "color11": "#D0C9B6",
+    "color12": "#EDD3A2",
+    "color13": "#EED5B9",
+    "color14": "#F0DBC3",
+    "color15": "#5F5F57"
+   },
+   "seconds": 0.8905958960021962
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-field-wide-wallhaven-gpxo17.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdedd2",
+    "foreground": "#1b150b",
+    "cursor": "#1b150b"
+   },
+   "colors": {
+    "color0": "#fdedd2",
+    "color1": "#7b6a4e",
+    "color2": "#6a4b3b",
+    "color3": "#2a404c",
+    "color4": "#586d53",
+    "color5": "#4a7376",
+    "color6": "#55657f",
+    "color7": "#1b150b",
+    "color8": "#978870",
+    "color9": "#655435",
+    "color10": "#553424",
+    "color11": "#142c38",
+    "color12": "#40573c",
+    "color13": "#2e5d60",
+    "color14": "#3e4e6a",
+    "color15": "#120c04"
+   },
+   "seconds": 0.03965863900157274
+  },
+  "pywal_stats": {
+   "accent_min": 1.291542816856622,
+   "accents_below_4_5": 6,
+   "bright_min": 1.291542816856622,
+   "fg": 6.18850224760887,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.539528548251985,
+   "accents_below_4_5": 0,
+   "bright_min": 6.3423619262531545,
+   "fg": 15.72522568097146,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-grave-wallhaven-7pmgv9.jpg",
+  "name": "frieren-grave-wallhaven-7pmgv9.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-grave-wallhaven-7pmgv9.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdfcfc",
+    "foreground": "#312D3A",
+    "cursor": "#312D3A"
+   },
+   "colors": {
+    "color0": "#fdfcfc",
+    "color1": "#458FC7",
+    "color2": "#6299D2",
+    "color3": "#9A94AD",
+    "color4": "#D0B4BD",
+    "color5": "#9AAED5",
+    "color6": "#B0CEEA",
+    "color7": "#312D3A",
+    "color8": "#918e90",
+    "color9": "#458FC7",
+    "color10": "#6299D2",
+    "color11": "#9A94AD",
+    "color12": "#D0B4BD",
+    "color13": "#9AAED5",
+    "color14": "#B0CEEA",
+    "color15": "#312D3A"
+   },
+   "seconds": 0.9618020429988974
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-grave-wallhaven-7pmgv9.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f2edef",
+    "foreground": "#0f171f",
+    "cursor": "#0f171f"
+   },
+   "colors": {
+    "color0": "#f2edef",
+    "color1": "#216fb7",
+    "color2": "#394260",
+    "color3": "#6c6b75",
+    "color4": "#2c2e40",
+    "color5": "#ac4d66",
+    "color6": "#8957aa",
+    "color7": "#0f171f",
+    "color8": "#8d888a",
+    "color9": "#00589c",
+    "color10": "#242d4c",
+    "color11": "#56555f",
+    "color12": "#191a2d",
+    "color13": "#97304f",
+    "color14": "#743c96",
+    "color15": "#070e16"
+   },
+   "seconds": 0.125426583999797
+  },
+  "pywal_stats": {
+   "accent_min": 1.5942555584349178,
+   "accents_below_4_5": 6,
+   "bright_min": 1.5942555584349178,
+   "fg": 13.085991088441524,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.508832036124302,
+   "accents_below_4_5": 0,
+   "bright_min": 6.305925485052833,
+   "fg": 15.598358106434027,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-green-wallhaven-6dxq67.png",
+  "name": "frieren-green-wallhaven-6dxq67.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-green-wallhaven-6dxq67.png",
+   "alpha": "100",
+   "special": {
+    "background": "#f7f7f7",
+    "foreground": "#081618",
+    "cursor": "#081618"
+   },
+   "colors": {
+    "color0": "#f7f7f7",
+    "color1": "#526E5D",
+    "color2": "#7D7870",
+    "color3": "#72853C",
+    "color4": "#6B8A6D",
+    "color5": "#8D9C70",
+    "color6": "#6F9D88",
+    "color7": "#081618",
+    "color8": "#797b7a",
+    "color9": "#526E5D",
+    "color10": "#7D7870",
+    "color11": "#72853C",
+    "color12": "#6B8A6D",
+    "color13": "#8D9C70",
+    "color14": "#6F9D88",
+    "color15": "#081618"
+   },
+   "seconds": 3.1268396579980617
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-green-wallhaven-6dxq67.png",
+   "alpha": "100",
+   "special": {
+    "background": "#dbf7e6",
+    "foreground": "#0c1915",
+    "cursor": "#0c1915"
+   },
+   "colors": {
+    "color0": "#dbf7e6",
+    "color1": "#225f4f",
+    "color2": "#1d443b",
+    "color3": "#0e1e1f",
+    "color4": "#547562",
+    "color5": "#265972",
+    "color6": "#544b75",
+    "color7": "#0c1915",
+    "color8": "#779181",
+    "color9": "#004939",
+    "color10": "#002f27",
+    "color11": "#000c0e",
+    "color12": "#3b5f4b",
+    "color13": "#00435e",
+    "color14": "#3f3561",
+    "color15": "#05100c"
+   },
+   "seconds": 0.5943376309987798
+  },
+  "pywal_stats": {
+   "accent_min": 2.752385429906063,
+   "accents_below_4_5": 5,
+   "bright_min": 2.752385429906063,
+   "fg": 17.220938402677294,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.504548355840751,
+   "accents_below_4_5": 0,
+   "bright_min": 6.311951269191956,
+   "fg": 15.837616021754721,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-purple-wallhaven-gpl8d3.jpg",
+  "name": "frieren-purple-wallhaven-gpl8d3.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-purple-wallhaven-gpl8d3.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#faf7fa",
+    "foreground": "#040407",
+    "cursor": "#040407"
+   },
+   "colors": {
+    "color0": "#faf7fa",
+    "color1": "#5E5BA2",
+    "color2": "#716CCB",
+    "color3": "#9373BB",
+    "color4": "#7984D0",
+    "color5": "#C3A1B2",
+    "color6": "#A197DD",
+    "color7": "#040407",
+    "color8": "#857c85",
+    "color9": "#5E5BA2",
+    "color10": "#716CCB",
+    "color11": "#9373BB",
+    "color12": "#7984D0",
+    "color13": "#C3A1B2",
+    "color14": "#A197DD",
+    "color15": "#040407"
+   },
+   "seconds": 1.7441908529981447
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-purple-wallhaven-gpl8d3.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fbe7ff",
+    "foreground": "#15151f",
+    "cursor": "#15151f"
+   },
+   "colors": {
+    "color0": "#fbe7ff",
+    "color1": "#6762b5",
+    "color2": "#48437d",
+    "color3": "#1c2242",
+    "color4": "#7c6382",
+    "color5": "#a24f83",
+    "color6": "#aa532b",
+    "color7": "#15151f",
+    "color8": "#958399",
+    "color9": "#5149a2",
+    "color10": "#342b69",
+    "color11": "#0b0e2f",
+    "color12": "#664c6c",
+    "color13": "#8d336e",
+    "color14": "#943800",
+    "color15": "#0c0c16"
+   },
+   "seconds": 0.10328674999982468
+  },
+  "pywal_stats": {
+   "accent_min": 2.179561847754234,
+   "accents_below_4_5": 5,
+   "bright_min": 2.179561847754234,
+   "fg": 19.256617574652616,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.504158963154641,
+   "accents_below_4_5": 0,
+   "bright_min": 6.349253181746597,
+   "fg": 15.510936625868617,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-snow.png",
+  "name": "frieren-snow.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-snow.png",
+   "alpha": "100",
+   "special": {
+    "background": "#fdfdfe",
+    "foreground": "#1B212B",
+    "cursor": "#1B212B"
+   },
+   "colors": {
+    "color0": "#fdfdfe",
+    "color1": "#5F6E99",
+    "color2": "#7478C0",
+    "color3": "#748AB4",
+    "color4": "#9792A3",
+    "color5": "#9FA9D6",
+    "color6": "#C0C0D7",
+    "color7": "#1B212B",
+    "color8": "#929396",
+    "color9": "#5F6E99",
+    "color10": "#7478C0",
+    "color11": "#748AB4",
+    "color12": "#9792A3",
+    "color13": "#9FA9D6",
+    "color14": "#C0C0D7",
+    "color15": "#1B212B"
+   },
+   "seconds": 1.232275355996535
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-snow.png",
+   "alpha": "100",
+   "special": {
+    "background": "#f7f9fc",
+    "foreground": "#10171f",
+    "cursor": "#10171f"
+   },
+   "colors": {
+    "color0": "#f7f9fc",
+    "color1": "#1a3454",
+    "color2": "#3e5b8a",
+    "color3": "#1b212c",
+    "color4": "#64729b",
+    "color5": "#846e6b",
+    "color6": "#484249",
+    "color7": "#10171f",
+    "color8": "#8f9093",
+    "color9": "#021f41",
+    "color10": "#254476",
+    "color11": "#090f19",
+    "color12": "#4d5a87",
+    "color13": "#6e5754",
+    "color14": "#332d34",
+    "color15": "#070e16"
+   },
+   "seconds": 0.2436167640007625
+  },
+  "pywal_stats": {
+   "accent_min": 1.7562554661355072,
+   "accents_below_4_5": 5,
+   "bright_min": 1.7562554661355072,
+   "fg": 15.902493396286692,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.500841177286312,
+   "accents_below_4_5": 0,
+   "bright_min": 6.312267179409947,
+   "fg": 17.09993816752946,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-stars-wallhaven-9deo51.jpg",
+  "name": "frieren-stars-wallhaven-9deo51.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-stars-wallhaven-9deo51.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdfdfe",
+    "foreground": "#15172B",
+    "cursor": "#15172B"
+   },
+   "colors": {
+    "color0": "#fdfdfe",
+    "color1": "#7789A2",
+    "color2": "#739BC7",
+    "color3": "#8B98AE",
+    "color4": "#A0A1B0",
+    "color5": "#A6B0CA",
+    "color6": "#BAC1D3",
+    "color7": "#15172B",
+    "color8": "#939496",
+    "color9": "#7789A2",
+    "color10": "#739BC7",
+    "color11": "#8B98AE",
+    "color12": "#A0A1B0",
+    "color13": "#A6B0CA",
+    "color14": "#BAC1D3",
+    "color15": "#15172B"
+   },
+   "seconds": 3.866464693001035
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-stars-wallhaven-9deo51.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#ecedff",
+    "foreground": "#12161f",
+    "cursor": "#12161f"
+   },
+   "colors": {
+    "color0": "#ecedff",
+    "color1": "#2d3348",
+    "color2": "#3b4a5e",
+    "color3": "#616d81",
+    "color4": "#0d1549",
+    "color5": "#6c3a3c",
+    "color6": "#4a3748",
+    "color7": "#12161f",
+    "color8": "#888899",
+    "color9": "#191f34",
+    "color10": "#253549",
+    "color11": "#4a576b",
+    "color12": "#030034",
+    "color13": "#572226",
+    "color14": "#362334",
+    "color15": "#0a0d16"
+   },
+   "seconds": 0.09360725399892544
+  },
+  "pywal_stats": {
+   "accent_min": 1.772222015703172,
+   "accents_below_4_5": 6,
+   "bright_min": 1.772222015703172,
+   "fg": 17.369298533150797,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.51668889784066,
+   "accents_below_4_5": 0,
+   "bright_min": 6.322218300170888,
+   "fg": 15.62072674728218,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/frieren-sunset.jpg",
+  "name": "frieren-sunset.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-sunset.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fcfaf6",
+    "foreground": "#342316",
+    "cursor": "#342316"
+   },
+   "colors": {
+    "color0": "#fcfaf6",
+    "color1": "#D29E42",
+    "color2": "#E2B067",
+    "color3": "#F4CF6F",
+    "color4": "#CA7D81",
+    "color5": "#CDB68E",
+    "color6": "#DCBA90",
+    "color7": "#342316",
+    "color8": "#8e8775",
+    "color9": "#D29E42",
+    "color10": "#E2B067",
+    "color11": "#F4CF6F",
+    "color12": "#CA7D81",
+    "color13": "#CDB68E",
+    "color14": "#DCBA90",
+    "color15": "#342316"
+   },
+   "seconds": 4.1379741720011225
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/frieren-sunset.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdedd2",
+    "foreground": "#1a150b",
+    "cursor": "#1a150b"
+   },
+   "colors": {
+    "color0": "#fdedd2",
+    "color1": "#8d6601",
+    "color2": "#77462b",
+    "color3": "#412616",
+    "color4": "#40793c",
+    "color5": "#007980",
+    "color6": "#4b6cad",
+    "color7": "#1a150b",
+    "color8": "#978870",
+    "color9": "#715100",
+    "color10": "#622e0e",
+    "color11": "#2d1202",
+    "color12": "#22631f",
+    "color13": "#006066",
+    "color14": "#31549a",
+    "color15": "#110c04"
+   },
+   "seconds": 0.0691742710005201
+  },
+  "pywal_stats": {
+   "accent_min": 1.4387316459524861,
+   "accents_below_4_5": 6,
+   "bright_min": 1.4387316459524861,
+   "fg": 14.409110994817846,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.5016142051643016,
+   "accents_below_4_5": 0,
+   "bright_min": 6.328625098977046,
+   "fg": 15.761680231127354,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-field-wallhaven-96l5xd.png",
+  "name": "ghibli-field-wallhaven-96l5xd.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-field-wallhaven-96l5xd.png",
+   "alpha": "100",
+   "special": {
+    "background": "#eef1ed",
+    "foreground": "#19231A",
+    "cursor": "#19231A"
+   },
+   "colors": {
+    "color0": "#eef1ed",
+    "color1": "#2E4F4A",
+    "color2": "#326557",
+    "color3": "#4B6E4F",
+    "color4": "#4F6057",
+    "color5": "#609342",
+    "color6": "#609659",
+    "color7": "#19231A",
+    "color8": "#556154",
+    "color9": "#2E4F4A",
+    "color10": "#326557",
+    "color11": "#4B6E4F",
+    "color12": "#4F6057",
+    "color13": "#609342",
+    "color14": "#609659",
+    "color15": "#19231A"
+   },
+   "seconds": 1.4474555859997054
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-field-wallhaven-96l5xd.png",
+   "alpha": "100",
+   "special": {
+    "background": "#e1f6df",
+    "foreground": "#0d1914",
+    "cursor": "#0d1914"
+   },
+   "colors": {
+    "color0": "#e1f6df",
+    "color1": "#30453c",
+    "color2": "#4a7152",
+    "color3": "#567801",
+    "color4": "#192122",
+    "color5": "#394e58",
+    "color6": "#3f3d50",
+    "color7": "#0d1914",
+    "color8": "#7d907b",
+    "color9": "#193128",
+    "color10": "#315b3a",
+    "color11": "#436000",
+    "color12": "#070f10",
+    "color13": "#223943",
+    "color14": "#2a293c",
+    "color15": "#05100c"
+   },
+   "seconds": 0.49860803699993994
+  },
+  "pywal_stats": {
+   "accent_min": 3.0712802675158235,
+   "accents_below_4_5": 2,
+   "bright_min": 3.0712802675158235,
+   "fg": 14.221446888041445,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.518896703504997,
+   "accents_below_4_5": 0,
+   "bright_min": 6.336052237387486,
+   "fg": 15.819159402721525,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-9dz1e8.jpg",
+  "name": "ghibli-kiki-wallhaven-9dz1e8.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-9dz1e8.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f6f6f4",
+    "foreground": "#1D2B1E",
+    "cursor": "#1D2B1E"
+   },
+   "colors": {
+    "color0": "#f6f6f4",
+    "color1": "#5F9967",
+    "color2": "#075D88",
+    "color3": "#08668C",
+    "color4": "#2C7391",
+    "color5": "#4F798D",
+    "color6": "#6CAD8C",
+    "color7": "#1D2B1E",
+    "color8": "#76756d",
+    "color9": "#5F9967",
+    "color10": "#075D88",
+    "color11": "#08668C",
+    "color12": "#2C7391",
+    "color13": "#4F798D",
+    "color14": "#6CAD8C",
+    "color15": "#1D2B1E"
+   },
+   "seconds": 1.966252230999089
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-9dz1e8.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#def5ec",
+    "foreground": "#0d181e",
+    "cursor": "#0d181e"
+   },
+   "colors": {
+    "color0": "#def5ec",
+    "color1": "#08638b",
+    "color2": "#40794d",
+    "color3": "#244c33",
+    "color4": "#aa313c",
+    "color5": "#876659",
+    "color6": "#782b30",
+    "color7": "#0d181e",
+    "color8": "#7a8f87",
+    "color9": "#004c6c",
+    "color10": "#206334",
+    "color11": "#06381d",
+    "color12": "#940022",
+    "color13": "#724f41",
+    "color14": "#620b19",
+    "color15": "#050f15"
+   },
+   "seconds": 0.06396667700028047
+  },
+  "pywal_stats": {
+   "accent_min": 2.427798076435155,
+   "accents_below_4_5": 3,
+   "bright_min": 2.427798076435155,
+   "fg": 13.7004234846159,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.50998554207224,
+   "accents_below_4_5": 0,
+   "bright_min": 6.3150558248653486,
+   "fg": 15.754723268462186,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-werlmq.png",
+  "name": "ghibli-kiki-wallhaven-werlmq.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-werlmq.png",
+   "alpha": "100",
+   "special": {
+    "background": "#f6f5f6",
+    "foreground": "#131409",
+    "cursor": "#131409"
+   },
+   "colors": {
+    "color0": "#f6f5f6",
+    "color1": "#6D6558",
+    "color2": "#A93017",
+    "color3": "#985754",
+    "color4": "#84876E",
+    "color5": "#96958E",
+    "color6": "#B09C95",
+    "color7": "#131409",
+    "color8": "#767475",
+    "color9": "#6D6558",
+    "color10": "#A93017",
+    "color11": "#985754",
+    "color12": "#84876E",
+    "color13": "#96958E",
+    "color14": "#B09C95",
+    "color15": "#131409"
+   },
+   "seconds": 1.8821128769995994
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-kiki-wallhaven-werlmq.png",
+   "alpha": "100",
+   "special": {
+    "background": "#fdeae3",
+    "foreground": "#15170d",
+    "cursor": "#15170d"
+   },
+   "colors": {
+    "color0": "#fdeae3",
+    "color1": "#232712",
+    "color2": "#42482d",
+    "color3": "#b73d26",
+    "color4": "#91270e",
+    "color5": "#706b64",
+    "color6": "#1a342e",
+    "color7": "#15170d",
+    "color8": "#97857f",
+    "color9": "#111401",
+    "color10": "#2d3315",
+    "color11": "#9e1b00",
+    "color12": "#711500",
+    "color13": "#5a554d",
+    "color14": "#02211a",
+    "color15": "#0d0e05"
+   },
+   "seconds": 0.35762349300057394
+  },
+  "pywal_stats": {
+   "accent_min": 2.403154731227769,
+   "accents_below_4_5": 3,
+   "bright_min": 2.403154731227769,
+   "fg": 17.063139434026784,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.540908927708337,
+   "accents_below_4_5": 0,
+   "bright_min": 6.354447592955112,
+   "fg": 15.561105769439722,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-1p2ojg.jpg",
+  "name": "ghibli-spirited-away-wallhaven-1p2ojg.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-1p2ojg.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f0eeee",
+    "foreground": "#15161B",
+    "cursor": "#15161B"
+   },
+   "colors": {
+    "color0": "#f0eeee",
+    "color1": "#2A4D76",
+    "color2": "#4F5665",
+    "color3": "#95806A",
+    "color4": "#385B83",
+    "color5": "#2D638B",
+    "color6": "#536C92",
+    "color7": "#15161B",
+    "color8": "#5d5855",
+    "color9": "#2A4D76",
+    "color10": "#4F5665",
+    "color11": "#95806A",
+    "color12": "#385B83",
+    "color13": "#2D638B",
+    "color14": "#536C92",
+    "color15": "#15161B"
+   },
+   "seconds": 3.1726536380010657
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-1p2ojg.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#e4f1ff",
+    "foreground": "#0f171f",
+    "cursor": "#0f171f"
+   },
+   "colors": {
+    "color0": "#e4f1ff",
+    "color1": "#263749",
+    "color2": "#254e76",
+    "color3": "#466c94",
+    "color4": "#746b66",
+    "color5": "#1a1a20",
+    "color6": "#44384d",
+    "color7": "#0f171f",
+    "color8": "#808b98",
+    "color9": "#112336",
+    "color10": "#063862",
+    "color11": "#2b5580",
+    "color12": "#5e554f",
+    "color13": "#08080e",
+    "color14": "#302339",
+    "color15": "#070e16"
+   },
+   "seconds": 0.11058153500198387
+  },
+  "pywal_stats": {
+   "accent_min": 3.259857728734276,
+   "accents_below_4_5": 1,
+   "bright_min": 3.259857728734276,
+   "fg": 15.62997979217198,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.538632917037049,
+   "accents_below_4_5": 0,
+   "bright_min": 6.344666712536864,
+   "fg": 15.761254130241202,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-4xlm7v.jpg",
+  "name": "ghibli-spirited-away-wallhaven-4xlm7v.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-4xlm7v.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f4f7f8",
+    "foreground": "#2D3032",
+    "cursor": "#2D3032"
+   },
+   "colors": {
+    "color0": "#f4f7f8",
+    "color1": "#086286",
+    "color2": "#2E6985",
+    "color3": "#737984",
+    "color4": "#6A8C91",
+    "color5": "#A7ABA2",
+    "color6": "#9CB4C3",
+    "color7": "#2D3032",
+    "color8": "#70797d",
+    "color9": "#086286",
+    "color10": "#2E6985",
+    "color11": "#737984",
+    "color12": "#6A8C91",
+    "color13": "#A7ABA2",
+    "color14": "#9CB4C3",
+    "color15": "#2D3032"
+   },
+   "seconds": 1.5638899879995733
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-spirited-away-wallhaven-4xlm7v.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#dff2fd",
+    "foreground": "#0d181e",
+    "cursor": "#0d181e"
+   },
+   "colors": {
+    "color0": "#dff2fd",
+    "color1": "#075e83",
+    "color2": "#23394d",
+    "color3": "#44766b",
+    "color4": "#415954",
+    "color5": "#a65824",
+    "color6": "#5b4b85",
+    "color7": "#0d181e",
+    "color8": "#7b8c96",
+    "color9": "#004765",
+    "color10": "#0c243a",
+    "color11": "#266054",
+    "color12": "#2a443f",
+    "color13": "#8c4100",
+    "color14": "#463371",
+    "color15": "#050f15"
+   },
+   "seconds": 0.027261367002211045
+  },
+  "pywal_stats": {
+   "accent_min": 2.004744093040775,
+   "accents_below_4_5": 4,
+   "bright_min": 2.004744093040775,
+   "fg": 12.342561050556895,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.508446730827218,
+   "accents_below_4_5": 0,
+   "bright_min": 6.3313004847339,
+   "fg": 15.650746114043313,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-exl918.jpg",
+  "name": "ghibli-totoro-wallhaven-exl918.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-exl918.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f6f1ed",
+    "foreground": "#0D1313",
+    "cursor": "#0D1313"
+   },
+   "colors": {
+    "color0": "#f6f1ed",
+    "color1": "#59524C",
+    "color2": "#625A53",
+    "color3": "#62626B",
+    "color4": "#956863",
+    "color5": "#A99676",
+    "color6": "#A99E83",
+    "color7": "#0D1313",
+    "color8": "#766352",
+    "color9": "#59524C",
+    "color10": "#625A53",
+    "color11": "#62626B",
+    "color12": "#956863",
+    "color13": "#A99676",
+    "color14": "#A99E83",
+    "color15": "#0D1313"
+   },
+   "seconds": 0.8977389829997264
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-exl918.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#faeed3",
+    "foreground": "#141714",
+    "cursor": "#141714"
+   },
+   "colors": {
+    "color0": "#faeed3",
+    "color1": "#6a6e6a",
+    "color2": "#595d59",
+    "color3": "#484d49",
+    "color4": "#393d39",
+    "color5": "#2a2e2a",
+    "color6": "#1c1f1c",
+    "color7": "#141714",
+    "color8": "#948971",
+    "color9": "#535854",
+    "color10": "#434743",
+    "color11": "#333834",
+    "color12": "#242925",
+    "color13": "#171b17",
+    "color14": "#0a0d0a",
+    "color15": "#0b0e0b"
+   },
+   "seconds": 0.01964279399908264
+  },
+  "pywal_stats": {
+   "accent_min": 2.3684274451830705,
+   "accents_below_4_5": 3,
+   "bright_min": 2.3684274451830705,
+   "fg": 16.72246730955927,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.5010532655411115,
+   "accents_below_4_5": 0,
+   "bright_min": 6.306045570030397,
+   "fg": 15.687521380189633,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-ogg3zp.jpg",
+  "name": "ghibli-totoro-wallhaven-ogg3zp.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-ogg3zp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fafbfb",
+    "foreground": "#3C4A34",
+    "cursor": "#3C4A34"
+   },
+   "colors": {
+    "color0": "#fafbfb",
+    "color1": "#5286B9",
+    "color2": "#699CC9",
+    "color3": "#A3A9A2",
+    "color4": "#9CB9CE",
+    "color5": "#A8CBDE",
+    "color6": "#B5C7D1",
+    "color7": "#3C4A34",
+    "color8": "#888a8a",
+    "color9": "#5286B9",
+    "color10": "#699CC9",
+    "color11": "#A3A9A2",
+    "color12": "#9CB9CE",
+    "color13": "#A8CBDE",
+    "color14": "#B5C7D1",
+    "color15": "#3C4A34"
+   },
+   "seconds": 3.073506468997948
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-totoro-wallhaven-ogg3zp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#eeefed",
+    "foreground": "#0f171f",
+    "cursor": "#0f171f"
+   },
+   "colors": {
+    "color0": "#eeefed",
+    "color1": "#376fab",
+    "color2": "#5f6f7a",
+    "color3": "#6a7210",
+    "color4": "#4e5b35",
+    "color5": "#374429",
+    "color6": "#865c9f",
+    "color7": "#0f171f",
+    "color8": "#898a89",
+    "color9": "#145897",
+    "color10": "#485965",
+    "color11": "#545b00",
+    "color12": "#38461b",
+    "color13": "#232f12",
+    "color14": "#70438b",
+    "color15": "#070e16"
+   },
+   "seconds": 0.12465207100103726
+  },
+  "pywal_stats": {
+   "accent_min": 1.651971114400752,
+   "accents_below_4_5": 6,
+   "bright_min": 1.651971114400752,
+   "fg": 9.119576198096492,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.500412608389946,
+   "accents_below_4_5": 0,
+   "bright_min": 6.2940253597256905,
+   "fg": 15.65804169925805,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/ghibli-wallhaven-x621xo.png",
+  "name": "ghibli-wallhaven-x621xo.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-wallhaven-x621xo.png",
+   "alpha": "100",
+   "special": {
+    "background": "#fbf7f3",
+    "foreground": "#4B4C33",
+    "cursor": "#4B4C33"
+   },
+   "colors": {
+    "color0": "#fbf7f3",
+    "color1": "#3D85AC",
+    "color2": "#4989B1",
+    "color3": "#7091A9",
+    "color4": "#7BA0C0",
+    "color5": "#8F8989",
+    "color6": "#A59A95",
+    "color7": "#4B4C33",
+    "color8": "#8c796c",
+    "color9": "#3D85AC",
+    "color10": "#4989B1",
+    "color11": "#7091A9",
+    "color12": "#7BA0C0",
+    "color13": "#8F8989",
+    "color14": "#A59A95",
+    "color15": "#4B4C33"
+   },
+   "seconds": 1.2867993719992228
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/ghibli-wallhaven-x621xo.png",
+   "alpha": "100",
+   "special": {
+    "background": "#ffeadc",
+    "foreground": "#0d171e",
+    "cursor": "#0d171e"
+   },
+   "colors": {
+    "color0": "#ffeadc",
+    "color1": "#2e7299",
+    "color2": "#836653",
+    "color3": "#7a6c0a",
+    "color4": "#5a586c",
+    "color5": "#343626",
+    "color6": "#74629d",
+    "color7": "#0d171e",
+    "color8": "#988579",
+    "color9": "#005b84",
+    "color10": "#6d4f3a",
+    "color11": "#615600",
+    "color12": "#444257",
+    "color13": "#202211",
+    "color14": "#5e4a88",
+    "color15": "#050f15"
+   },
+   "seconds": 0.3295628259984369
+  },
+  "pywal_stats": {
+   "accent_min": 2.573161862367002,
+   "accents_below_4_5": 6,
+   "bright_min": 2.573161862367002,
+   "fg": 8.274853147199211,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.524376733669674,
+   "accents_below_4_5": 0,
+   "bright_min": 6.358609081241581,
+   "fg": 15.585541883703616,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/gothic-greenery-knight-wallhaven-vpz668.jpg",
+  "name": "gothic-greenery-knight-wallhaven-vpz668.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/gothic-greenery-knight-wallhaven-vpz668.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f6f5f2",
+    "foreground": "#11120F",
+    "cursor": "#11120F"
+   },
+   "colors": {
+    "color0": "#f6f5f2",
+    "color1": "#5D6938",
+    "color2": "#403D40",
+    "color3": "#4E5347",
+    "color4": "#696C55",
+    "color5": "#807E60",
+    "color6": "#97936B",
+    "color7": "#11120F",
+    "color8": "#777166",
+    "color9": "#5D6938",
+    "color10": "#403D40",
+    "color11": "#4E5347",
+    "color12": "#696C55",
+    "color13": "#807E60",
+    "color14": "#97936B",
+    "color15": "#11120F"
+   },
+   "seconds": 0.8673571550025372
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/gothic-greenery-knight-wallhaven-vpz668.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#ecf2e3",
+    "foreground": "#15170f",
+    "cursor": "#15170f"
+   },
+   "colors": {
+    "color0": "#ecf2e3",
+    "color1": "#6c6e65",
+    "color2": "#5b5d54",
+    "color3": "#4a4d44",
+    "color4": "#3b3d34",
+    "color5": "#2c2e25",
+    "color6": "#1d1f17",
+    "color7": "#15170f",
+    "color8": "#878c7f",
+    "color9": "#55584e",
+    "color10": "#45473d",
+    "color11": "#35382e",
+    "color12": "#262920",
+    "color13": "#181b12",
+    "color14": "#0b0d06",
+    "color15": "#0c0e07"
+   },
+   "seconds": 0.04976134900061879
+  },
+  "pywal_stats": {
+   "accent_min": 2.8741684747661185,
+   "accents_below_4_5": 2,
+   "bright_min": 2.8741684747661185,
+   "fg": 17.240198385227295,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.530820116619015,
+   "accents_below_4_5": 0,
+   "bright_min": 6.353948450088964,
+   "fg": 15.823617503205705,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/lotr-bag-end-wallhaven-8gkg3k.png",
+  "name": "lotr-bag-end-wallhaven-8gkg3k.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/lotr-bag-end-wallhaven-8gkg3k.png",
+   "alpha": "100",
+   "special": {
+    "background": "#fdf8ef",
+    "foreground": "#0A0906",
+    "cursor": "#0A0906"
+   },
+   "colors": {
+    "color0": "#fdf8ef",
+    "color1": "#615145",
+    "color2": "#92340E",
+    "color3": "#9D5519",
+    "color4": "#DB6914",
+    "color5": "#AA6845",
+    "color6": "#EF961F",
+    "color7": "#0A0906",
+    "color8": "#917f5b",
+    "color9": "#615145",
+    "color10": "#92340E",
+    "color11": "#9D5519",
+    "color12": "#DB6914",
+    "color13": "#AA6845",
+    "color14": "#EF961F",
+    "color15": "#0A0906"
+   },
+   "seconds": 1.1929377199994633
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/lotr-bag-end-wallhaven-8gkg3k.png",
+   "alpha": "100",
+   "special": {
+    "background": "#ffebd7",
+    "foreground": "#1c140c",
+    "cursor": "#1c140c"
+   },
+   "colors": {
+    "color0": "#ffebd7",
+    "color1": "#756a61",
+    "color2": "#635950",
+    "color3": "#52493f",
+    "color4": "#423930",
+    "color5": "#322a21",
+    "color6": "#241b13",
+    "color7": "#1c140c",
+    "color8": "#998674",
+    "color9": "#5f5449",
+    "color10": "#4e4339",
+    "color11": "#3e342a",
+    "color12": "#2e251b",
+    "color13": "#1f160d",
+    "color14": "#120903",
+    "color15": "#130c05"
+   },
+   "seconds": 0.30549748400153476
+  },
+  "pywal_stats": {
+   "accent_min": 2.192759722329927,
+   "accents_below_4_5": 3,
+   "bright_min": 2.192759722329927,
+   "fg": 18.822008321282382,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.539806602828188,
+   "accents_below_4_5": 0,
+   "bright_min": 6.354655140348417,
+   "fg": 15.688804247655716,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/minimal-wave-wallhaven-w51g66.png",
+  "name": "minimal-wave-wallhaven-w51g66.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/minimal-wave-wallhaven-w51g66.png",
+   "alpha": "100",
+   "special": {
+    "background": "#fbfaf8",
+    "foreground": "#282E3A",
+    "cursor": "#282E3A"
+   },
+   "colors": {
+    "color0": "#fbfaf8",
+    "color1": "#60748C",
+    "color2": "#AA778A",
+    "color3": "#7096AD",
+    "color4": "#B88FA8",
+    "color5": "#A497A0",
+    "color6": "#C79FA0",
+    "color7": "#282E3A",
+    "color8": "#8a867d",
+    "color9": "#60748C",
+    "color10": "#AA778A",
+    "color11": "#7096AD",
+    "color12": "#B88FA8",
+    "color13": "#A497A0",
+    "color14": "#C79FA0",
+    "color15": "#282E3A"
+   },
+   "seconds": 0.8647427939977206
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/minimal-wave-wallhaven-w51g66.png",
+   "alpha": "100",
+   "special": {
+    "background": "#e7efff",
+    "foreground": "#13161f",
+    "cursor": "#13161f"
+   },
+   "colors": {
+    "color0": "#e7efff",
+    "color1": "#686c79",
+    "color2": "#575b67",
+    "color3": "#464a56",
+    "color4": "#363a45",
+    "color5": "#272b35",
+    "color6": "#191c26",
+    "color7": "#13161f",
+    "color8": "#838a99",
+    "color9": "#515663",
+    "color10": "#414552",
+    "color11": "#313541",
+    "color12": "#222631",
+    "color13": "#141822",
+    "color14": "#080a14",
+    "color15": "#0a0d16"
+   },
+   "seconds": 0.06405888999870513
+  },
+  "pywal_stats": {
+   "accent_min": 2.2631695475907185,
+   "accents_below_4_5": 5,
+   "bright_min": 2.2631695475907185,
+   "fg": 13.054473556277351,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.536060974115499,
+   "accents_below_4_5": 0,
+   "bright_min": 6.357014849783114,
+   "fg": 15.649437065858447,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-ensemble-wallhaven-l8jwxp.jpg",
+  "name": "persona-5-ensemble-wallhaven-l8jwxp.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-ensemble-wallhaven-l8jwxp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fefefb",
+    "foreground": "#010101",
+    "cursor": "#010101"
+   },
+   "colors": {
+    "color0": "#fefefb",
+    "color1": "#916A2E",
+    "color2": "#B0775C",
+    "color3": "#7D816C",
+    "color4": "#B49235",
+    "color5": "#D7AB29",
+    "color6": "#F6E317",
+    "color7": "#010101",
+    "color8": "#969589",
+    "color9": "#916A2E",
+    "color10": "#B0775C",
+    "color11": "#7D816C",
+    "color12": "#B49235",
+    "color13": "#D7AB29",
+    "color14": "#F6E317",
+    "color15": "#010101"
+   },
+   "seconds": 1.0056493429983675
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-ensemble-wallhaven-l8jwxp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#ffeade",
+    "foreground": "#1e1311",
+    "cursor": "#1e1311"
+   },
+   "colors": {
+    "color0": "#ffeade",
+    "color1": "#da0018",
+    "color2": "#776e00",
+    "color3": "#955f42",
+    "color4": "#813428",
+    "color5": "#1b1b1b",
+    "color6": "#523a25",
+    "color7": "#1e1311",
+    "color8": "#98857b",
+    "color9": "#b20011",
+    "color10": "#5e5700",
+    "color11": "#804726",
+    "color12": "#6b170c",
+    "color13": "#090909",
+    "color14": "#3d250d",
+    "color15": "#150a09"
+   },
+   "seconds": 0.07573000800039154
+  },
+  "pywal_stats": {
+   "accent_min": 1.3056382749707198,
+   "accents_below_4_5": 5,
+   "bright_min": 1.3056382749707198,
+   "fg": 20.658489277303513,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.502364669195436,
+   "accents_below_4_5": 0,
+   "bright_min": 6.230732183225985,
+   "fg": 15.630558912561686,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-leblanc-chibi-wallhaven-poozkp.jpg",
+  "name": "persona-5-leblanc-chibi-wallhaven-poozkp.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-leblanc-chibi-wallhaven-poozkp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fcfbf9",
+    "foreground": "#120F0A",
+    "cursor": "#120F0A"
+   },
+   "colors": {
+    "color0": "#fcfbf9",
+    "color1": "#C7532A",
+    "color2": "#9E714E",
+    "color3": "#BD9E48",
+    "color4": "#D79A5E",
+    "color5": "#478796",
+    "color6": "#BBA89E",
+    "color7": "#120F0A",
+    "color8": "#908a84",
+    "color9": "#C7532A",
+    "color10": "#9E714E",
+    "color11": "#BD9E48",
+    "color12": "#D79A5E",
+    "color13": "#478796",
+    "color14": "#BBA89E",
+    "color15": "#120F0A"
+   },
+   "seconds": 0.9633241659976193
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-leblanc-chibi-wallhaven-poozkp.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f4f0e3",
+    "foreground": "#1d140d",
+    "cursor": "#1d140d"
+   },
+   "colors": {
+    "color0": "#f4f0e3",
+    "color1": "#683b17",
+    "color2": "#472910",
+    "color3": "#8e5b2a",
+    "color4": "#bd471e",
+    "color5": "#221910",
+    "color6": "#2e4374",
+    "color7": "#1d140d",
+    "color8": "#8e8a7f",
+    "color9": "#512600",
+    "color10": "#311600",
+    "color11": "#784200",
+    "color12": "#a03000",
+    "color13": "#100702",
+    "color14": "#182d60",
+    "color15": "#140b06"
+   },
+   "seconds": 0.09886302900122246
+  },
+  "pywal_stats": {
+   "accent_min": 2.205305577889584,
+   "accents_below_4_5": 6,
+   "bright_min": 2.205305577889584,
+   "fg": 18.486233163011097,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.510465014182005,
+   "accents_below_4_5": 0,
+   "bright_min": 6.313583604804553,
+   "fg": 15.905023215242023,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-royal-ensemble-colors.jpeg",
+  "name": "persona-5-royal-ensemble-colors.jpeg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-royal-ensemble-colors.jpeg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdfcfa",
+    "foreground": "#080505",
+    "cursor": "#080505"
+   },
+   "colors": {
+    "color0": "#fdfcfa",
+    "color1": "#971F21",
+    "color2": "#BE422A",
+    "color3": "#966B5C",
+    "color4": "#C79F63",
+    "color5": "#5C818A",
+    "color6": "#C5A69C",
+    "color7": "#080505",
+    "color8": "#948d87",
+    "color9": "#971F21",
+    "color10": "#BE422A",
+    "color11": "#966B5C",
+    "color12": "#C79F63",
+    "color13": "#5C818A",
+    "color14": "#C5A69C",
+    "color15": "#080505"
+   },
+   "seconds": 0.9063804319994233
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-royal-ensemble-colors.jpeg",
+   "alpha": "100",
+   "special": {
+    "background": "#ffe9e5",
+    "foreground": "#1e1311",
+    "cursor": "#1e1311"
+   },
+   "colors": {
+    "color0": "#ffe9e5",
+    "color1": "#b31817",
+    "color2": "#752123",
+    "color3": "#332725",
+    "color4": "#7b5948",
+    "color5": "#4b4040",
+    "color6": "#786d15",
+    "color7": "#1e1311",
+    "color8": "#988581",
+    "color9": "#900006",
+    "color10": "#5d000c",
+    "color11": "#201312",
+    "color12": "#654230",
+    "color13": "#362b2b",
+    "color14": "#605700",
+    "color15": "#150a08"
+   },
+   "seconds": 0.032304311000189045
+  },
+  "pywal_stats": {
+   "accent_min": 2.2002334318222125,
+   "accents_below_4_5": 4,
+   "bright_min": 2.2002334318222125,
+   "fg": 19.803356546452378,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.513248278572729,
+   "accents_below_4_5": 0,
+   "bright_min": 6.305935412874322,
+   "fg": 15.598634578729003,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-royal-wallpaper-2-dark.jpg",
+  "name": "persona-5-royal-wallpaper-2-dark.jpg",
+  "mode": "light",
+  "pywal": {
+   "error": "t command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"",
+   "seconds": 8.648926572001074
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-royal-wallpaper-2-dark.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#edeef4",
+    "foreground": "#15161a",
+    "cursor": "#15161a"
+   },
+   "colors": {
+    "color0": "#edeef4",
+    "color1": "#6b6c72",
+    "color2": "#5a5b61",
+    "color3": "#494b50",
+    "color4": "#3a3b40",
+    "color5": "#2b2c31",
+    "color6": "#1c1d22",
+    "color7": "#15161a",
+    "color8": "#89898f",
+    "color9": "#55565c",
+    "color10": "#44454b",
+    "color11": "#34363b",
+    "color12": "#26272c",
+    "color13": "#18191e",
+    "color14": "#0b0c10",
+    "color15": "#0c0d11"
+   },
+   "seconds": 0.025023053000040818
+  },
+  "pywal_stats": null,
+  "wail_stats": {
+   "accent_min": 4.519387176324478,
+   "accents_below_4_5": 0,
+   "bright_min": 6.315314146878539,
+   "fg": 15.614309928184781,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-royal-wallpaper-dark.jpg",
+  "name": "persona-5-royal-wallpaper-dark.jpg",
+  "mode": "light",
+  "pywal": {
+   "error": "t command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"",
+   "seconds": 7.522436088998802
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-royal-wallpaper-dark.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#edeef4",
+    "foreground": "#15161a",
+    "cursor": "#15161a"
+   },
+   "colors": {
+    "color0": "#edeef4",
+    "color1": "#6b6c72",
+    "color2": "#5a5b60",
+    "color3": "#494b4f",
+    "color4": "#3a3b40",
+    "color5": "#2b2c30",
+    "color6": "#1c1e22",
+    "color7": "#15161a",
+    "color8": "#89898f",
+    "color9": "#55565b",
+    "color10": "#44454b",
+    "color11": "#34363b",
+    "color12": "#26272c",
+    "color13": "#18191d",
+    "color14": "#0b0c10",
+    "color15": "#0c0d11"
+   },
+   "seconds": 0.01687786999900709
+  },
+  "pywal_stats": null,
+  "wail_stats": {
+   "accent_min": 4.519387176324478,
+   "accents_below_4_5": 0,
+   "bright_min": 6.322965242283584,
+   "fg": 15.614309928184781,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-tokyo-wallhaven-vm69rm.jpg",
+  "name": "persona-5-tokyo-wallhaven-vm69rm.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-tokyo-wallhaven-vm69rm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdfdfd",
+    "foreground": "#0B0B0C",
+    "cursor": "#0B0B0C"
+   },
+   "colors": {
+    "color0": "#fdfdfd",
+    "color1": "#6F6F6F",
+    "color2": "#7F8080",
+    "color3": "#8D8E8E",
+    "color4": "#9FA09F",
+    "color5": "#ABADAC",
+    "color6": "#BEC0BF",
+    "color7": "#0B0B0C",
+    "color8": "#929292",
+    "color9": "#6F6F6F",
+    "color10": "#7F8080",
+    "color11": "#8D8E8E",
+    "color12": "#9FA09F",
+    "color13": "#ABADAC",
+    "color14": "#BEC0BF",
+    "color15": "#0B0B0C"
+   },
+   "seconds": 0.9540774970009807
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-tokyo-wallhaven-vm69rm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f0efef",
+    "foreground": "#161617",
+    "cursor": "#161617"
+   },
+   "colors": {
+    "color0": "#f0efef",
+    "color1": "#6c6d6f",
+    "color2": "#5c5c5e",
+    "color3": "#4b4c4e",
+    "color4": "#3c3c3e",
+    "color5": "#2c2d2e",
+    "color6": "#1e1e20",
+    "color7": "#161617",
+    "color8": "#8a8a8a",
+    "color9": "#565658",
+    "color10": "#464648",
+    "color11": "#363739",
+    "color12": "#27282a",
+    "color13": "#19191b",
+    "color14": "#0c0c0e",
+    "color15": "#0d0d0f"
+   },
+   "seconds": 0.022384093997970922
+  },
+  "pywal_stats": {
+   "accent_min": 1.7980949439827831,
+   "accents_below_4_5": 5,
+   "bright_min": 1.7980949439827831,
+   "fg": 19.341270246848723,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.512885069052631,
+   "accents_below_4_5": 0,
+   "bright_min": 6.380701042548943,
+   "fg": 15.757193618692204,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-wallhaven-d65mmm.jpg",
+  "name": "persona-5-wallhaven-d65mmm.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-wallhaven-d65mmm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#fdfaf9",
+    "foreground": "#0E0608",
+    "cursor": "#0E0608"
+   },
+   "colors": {
+    "color0": "#fdfaf9",
+    "color1": "#DD1A21",
+    "color2": "#9E6263",
+    "color3": "#C65652",
+    "color4": "#CD926B",
+    "color5": "#8B6999",
+    "color6": "#DDA39C",
+    "color7": "#0E0608",
+    "color8": "#928884",
+    "color9": "#DD1A21",
+    "color10": "#9E6263",
+    "color11": "#C65652",
+    "color12": "#CD926B",
+    "color13": "#8B6999",
+    "color14": "#DDA39C",
+    "color15": "#0E0608"
+   },
+   "seconds": 0.9349523250020866
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-wallhaven-d65mmm.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#ffe9e5",
+    "foreground": "#1e1311",
+    "cursor": "#1e1311"
+   },
+   "colors": {
+    "color0": "#ffe9e5",
+    "color1": "#da0114",
+    "color2": "#9d1a1f",
+    "color3": "#601015",
+    "color4": "#271516",
+    "color5": "#8c565b",
+    "color6": "#533643",
+    "color7": "#1e1311",
+    "color8": "#988581",
+    "color9": "#b2000d",
+    "color10": "#7d000e",
+    "color11": "#440006",
+    "color12": "#140406",
+    "color13": "#763e44",
+    "color14": "#3f212e",
+    "color15": "#150a09"
+   },
+   "seconds": 0.06056123999951524
+  },
+  "pywal_stats": {
+   "accent_min": 2.0645281321500284,
+   "accents_below_4_5": 4,
+   "bright_min": 2.0645281321500284,
+   "fg": 19.288427888036317,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.514795725490165,
+   "accents_below_4_5": 0,
+   "bright_min": 6.222902345413563,
+   "fg": 15.598634578729003,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/persona-5-wallpaper-dark.jpg",
+  "name": "persona-5-wallpaper-dark.jpg",
+  "mode": "light",
+  "pywal": {
+   "error": "t command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"",
+   "seconds": 8.0435883680002
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/persona-5-wallpaper-dark.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#edeef5",
+    "foreground": "#15161a",
+    "cursor": "#15161a"
+   },
+   "colors": {
+    "color0": "#edeef5",
+    "color1": "#6b6c73",
+    "color2": "#5a5b61",
+    "color3": "#494b50",
+    "color4": "#3a3b40",
+    "color5": "#2b2c31",
+    "color6": "#1c1e22",
+    "color7": "#15161a",
+    "color8": "#898990",
+    "color9": "#55565c",
+    "color10": "#44454c",
+    "color11": "#34363c",
+    "color12": "#26272c",
+    "color13": "#18191e",
+    "color14": "#0b0c11",
+    "color15": "#0c0d11"
+   },
+   "seconds": 0.028923911002493696
+  },
+  "pywal_stats": null,
+  "wail_stats": {
+   "accent_min": 4.517267882229628,
+   "accents_below_4_5": 0,
+   "bright_min": 6.319556512794394,
+   "fg": 15.624798973495643,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/samurai-horse-wallhaven-d8kgz3.jpg",
+  "name": "samurai-horse-wallhaven-d8kgz3.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/samurai-horse-wallhaven-d8kgz3.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f6ede4",
+    "foreground": "#161817",
+    "cursor": "#161817"
+   },
+   "colors": {
+    "color0": "#f6ede4",
+    "color1": "#584A30",
+    "color2": "#626353",
+    "color3": "#AC6B34",
+    "color4": "#DC7833",
+    "color5": "#967550",
+    "color6": "#7B806B",
+    "color7": "#161817",
+    "color8": "#76512e",
+    "color9": "#584A30",
+    "color10": "#626353",
+    "color11": "#AC6B34",
+    "color12": "#DC7833",
+    "color13": "#967550",
+    "color14": "#7B806B",
+    "color15": "#161817"
+   },
+   "seconds": 0.9155369879990758
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/samurai-horse-wallhaven-d8kgz3.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#ffeadc",
+    "foreground": "#1d140d",
+    "cursor": "#1d140d"
+   },
+   "colors": {
+    "color0": "#ffeadc",
+    "color1": "#a75700",
+    "color2": "#222821",
+    "color3": "#746b53",
+    "color4": "#423e2e",
+    "color5": "#667200",
+    "color6": "#007a68",
+    "color7": "#1d140d",
+    "color8": "#988579",
+    "color9": "#864500",
+    "color10": "#10150e",
+    "color11": "#5e553a",
+    "color12": "#2e2a18",
+    "color13": "#515b00",
+    "color14": "#006151",
+    "color15": "#140b05"
+   },
+   "seconds": 0.05449016399870743
+  },
+  "pywal_stats": {
+   "accent_min": 2.678343558966743,
+   "accents_below_4_5": 4,
+   "bright_min": 2.678343558966743,
+   "fg": 15.420866946118803,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.506463958380931,
+   "accents_below_4_5": 0,
+   "bright_min": 6.301962664720318,
+   "fg": 15.589617903079336,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/tales-of-the-valiant-dark.jpg",
+  "name": "tales-of-the-valiant-dark.jpg",
+  "mode": "light",
+  "pywal": {
+   "error": "t command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"\n\nWARNING: The convert command is deprecated in IMv7, use \"magick\" instead of \"convert\" or \"magick convert\"",
+   "seconds": 6.3892563819972565
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/tales-of-the-valiant-dark.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#eaeefd",
+    "foreground": "#14161d",
+    "cursor": "#14161d"
+   },
+   "colors": {
+    "color0": "#eaeefd",
+    "color1": "#6a6c76",
+    "color2": "#595b64",
+    "color3": "#484b54",
+    "color4": "#393b44",
+    "color5": "#2a2c34",
+    "color6": "#1b1e25",
+    "color7": "#14161d",
+    "color8": "#868997",
+    "color9": "#535660",
+    "color10": "#43454f",
+    "color11": "#33363f",
+    "color12": "#242730",
+    "color13": "#161921",
+    "color14": "#0a0c13",
+    "color15": "#0b0d14"
+   },
+   "seconds": 0.03251585000180057
+  },
+  "pywal_stats": null,
+  "wail_stats": {
+   "accent_min": 4.514702948678155,
+   "accents_below_4_5": 0,
+   "bright_min": 6.327685376565612,
+   "fg": 15.613396642735038,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/tales-of-the-valiant.jpg",
+  "name": "tales-of-the-valiant.jpg",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/tales-of-the-valiant.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#faf7f2",
+    "foreground": "#141C19",
+    "cursor": "#141C19"
+   },
+   "colors": {
+    "color0": "#faf7f2",
+    "color1": "#8A754F",
+    "color2": "#A2764E",
+    "color3": "#698A7F",
+    "color4": "#A79561",
+    "color5": "#CCAE6A",
+    "color6": "#DBB969",
+    "color7": "#141C19",
+    "color8": "#877b66",
+    "color9": "#8A754F",
+    "color10": "#A2764E",
+    "color11": "#698A7F",
+    "color12": "#A79561",
+    "color13": "#CCAE6A",
+    "color14": "#DBB969",
+    "color15": "#141C19"
+   },
+   "seconds": 0.7871307360001083
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/tales-of-the-valiant.jpg",
+   "alpha": "100",
+   "special": {
+    "background": "#f9eed2",
+    "foreground": "#1a150b",
+    "cursor": "#1a150b"
+   },
+   "colors": {
+    "color0": "#f9eed2",
+    "color1": "#7b6b47",
+    "color2": "#32372c",
+    "color3": "#5b553d",
+    "color4": "#151d1a",
+    "color5": "#885d90",
+    "color6": "#567458",
+    "color7": "#1a150b",
+    "color8": "#938970",
+    "color9": "#66542d",
+    "color10": "#1f2318",
+    "color11": "#454026",
+    "color12": "#040b09",
+    "color13": "#72457b",
+    "color14": "#3e5e40",
+    "color15": "#110d04"
+   },
+   "seconds": 0.06969209399903775
+  },
+  "pywal_stats": {
+   "accent_min": 1.7615633209800872,
+   "accents_below_4_5": 6,
+   "bright_min": 1.7615633209800872,
+   "fg": 16.24227933712104,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.506253761227723,
+   "accents_below_4_5": 0,
+   "bright_min": 6.315542374987478,
+   "fg": 15.733616395028283,
+   "bright_copies_normal": false
+  }
+ },
+ {
+  "image": "~/Pictures/wallpapers/undertale-wallhaven-eylook.png",
+  "name": "undertale-wallhaven-eylook.png",
+  "mode": "light",
+  "pywal": {
+   "wallpaper": "~/Pictures/wallpapers/undertale-wallhaven-eylook.png",
+   "alpha": "100",
+   "special": {
+    "background": "#fefefe",
+    "foreground": "#020102",
+    "cursor": "#020102"
+   },
+   "colors": {
+    "color0": "#fefefe",
+    "color1": "#9D6741",
+    "color2": "#C8AD5C",
+    "color3": "#365587",
+    "color4": "#646791",
+    "color5": "#7881A6",
+    "color6": "#AEA9AF",
+    "color7": "#020102",
+    "color8": "#979696",
+    "color9": "#9D6741",
+    "color10": "#C8AD5C",
+    "color11": "#365587",
+    "color12": "#646791",
+    "color13": "#7881A6",
+    "color14": "#AEA9AF",
+    "color15": "#020102"
+   },
+   "seconds": 0.8489463010009786
+  },
+  "wail": {
+   "wallpaper": "~/Pictures/wallpapers/undertale-wallhaven-eylook.png",
+   "alpha": "100",
+   "special": {
+    "background": "#faf6f1",
+    "foreground": "#191516",
+    "cursor": "#191516"
+   },
+   "colors": {
+    "color0": "#faf6f1",
+    "color1": "#767072",
+    "color2": "#645f61",
+    "color3": "#544e50",
+    "color4": "#433e40",
+    "color5": "#332e30",
+    "color6": "#241f21",
+    "color7": "#191516",
+    "color8": "#928e8a",
+    "color9": "#605a5b",
+    "color10": "#4f494b",
+    "color11": "#3e393b",
+    "color12": "#2f2a2b",
+    "color13": "#201b1d",
+    "color14": "#120d0f",
+    "color15": "#100c0d"
+   },
+   "seconds": 0.12419929099996807
+  },
+  "pywal_stats": {
+   "accent_min": 2.1717132117557356,
+   "accents_below_4_5": 3,
+   "bright_min": 2.1717132117557356,
+   "fg": 20.660898721988783,
+   "bright_copies_normal": true
+  },
+  "wail_stats": {
+   "accent_min": 4.506456363264431,
+   "accents_below_4_5": 0,
+   "bright_min": 6.273854935157464,
+   "fg": 16.822540454351273,
+   "bright_copies_normal": false
+  }
+ }
+]

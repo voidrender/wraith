@@ -1,0 +1,6 @@
+colors-hyprland.lua: same structure
+colors-waybar.css: same structure
+colors-ghostty.conf: same structure
+colors-rofi.rasi: same structure
+colors-swaync.css: same structure
+colors-gtk4.css: same structure
