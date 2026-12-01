@@ -2,7 +2,7 @@
 name = "wraith"
 version = "0.1.0"
 edition = "2021"
-description = "Lightweight Hyprland theme manager with pywal integration"
+description = "Lightweight Hyprland theme manager with wallpaper-driven color palettes"
 license = "MIT"
 repository = "https://github.com/voidrender/wraith"
 
@@ -16,6 +16,7 @@ dirs = "6"
 toml = "0.8"
 anyhow = "1"
 rand = "0.9"
+wail = { git = "https://github.com/voidrender/wail", rev = "10e00a9be08043a34e3574f97d5fcc753258287a" }
 
 [dev-dependencies]
 tempfile = "3"

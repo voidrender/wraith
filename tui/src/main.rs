@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 
 use rand::Rng;
 
-use actions::{pywal, reload, template, wallpaper};
+use actions::{palette, reload, template, wallpaper};
 use config::Config;
 
 #[derive(Parser)]
@@ -87,8 +87,10 @@ fn run_apply_pipeline(path: &Path, config: &Config) -> Result<()> {
     println!("Setting wallpaper: {}", path.display());
     wallpaper::set_wallpaper(path, config)?;
 
-    println!("Generating colors with pywal...");
-    pywal::generate_colors(path, config.light_mode)?;
+    println!("Generating colors...");
+    for skipped in palette::generate_colors(path, config.light_mode)? {
+        println!("  skipped {}", skipped);
+    }
 
     println!("Deploying templates...");
     let deployed = template::deploy_templates()?;

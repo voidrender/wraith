@@ -10,7 +10,7 @@ use std::path::PathBuf;
 
 use rand::Rng;
 
-use crate::actions::{cursor, pywal, reload, systemd, template, wallpaper};
+use crate::actions::{cursor, palette, reload, systemd, template, wallpaper};
 use crate::config::Config;
 use crate::theme::{PywalColors, TuiTheme};
 use crate::ui;
@@ -266,10 +266,13 @@ impl AppState {
             return;
         }
 
-        if let Err(e) = pywal::generate_colors(&path, self.light_mode) {
-            self.status = format!("pywal failed: {}", e);
-            return;
-        }
+        let skipped = match palette::generate_colors(&path, self.light_mode) {
+            Ok(skipped) => skipped,
+            Err(e) => {
+                self.status = format!("Color generation failed: {}", e);
+                return;
+            }
+        };
 
         match template::deploy_templates() {
             Ok(_) => {}
@@ -288,7 +291,11 @@ impl AppState {
             self.pywal_colors = Some(colors);
         }
 
-        self.status = format!("Applied {}", name);
+        self.status = if skipped.is_empty() {
+            format!("Applied {}", name)
+        } else {
+            format!("Applied {} (skipped: {})", name, skipped.join(", "))
+        };
     }
 
     fn handle_wallpaper_key(&mut self, key: KeyCode) {
@@ -398,17 +405,24 @@ impl AppState {
             }
             KeyCode::Char('r') => {
                 if let Some(current) = wallpaper::current_wallpaper() {
-                    if let Err(e) = pywal::generate_colors(&current, self.light_mode) {
-                        self.status = format!("Regenerate failed: {}", e);
-                        return;
-                    }
+                    let skipped = match palette::generate_colors(&current, self.light_mode) {
+                        Ok(skipped) => skipped,
+                        Err(e) => {
+                            self.status = format!("Regenerate failed: {}", e);
+                            return;
+                        }
+                    };
                     let _ = template::deploy_templates();
                     reload::reload_all(self.light_mode);
                     if let Ok(colors) = PywalColors::load() {
                         self.tui_theme = TuiTheme::from_pywal(&colors);
                         self.pywal_colors = Some(colors);
                     }
-                    self.status = "Colors regenerated".into();
+                    self.status = if skipped.is_empty() {
+                        "Colors regenerated".into()
+                    } else {
+                        format!("Colors regenerated (skipped: {})", skipped.join(", "))
+                    };
                 }
             }
             _ => {}
