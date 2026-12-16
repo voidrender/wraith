@@ -47,11 +47,12 @@ Run `./install.sh --help` for all options. The installer:
 
 1. Installs packages from the official repos and the AUR, plus the stable Rust toolchain.
 2. Asks whether to set up DDC/CI brightness control for external monitors (see [Monitor brightness](#monitor-brightness)). Pass `--ddcci` or `--no-ddcci` to answer up front.
-3. Copies any existing configs that aren't already wraith's links to `~/.config/wraith-backup-<timestamp>/`.
-4. Links the config files into `$HOME` with Stow. Each file gets its own symlink, so the directories themselves stay real and files other programs write there stay out of the repo.
-5. Creates `~/.config/hypr/user.lua`, `user-vars.lua`, `user-hypridle.conf`, and `cursor.lua` if they don't exist yet.
-6. Builds `wraith` and copies it to `~/.local/bin/wraith`.
-7. Writes a default `~/.config/wraith/config.toml`.
+3. Sets up gnome-keyring so apps that store passwords through libsecret have somewhere to put them (see [Keyring](#keyring)).
+4. Copies any existing configs that aren't already wraith's links to `~/.config/wraith-backup-<timestamp>/`.
+5. Links the config files into `$HOME` with Stow. Each file gets its own symlink, so the directories themselves stay real and files other programs write there stay out of the repo.
+6. Creates `~/.config/hypr/user.lua`, `user-vars.lua`, `user-hypridle.conf`, and `cursor.lua` if they don't exist yet.
+7. Builds `wraith` and copies it to `~/.local/bin/wraith`.
+8. Writes a default `~/.config/wraith/config.toml`.
 
 Running it again is safe. It re-stows everything and leaves your `user.lua`, `user-vars.lua`, and `user-hypridle.conf` alone. Older versions linked whole directories such as `~/.local/bin` and `~/Pictures` into the repo. If it finds one of those links, it turns it back into a real directory and moves your files into it.
 
@@ -63,7 +64,7 @@ After pulling changes to the Rust code, `wr-rebuild.sh` rebuilds and redeploys j
 ./install.sh --uninstall
 ```
 
-This removes the config links, the `wraith` binary, the generated theme files, the random wallpaper timer, and the DDC/CI service if you set it up. Your `user.lua`, `user-vars.lua`, `user-hypridle.conf`, and `config.toml` stay, as do the GTK theme and cursor settings and every installed package. It finishes by printing the oldest `~/.config/wraith-backup-*` directory so you can copy your old configs back.
+This removes the config links, the `wraith` binary, the generated theme files, the random wallpaper timer, the DDC/CI service if you set it up, and any gnome-keyring PAM lines the installer added. Your `user.lua`, `user-vars.lua`, `user-hypridle.conf`, and `config.toml` stay, as do the GTK theme and cursor settings and every installed package. It finishes by printing the oldest `~/.config/wraith-backup-*` directory so you can copy your old configs back.
 
 ## Usage
 
@@ -214,6 +215,15 @@ Laptop panels work out of the box. External monitors need DDC/CI, which changes 
 Later runs keep it without asking.
 
 If the brightness keys do nothing on an external monitor, check `ls /sys/class/backlight` and `systemctl status wraith-ddcci-attach`.
+
+## Keyring
+
+Browsers, VS Code, `git-credential-libsecret`, and other apps that use the Secret Service API keep their passwords in gnome-keyring. The installer enables `gnome-keyring-daemon.socket` and checks the PAM file of your login screen so the keyring unlocks with your login password:
+
+- If the file already loads `pam_gnome_keyring.so`, as ly, SDDM, GDM, and LightDM do, the installer leaves it alone.
+- Otherwise (greetd or a TTY login, for example) it appends the lines to `/etc/pam.d/greetd` or `/etc/pam.d/login`, between `# wraith: gnome-keyring` markers. Uninstalling removes them.
+
+Seahorse (Passwords and Keys) is installed too, for browsing or deleting stored secrets.
 
 ## Development
 
