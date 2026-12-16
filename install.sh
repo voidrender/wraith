@@ -25,6 +25,8 @@ error() { echo -e "${RED}[wraith]${NC} $*"; exit 1; }
 DDCCI_CONF=/etc/modules-load.d/wraith-ddcci.conf
 DDCCI_ATTACH_BIN=/usr/local/bin/wraith-ddcci-attach
 DDCCI_ATTACH_UNIT=/etc/systemd/system/wraith-ddcci-attach.service
+KEYRING_PAM_BEGIN="# wraith: gnome-keyring begin"
+KEYRING_PAM_END="# wraith: gnome-keyring end"
 
 usage() {
     cat <<'USAGE'
@@ -140,6 +142,37 @@ GENERATED_FILES=(
     .config/swaync/theme.css
 )
 
+# --- Keyring helpers ---
+# Print the PAM service of the login screen in use. Without a display
+# manager, the TTY login goes through "login".
+login_pam_service() {
+    local unit
+    if [[ -n "$(systemctl list-units --plain --no-legend 'ly@*.service' 'ly.service' 2>/dev/null)" ]]; then
+        echo ly
+        return
+    fi
+    for unit in greetd sddm gdm lightdm; do
+        if systemctl is-enabled --quiet "$unit.service" 2>/dev/null; then
+            case "$unit" in
+                gdm) echo gdm-password ;;
+                *)   echo "$unit" ;;
+            esac
+            return
+        fi
+    done
+    echo login
+}
+
+# Remove the PAM lines install.sh added from every file under /etc/pam.d.
+remove_keyring_pam() {
+    local file
+    for file in /etc/pam.d/*; do
+        grep -qxF "$KEYRING_PAM_BEGIN" "$file" 2>/dev/null || continue
+        info "Removing gnome-keyring unlock from $file..."
+        sudo sed -i "/^$KEYRING_PAM_BEGIN\$/,/^$KEYRING_PAM_END\$/d" "$file"
+    done
+}
+
 uninstall() {
     command -v stow >/dev/null 2>&1 || error "stow not found."
 
@@ -171,6 +204,8 @@ uninstall() {
         systemctl --user daemon-reload 2>/dev/null || true
     fi
 
+    remove_keyring_pam
+
     if [[ -e "$DDCCI_ATTACH_UNIT" || -e "$DDCCI_ATTACH_BIN" || -e "$DDCCI_CONF" ]]; then
         info "Removing DDC/CI setup..."
         sudo systemctl disable --now wraith-ddcci-attach.service 2>/dev/null || true
@@ -184,6 +219,7 @@ uninstall() {
     info "Left in place:"
     info "  ~/.config/hypr/user.lua, user-vars.lua, and user-hypridle.conf"
     info "  ~/.config/wraith/config.toml"
+    info "  The gnome-keyring socket and your stored secrets"
     info "  GTK theme and cursor settings in ~/.config/gtk-3.0, ~/.config/gtk-4.0, and ~/.icons/default"
     info "  Installed packages and group membership"
 
@@ -242,6 +278,9 @@ PACMAN_DEPS=(
     blueman
     # Runtime — network
     network-manager-applet
+    # Runtime — secret storage (Secret Service API for browsers, git, etc.)
+    gnome-keyring
+    seahorse
     # Runtime — portals (bridges gsettings to GTK apps on Wayland)
     xdg-desktop-portal-gtk
     # Runtime — file manager
@@ -397,6 +436,28 @@ EOF
         sudo usermod -aG video "$USER"
         warn "Log out and back in for the video group change to take effect."
     fi
+fi
+
+# --- Keyring ---
+# gnome-keyring stores secrets for apps that use libsecret. PAM unlocks it
+# with the login password, so apps don't prompt for it after login. Most
+# display managers already ship these lines; ly, greetd, and a TTY login
+# may not. The "-" prefix makes PAM skip the line if the module is missing.
+info "Setting up gnome-keyring..."
+systemctl --user enable gnome-keyring-daemon.socket 2>&1 | grep -v "Created symlink" || true
+pam_file="/etc/pam.d/$(login_pam_service)"
+if [[ ! -f "$pam_file" ]]; then
+    warn "$pam_file not found. Set up gnome-keyring's PAM unlock by hand."
+elif grep -q pam_gnome_keyring "$pam_file"; then
+    info "  $pam_file already unlocks the keyring"
+else
+    info "  Adding gnome-keyring unlock to $pam_file"
+    sudo tee -a "$pam_file" >/dev/null <<EOF
+$KEYRING_PAM_BEGIN
+-auth      optional     pam_gnome_keyring.so
+-session   optional     pam_gnome_keyring.so auto_start
+$KEYRING_PAM_END
+EOF
 fi
 
 # --- Unfold links from older installs ---
