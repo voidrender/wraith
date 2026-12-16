@@ -452,6 +452,11 @@ elif grep -v '^[[:space:]]*#' "$pam_file" | grep -q pam_gnome_keyring; then
     info "  $pam_file already unlocks the keyring"
 else
     info "  Adding gnome-keyring unlock to $pam_file"
+    # Uninstall matches the markers as whole lines, so the block must not
+    # join a last line that has no trailing newline.
+    if [[ -s "$pam_file" && -n "$(tail -c1 "$pam_file")" ]]; then
+        echo | sudo tee -a "$pam_file" >/dev/null
+    fi
     sudo tee -a "$pam_file" >/dev/null <<EOF
 $KEYRING_PAM_BEGIN
 -auth      optional     pam_gnome_keyring.so
