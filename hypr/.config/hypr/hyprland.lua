@@ -141,6 +141,9 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 -- Startup
 hl.on("hyprland.start", function()
+    -- Give D-Bus and systemd user services the session's environment, so
+    -- apps they start (gnome-keyring, portals) can find the Wayland display.
+    hl.exec_cmd("dbus-update-activation-environment --systemd --all")
     hl.exec_cmd("systemctl --user start pipewire pipewire-pulse wireplumber")
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("waybar")
