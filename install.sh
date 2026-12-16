@@ -448,7 +448,7 @@ systemctl --user enable gnome-keyring-daemon.socket 2>&1 | grep -v "Created syml
 pam_file="/etc/pam.d/$(login_pam_service)"
 if [[ ! -f "$pam_file" ]]; then
     warn "$pam_file not found. Set up gnome-keyring's PAM unlock by hand."
-elif grep -q pam_gnome_keyring "$pam_file"; then
+elif grep -v '^[[:space:]]*#' "$pam_file" | grep -q pam_gnome_keyring; then
     info "  $pam_file already unlocks the keyring"
 else
     info "  Adding gnome-keyring unlock to $pam_file"
